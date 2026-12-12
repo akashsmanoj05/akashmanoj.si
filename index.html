@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Akash Manoj</title>
+<meta name="claude:search" content="Personal website and portfolio of Akash Manoj: work, campus leadership, essays on semiconductors and AI infrastructure, and contact links. A pixelated robot arm hangs over a 3D chip stack in front of an orange and purple sunset on graph paper; visitors push the pixels around, and scrolling has the arm present one piece per section while the sun sets.">
+<meta name="description" content="Akash Manoj is an investment banker and builder at Ohio State, writing on AI infrastructure and semiconductors.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23140c22'/%3E%3Cpath fill='%23ff8a4c' d='M8 8h16v16H8zM10 3h2v4h-2zm5 0h2v4h-2zm5 0h2v4h-2zM10 25h2v4h-2zm5 0h2v4h-2zm5 0h2v4h-2zM3 10h4v2H3zm0 5h4v2H3zm0 5h4v2H3zM25 10h4v2h-4zm0 5h4v2h-4zm0 5h4v2h-4z'/%3E%3Cpath fill='%23140c22' d='M12 12h8v8h-8z'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://akashmanoj.si/">
+<meta name="theme-color" content="#140c22">
+<meta property="og:type" content="website"><meta property="og:url" content="https://akashmanoj.si/">
+<meta property="og:title" content="Akash Manoj"><meta property="og:description" content="Investment banker and builder. Capital, compute, and the machines they bring to life.">
+<meta property="og:image" content="https://akashmanoj.si/share.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Inter+Tight:wght@700;800&display=swap">
+<style>
+:root{color-scheme:dark;--soft:#d3c3d6;--line:#ffd9c43b;--night:#140c22;--sun:#ff8a4c;--head:'Inter Tight',Inter,Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--night)}
+body{margin:0;color:#fff;font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#ffffff70}a:hover{text-decoration-color:#fff}
+:focus-visible{outline:1px solid #fff;outline-offset:4px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
+#scene{position:fixed;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#scene.hit{cursor:pointer}#scene.drag{cursor:grabbing}
+#sky{position:fixed;inset:0;background:linear-gradient(90deg,#140c22d9,#140c2200 62%),linear-gradient(0deg,#140c22 2%,#140c2200 26%),linear-gradient(#170e28,#321848 34%,#6b2c62 58%,#b84a4c 78%,#e0703f 92%)}
+#grid{position:fixed;inset:0;background:linear-gradient(#ffd9c41c 1px,#0000 1px) 0 0/100% 120px,linear-gradient(90deg,#ffd9c41c 1px,#0000 1px) 0 0/120px 100%,linear-gradient(#ffd9c40d 1px,#0000 1px) 0 0/100% 24px,linear-gradient(90deg,#ffd9c40d 1px,#0000 1px) 0 0/24px 100%}
+.skip{position:fixed;left:16px;top:-60px;z-index:9;background:#fff;color:#000;padding:10px}.skip:focus{top:12px}
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);background:linear-gradient(#140c22 55%,#140c2200);pointer-events:none}
+header a{pointer-events:auto;text-decoration:none;padding:11px 0}
+header>a{font:800 17px var(--head);text-transform:uppercase}
+nav{display:flex;gap:30px}nav a{font:14px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--soft);transition:color .25s}nav a:hover,nav a[aria-current]{color:#fff}
+#next{position:fixed;z-index:5;right:max(4vw,16px);bottom:24px;min-height:44px;padding:8px 18px;border:0;border-radius:2px;font:800 16px var(--head);background:var(--sun);color:#1b0f24;transition:background .25s,color .25s}
+#next:hover{background:#fff}
+#part{position:fixed;z-index:2;left:60vw;bottom:24px;width:min(290px,calc(40vw - max(4vw,16px) - 135px));padding:10px 14px;background:#140c22e0;border:1px solid var(--line);opacity:0;pointer-events:none;line-height:1.4}
+#part small{display:block;font:13px/1.5 var(--mono);color:var(--soft)}#part b{display:block;font:800 21px/1.2 var(--head);text-transform:uppercase;color:var(--sun)}#part span{display:block;font-size:15px;margin-top:3px}
+#part i{position:absolute;left:10vw;bottom:100%;width:1px;height:15vh;background:#fff}#part i::before{content:'';position:absolute;left:-4px;top:-4px;width:9px;height:9px;background:#fff;box-shadow:0 0 0 3px #140c22}
+#part[data-n='3'] i{height:23vh}
+main{position:relative;z-index:1;pointer-events:none}
+.hero{height:100vh;height:100svh;min-height:540px;position:relative;overflow:clip}
+.intro{position:absolute;left:max(4vw,16px);bottom:clamp(28px,8vh,80px);width:min(430px,calc(100vw - 32px))}
+h1{position:relative;height:var(--h,170px);margin-bottom:22px}h1 span{position:absolute;opacity:0}h1 canvas{position:absolute;left:-70px;top:-70px;pointer-events:none}
+.kick{font:14px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;margin-bottom:16px;color:var(--soft)}
+.say{font:800 clamp(22px,2.1vw,29px)/1.08 var(--head);letter-spacing:-.012em;text-transform:uppercase}
+
+#tags a{font:500 15px/1.5 var(--mono);text-transform:uppercase;position:absolute;left:0;top:0;padding:7px 10px;text-decoration:none;white-space:nowrap;color:#fff;background:#140c22d0;will-change:transform}
+#tags a:hover,#tags a:focus-visible,#tags a.hit{color:#1b0f24;background:var(--sun)}
+#tags small{display:block;font:400 13px/1.3 var(--mono);text-transform:none;color:var(--soft)}#tags a:hover small,#tags a.hit small,#tags a:focus-visible small{color:#1b0f24}
+#tags{visibility:hidden}.live #tags{visibility:visible}.live #tags a{pointer-events:auto}.away #tags a{pointer-events:none}
+#wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sec{margin-top:30vh;min-height:100vh;min-height:100svh;padding:110px max(4vw,16px);display:flex;flex-direction:column;justify-content:center}
+.sec>div{width:min(540px,44vw);will-change:opacity,transform}.sec.in>div{pointer-events:auto}
+h2{position:relative;height:var(--h,70px);margin:0 0 30px}h2 span{position:absolute;opacity:0}h2 canvas{position:absolute;left:-70px;top:-70px;max-width:none;pointer-events:none}
+h3{font:500 15px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--soft);margin:40px 0 12px}
+.lead{font-size:19px;line-height:1.55;color:#f3e9f1}.lead+.lead{margin-top:14px}
+.row{border-top:1px solid var(--line);transition:border-color .25s}.row:last-child{border-bottom:1px solid var(--line)}.row:hover{border-top-color:#fff}
+summary,.flat{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;padding:15px 0}
+summary{cursor:pointer}summary::-webkit-details-marker{display:none}
+summary b,.flat b{font:700 21px/1.25 var(--head)}
+summary span,.flat span{grid-column:1;color:var(--soft);line-height:1.45}
+time,.when{font:14px/1.85 var(--mono);color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
+summary::after{content:'+';grid-column:2;grid-row:2;justify-self:end;font-size:22px;line-height:1}
+details[open] summary::after{content:'\2212'}
+.more{padding:0 44px 20px 0;color:#f3e9f1}.more p+p{margin-top:10px}
+.all{padding:10px 0;margin-bottom:10px;color:var(--soft)}.all:hover{color:#fff}
+.watch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:solid var(--line);border-width:1px 0 0 1px}
+.watch>*{display:block;text-align:left;border:solid var(--line);border-width:0 1px 1px 0;padding:14px 16px;text-decoration:none;line-height:1.4;background:#140c2299;transition:background .25s,color .25s}
+.watch>*:hover{background:var(--sun);color:#1b0f24}.watch>*:hover span{color:#1b0f24}
+.watch b{display:block;font:700 20px/1.3 var(--head)}.watch span{color:var(--soft);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.chips button{border:1px solid var(--line);border-radius:2px;font:14px var(--mono);text-transform:uppercase;padding:8px 13px;min-height:44px;background:#140c2299}
+.chips button:hover{border-color:#fff}.chips button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1b0f24}
+#posts a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;padding:13px 0;text-decoration:none}
+#posts b{font:700 19px/1.3 var(--head)}
+#posts span{grid-column:1;color:var(--soft);font-size:16px;line-height:1.45}
+.role{padding:0 0 14px}.role b{color:var(--sun)}.fund{display:flex;align-items:center;gap:6px 20px;margin:22px 0 26px}.fund b{flex:none;font:800 clamp(46px,5vw,68px)/1 var(--head);letter-spacing:-.03em}.fund span{max-width:13em;line-height:1.4}.ev{padding:16px 0 4px}.ev h3{font:700 22px/1.25 var(--head);text-transform:none;letter-spacing:0;color:#fff;margin:0 0 4px}.ev p{color:var(--soft)}.ev .num{margin:14px 0 16px}.ev .num b{font-size:clamp(25px,2.4vw,34px)}
+.num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0 26px}
+.num b{display:block;font:800 clamp(30px,3.1vw,44px)/1.1 var(--head);letter-spacing:-.02em}.num span{display:block;color:var(--soft);font-size:15px;line-height:1.4;margin-top:6px}
+.icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:28px 0 16px}
+.icons>*{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 4px 16px;border:1px solid var(--line);background:#140c2299;text-decoration:none;font:14px/1.3 var(--mono);white-space:nowrap;transition:background .2s,color .2s}
+.icons svg{width:34px;height:34px;fill:currentColor}.icons>*:hover,.logo:hover{background:var(--sun);color:#1b0f24}
+.addr{color:var(--soft);font:15px var(--mono)}
+.logo{flex:none;margin-left:auto;display:grid;place-items:center;width:68px;height:68px;border:1px solid var(--line);background:#140c2299;transition:background .2s,color .2s}.logo svg{width:36px;height:36px;fill:currentColor}
+footer{margin-top:40px;color:var(--soft);font-size:15px}
+@media(max-width:900px){
+ #part{left:16px;top:60px;bottom:auto;width:132px;padding:7px 10px}#part b{font-size:17px}#part span{font-size:13px;line-height:1.35}#part[data-n='3'] i,#part i{left:121px;bottom:auto;top:100%;width:1px;height:34px}#part i::before{top:auto;bottom:-4px}
+ .sec{overflow-x:clip}
+ #sky{background:linear-gradient(0deg,#140c22 4%,#140c2200 34%),linear-gradient(#170e28,#321848 34%,#6b2c62 58%,#b84a4c 78%,#e0703f 92%)}
+ header>a{display:none}header{padding-block:4px}nav{width:100%;justify-content:space-between;gap:0}nav a{padding:12px 2px}
+ .sec{padding-top:44vh;padding-top:44svh;padding-bottom:100px;justify-content:flex-start}.sec>div{width:min(620px,100%);margin:auto;margin-top:0}
+ .intro{bottom:84px;width:min(340px,calc(100vw - 32px))}h1{margin-bottom:14px}.kick{margin-bottom:10px}nav a{font-size:13px;letter-spacing:0}h2{margin-bottom:22px}.more{padding-right:0}
+}
+@media(max-width:420px){.icons{gap:7px}.icons>*{font-size:13px;padding:18px 2px 13px}.icons svg{width:28px;height:28px}.fund{gap:6px 12px}.fund span{font-size:15px}.fund b{font-size:42px}.logo{width:54px;height:54px}.logo svg{width:28px;height:28px}.num{grid-template-columns:1fr;gap:14px}.num span{margin-top:2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div id="sky"></div><div id="grid"></div><canvas id="scene" aria-hidden="true"></canvas>
+<a class="skip" href="#now">Skip to content</a>
+<header><a href="#top">Akash Manoj</a><nav aria-label="Sections"><a href="#now">Now</a><a href="#work">Work</a><a href="#builders">Builders</a><a href="#campus">Campus</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section class="hero" id="top">
+ <svg id="wires" aria-hidden="true"></svg>
+ <div id="tags"></div>
+ <div class="intro"><p class="kick">Investment Banker &amp; Builder</p><h1><span>Akash Manoj</span><canvas id="name" aria-hidden="true"></canvas></h1><p class="say">Capital, compute, and the machines they bring to life.</p></div>
+</section>
+
+<section class="sec" id="now"><div>
+ <h2><span>Now</span><canvas aria-hidden="true"></canvas></h2>
+ <p class="lead">I am an investment banker and builder, studying honors finance and history at The Ohio State University’s Fisher College of Business.</p>
+ <p class="lead">My work sits where capital meets emerging technology. I am building in physical AI and publishing independent research on the infrastructure behind it.</p>
+ <h3>Areas of Focus</h3>
+ <div class="watch">
+  <button data-go="Memory"><b>Memory</b><span>Read 2 posts</span></button>
+  <button data-go="Optics"><b>Optics</b><span>Read 3 posts</span></button>
+  <button data-go="Compute"><b>Inference</b><span>Turning compute into revenue. Read 5 posts</span></button>
+  <a href="https://x.com/akashmanojAI" target="_blank" rel="noopener"><b>Physical AI</b><span>Where I’m building. Follow on X</span></a>
+ </div>
+</div></section>
+
+<section class="sec" id="work"><div>
+ <h2><span>Work</span><canvas aria-hidden="true"></canvas></h2>
+ <button class="all">Open all</button>
+ <div>
+ <details class="row"><summary><b>William Blair</b><time>Jun–Aug 2026</time><span>Investment Banking Summer Analyst, Tech-Enabled Services. Received a return offer.</span></summary><div class="more"><p>Advised across real estate services and human capital management, supporting live sell-side work from the CIP through initial indications of interest. I completed the CIP, organized the databook and data room, assembled trading comparables, and built the EBITDA bridge.</p><p>I also contributed to the materials and financial analysis that won the largest mandate in group history.</p></div></details>
+ <details class="row"><summary><b>Nyrus</b><time>Jan–May 2026</time><span>Growth and Strategy. Led growth at a pre-seed agentic AI company.</span></summary><div class="more"><p>Nyrus automates how organizations gather, synthesize, analyze, and present data. I partnered with the CFO to bring on 4+ enterprise clients and directed outreach across healthcare, public policy, government, and digital marketing.</p></div></details>
+ <details class="row"><summary><b>J.P. Morgan</b><time>Jun–Aug 2025</time><span>Asset Management Summer Analyst. Constructed a multi-asset portfolio from the ground up.</span></summary><div class="more"><p>I led an eight-week capstone and presented the portfolio to managing directors. Alongside it, I reported daily and weekly flows across the multi-asset desks and fielded requests from internal and external clients.</p></div></details>
+ </div>
+</div></section>
+
+<section class="sec" id="builders"><div>
+ <h2><span>Builders</span><canvas aria-hidden="true"></canvas></h2>
+ <div class="flat role"><b>Head of Operations and Outreach</b><time>Aug 2026–Now</time></div>
+ <p class="lead">Builders is a nonprofit creating the startup ecosystem of the Midwest, with one ambition: to make it the Silicon Valley of the Midwest. I run all operations and all outreach.</p>
+ <div class="fund"><b>$550K</b><span>raised to write first checks into early-stage startups</span><a class="logo" href="https://joinbuilders.org/" target="_blank" rel="noopener" aria-label="Visit the Builders website" title="Visit the Builders website"><svg viewBox="-1 0 71 71" aria-hidden="true"><path d="M68.929 5.401V48.279C68.929 51.013 66.705 53.25 63.98 53.25H52.21V22.491C52.21 19.757 49.987 17.526 47.262 17.526H16.284V5.401C16.284 2.667 18.519.436 21.232.436H63.98C66.705.436 68.929 2.667 68.929 5.401ZM52.21 53.244V65.368C52.21 68.102 49.987 70.333 47.262 70.333H4.507C1.788 70.333-.441 68.102-.441 65.368V22.491C-.441 19.757 1.788 17.526 4.507 17.526H16.284V48.279C16.284 51.013 18.519 53.244 21.232 53.244H52.21Z"/></svg></a></div>
+ <div>
+ <div class="row ev"><h3>The Buildathon</h3><p>A global student hackathon, and the largest in Ohio’s history.</p><div class="num"><div><b>3,300+</b><span>signups in under 48 hours of outreach</span></div><div><b>350+</b><span>universities represented</span></div><div><b>49</b><span>countries represented</span></div></div></div>
+ <div class="row ev"><h3>The Startup Career Fair</h3><p>Built from nothing to connect Ohio State students with the companies shaping what comes next.</p><div class="num"><div><b>~30</b><span>startups in one room</span></div><div><b>~250</b><span>students in attendance</span></div><div><b>3 weeks</b><span>from idea to event</span></div></div></div>
+ </div>
+</div></section>
+
+<section class="sec" id="campus"><div>
+ <h2><span>Campus</span><canvas aria-hidden="true"></canvas></h2>
+ <p class="lead">The organizations I help lead, spanning private equity, public markets, and the next generation of finance leaders.</p>
+ 
+ <button class="all">Open all</button>
+ <div>
+ <details class="row"><summary><b>Scholars of Finance</b><time>2025–Now</time><span>Co-Founder and President, The Ohio State Chapter</span></summary><div class="more"><p>Selected as 1 of 37 students from 1,000+ applicants to establish a chapter of this nonprofit for finance leadership. We have guided 45+ students through its leadership and finance curriculum, with a 100% internship rate.</p></div></details>
+ <details class="row"><summary><b>Buckeye PEVC</b><time>2025–Now</time><span>Chief Investment Officer and TMT Sector Principal</span></summary><div class="more"><p>We pitched the take-private of Electronic Arts in spring 2025, months before the actual $55 billion buyout was announced that September. The pitch, built on a full LBO model and synergy analysis, took first place.</p><p>I was 1 of 17 selected from 300+ applicants. The group has also advised Kalshi and local businesses on software and marketing.</p></div></details>
+ <details class="row"><summary><b>Buckeye Capital Investors</b><time>2025–Now</time><span>Technology Sector Vice President</span></summary><div class="more"><p>Selected as 1 of 25 from 300+ applicants for a program in fundamental equity analysis. I now help lead technology coverage.</p></div></details>
+ <details class="row"><summary><b>Fisher Futures</b><time>Ohio State</time><span>Investment Banking Accelerator</span></summary><div class="more"><p>1 of 35 students chosen by faculty for a highly selective program in investment banking.</p></div></details>
+ <details class="row"><summary><b>Gamma Iota Sigma</b><time>2024–Now</time><span>Investment Banking Cohort Coordinator, Business Fraternity</span></summary><div class="more"><p>I coordinated a cohort of eight students through the fundamentals of investment banking and interview preparation.</p><p>I also organized a pickleball fundraiser that drew 50+ participants and raised $2,500 for the Orchid Endowment Fund.</p></div></details>
+ </div>
+ <h3>Interests</h3>
+ <p>Debate, Poker, Pickleball, Tennis, NBA, NFL, UFC, Ohio State Athletics, Fantasy Football, Game of Thrones, One Piece</p>
+</div></section>
+
+<section class="sec" id="writing"><div>
+ <h2><span>Writing</span><canvas aria-hidden="true"></canvas></h2>
+ <p class="lead">Independent research on semiconductors, software, and the transactions reshaping both. <a href="https://akashmanoj.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a></p>
+ <div class="chips" id="chips" role="group" aria-label="Filter posts by topic"></div>
+ <ul id="posts" aria-live="polite"></ul>
+</div></section>
+
+<section class="sec" id="contact"><div>
+ <h2><span>Contact</span><canvas aria-hidden="true"></canvas></h2>
+ <p class="lead">If you are building, financing, or studying AI infrastructure and physical AI, I would welcome the conversation.</p>
+ <div class="icons">
+ <a href="https://x.com/akashmanojAI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a>
+ <a href="https://www.linkedin.com/in/akashmanoj05/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452z"/></svg><span>LinkedIn</span></a>
+ <a href="https://akashmanoj.substack.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg><span>Substack</span></a>
+ <button id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v.9l-11 6.9L1 5.9V5a1 1 0 0 1 1-1zM1 8.3l11 6.9 11-6.9V19a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1z"/></svg><span aria-live="polite">Copy Email</span></button>
+ </div>
+ <p class="addr">manoj.15@osu.edu</p>
+ <footer>Columbus, Ohio. Last updated December 12, 2026. My writing reflects my own views and is not investment advice.</footer>
+</div></section>
+</main>
+<div id="part"><i></i><small></small><b></b><span></span></div>
+<button id="next">Now ↓</button>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+// To add a post: title, one line, date, topic, the last part of its Substack link
+const posts=[
+['Renting Compute','Neoclouds are a credit business that happens to rent GPUs','Nov 21','Compute','renting-compute-how-neoclouds-make'],
+['Memory Going Vertical','zHBM, 3D HBM, and the next leg of the memory trade','Nov 19','Memory','memory-going-vertical-zhbm-3d-hbm'],
+['Elections, War, and Rates','The macro forces putting pressure on the AI buildout','Nov 16','Macro','elections-war-and-rates-the-macro'],
+['Marvell Goes Vertical in Their Optics Stack','The $115 billion Lumentum deal, and why I disagree with the bears','Nov 11','Optics','marvell-goes-vertical-in-their-optics'],
+['The NAND Supply Constraint','Why Kioxia is a strong bet on the memory super-cycle','Jun 16','Memory','the-nand-supply-constraint-why-kioxia'],
+['Optics & Networking','The next ~$150 billion AI bottleneck','May 11','Optics','optics-and-networking-the-next-150'],
+['The Question Is Not Will Legacy Software Be Done, It Is When','A Salesforce case study','Apr 29','Software','the-question-is-not-will-legacy-software'],
+['GPUs to CPUs','The orchestration bottleneck','Apr 29','Compute','gpus-cpus-the-orchestration-bottleneck'],
+['Intel','The argument for America’s semiconductor fab','Apr 17','Compute','intel-nasdaq-intc-the-argument-for'],
+['The Bet on GRC Software','Breaking down the $2.5 billion NAVEX deal','Apr 13','Software','the-bet-on-grc-software'],
+['Adobe Deep Dive','What AI does to one of the largest software businesses','Apr 8','Software','adobe-deep-dive'],
+['The Foundation of Semiconductors','Writing down the fundamentals to learn them properly','Apr 5','Compute','the-foundation-of-semiconductors'],
+['Google Should Acquire Lightmatter','A photonics startup for the TPU’s next bottleneck','Apr 1','Optics','google-nasdaq-goog-should-acquire'],
+['The $35 Billion Bet by Synopsys','Chip design and physics simulation in one company','Apr 1','Software','the-35-billion-dollar-bet-by-synopsys'],
+['The Shift to Inference','How it is collapsing the FPGA market','Mar 30','Compute','the-shift-to-inference-how-the-shift']];
+const names={All:'All',Memory:'Memory',Optics:'Optics',Compute:'Compute and inference',Software:'Software',Macro:'Macro'};
+const show=k=>{
+ $('#chips').innerHTML=Object.keys(names).map(n=>`<button data-k="${n}" aria-pressed="${n==k}">${names[n]}</button>`).join('');
+ $('#posts').innerHTML=posts.filter(p=>k=='All'||p[3]==k).map(p=>`<li class="row" data-i="${posts.indexOf(p)}"><a href="https://akashmanoj.substack.com/p/${p[4]}" target="_blank" rel="noopener"><b>${p[0]}</b><time>${p[2]}</time><span>${p[1]}</span></a></li>`).join('')};
+show('All');
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b){show(b.dataset.k);$(`#chips [data-k=${b.dataset.k}]`).focus({preventScroll:true})}};
+$$('[data-go]').forEach(b=>b.onclick=()=>{show(b.dataset.go);measure();site.go(5)});
+$$('.all').forEach(b=>b.onclick=()=>{const d=$$('details',b.nextElementSibling),o=d.some(x=>!x.open);d.forEach(x=>x.open=o);b.textContent=o?'Close all':'Open all'});
+$('#copy').onclick=async()=>{const b=$('#copy span');try{await navigator.clipboard.writeText('manoj.15@osu.edu');b.textContent='Copied'}catch{const g=getSelection();g.selectAllChildren($('.addr'));b.textContent='Selected'}setTimeout(()=>b.textContent='Copy Email',2000)};
+// five pieces, five sections, top to bottom
+const layers=[['now','Now','Lid','Seals the package and spreads its heat'],['work','Work','Memory','Stacked chips that feed data to the processor'],['builders','Builders','Optics','Light-based links that connect it to other chips'],['campus','Campus','Processor','The logic die, where the computing happens'],['writing','Writing','Wiring','The interposer, linking memory and processor'],['contact','Contact','Base','The substrate, connecting the chip to the board']];
+$('#tags').innerHTML=layers.map(l=>`<a href="#${l[0]}">${l[1]}<small>${l[2]}</small></a>`).join('');
+const secs=[$('#top'),...layers.map(l=>$('#'+l[0]))],cols=secs.map((s,i)=>i?s.firstElementChild:null);
+const site=window.site={pos:0,into:0,hot:{},go:i=>{goal=i;scrollTo({top:spans[i][0]});clearTimeout(idle);idle=setTimeout(settle,400)}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let goal=null,spans=[],dir=1,lastY=scrollY,idle,touch=false;
+const measure=()=>{spans=secs.map(s=>[s.offsetTop,s.offsetTop+Math.max(0,s.offsetHeight-innerHeight)]);track()};
+const track=()=>{const y=scrollY,H=innerHeight;let f=0,seg=0;
+ spans.forEach((p,i)=>{if(y>=p[0]-1){seg=i;f=i;const n=spans[i+1];if(n&&y>p[1]){const t=Math.min(1,(y-p[1])/(n[0]-p[1]));f=i+t*t*(3-2*t)}}});
+ const a=Math.round(f);site.pos=f;site.into=Math.max(0,y-spans[a][0]);
+ cols.forEach((c,i)=>{if(!c)return;const o=Math.max(0,Math.min(1,1-Math.abs(f-i)*2.6)),d=spans[i][0]-y;c.style.opacity=o;c.style.transform=d>0&&!calm?`translateY(${-d*.8}px)`:'';secs[i].classList.toggle('in',o>.5)});
+ $('#sky').style.opacity=1-.36*Math.min(1,f)-.083*f;$('.intro').style.opacity=Math.max(0,1-f*3);document.documentElement.classList.toggle('away',f>.25);
+ $$('nav a').forEach((n,i)=>i==a-1?n.setAttribute('aria-current','true'):n.removeAttribute('aria-current'));
+ {const p=$('#part'),near=a?Math.max(0,1-Math.abs(f-a)*5):0;if(a&&p.dataset.n!=a){p.dataset.n=a;$('small',p).textContent=`Part ${a} of 6`;$('b',p).textContent=layers[a-1][2];$('span',p).textContent=layers[a-1][3]}p.style.opacity=near;p.style.transform=`translateY(${innerWidth<=900?-site.into:(1-near)*14}px)`}
+ $('#next').textContent=a<6?layers[a][1]+' \u2193':'Top \u2191';$('#next').dataset.to=a<6?a+1:0};
+// let go mid-flip and it finishes the flip for you
+const settle=()=>{const y=scrollY;if(goal!==null){if(Math.abs(y-spans[goal][0])<3)goal=null;else{scrollTo({top:spans[goal][0]});clearTimeout(idle);idle=setTimeout(settle,400)}return}if(touch||calm)return;for(let i=0;i<6;i++){const from=spans[i][1],to=spans[i+1][0];if(y>from+2&&y<to-2){const t=(y-from)/(to-from);scrollTo({top:dir>0?(t>.1?to:from):(t<.9?from:to)});return}}};
+addEventListener('scroll',()=>{if(scrollY!=lastY)dir=scrollY>lastY?1:-1;lastY=scrollY;track();clearTimeout(idle);idle=setTimeout(settle,150)},{passive:true});
+addEventListener('touchstart',()=>{touch=true;clearTimeout(idle)},{passive:true});
+addEventListener('touchend',()=>{touch=false;clearTimeout(idle);idle=setTimeout(settle,180)},{passive:true});
+for(const ev of['wheel','touchstart'])addEventListener(ev,()=>goal=null,{passive:true});
+addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const i=secs.indexOf($(a.getAttribute('href')));if(i<0)return;e.preventDefault();site.go(i);try{history.replaceState(null,'',a.hash)}catch{}});
+$('#next').onclick=e=>site.go(+e.currentTarget.dataset.to);
+addEventListener('keydown',e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k&&!e.metaKey&&!e.altKey&&!e.ctrlKey){e.preventDefault();site.go(Math.max(0,Math.min(6,(goal??Math.round(site.pos))+k)))}});
+// rows light up their part of the piece: 3 jobs share 4 memory stacks, 2 events = 2 optical modules, 5 campus groups = 5 rows on the processor, 15 posts = 15 traces
+const heat=(box,layer,find)=>{const set=v=>{site.hot[layer]=v;site.relight&&site.relight(layer)};
+ box.addEventListener('pointerover',e=>set(find(e.target)));box.addEventListener('pointerleave',()=>set(-1));box.addEventListener('focusin',e=>set(find(e.target)));box.addEventListener('focusout',()=>set(-1))};
+const nth=sel=>t=>{const r=t.closest(sel[0]);return r?$$(sel[1]).indexOf(r):-1};
+heat($('#work'),1,nth(['.row','#work .row']));
+heat($('#posts'),4,t=>{const r=t.closest('[data-i]');return r?+r.dataset.i:-1});
+heat($('#builders'),2,nth(['.ev','#builders .ev']));
+heat($('#campus'),3,nth(['.row','#campus .row']));
+{const G={B:'11111.11..1111..1111111.11..1111..1111111.',L:'11....11....11....11....11....111111111111',D:'11111.11..1111..1111..1111..1111..1111111.',E:'11111111....11....11111.11....11....111111',A:'.1111.11111111..1111..1111111111..1111..11',K:'11..1111.11.1111..111...1111..11.11.11..11',S:'.1111111....11.....1111.....11....1111111.',H:'11..1111..1111..1111111111..1111..1111..11',M:'11...11111.111111111111.1.1111...1111...1111...11',N:'11..11111.1111111111.11111..1111..1111..11',O:'.1111.11..1111..1111..1111..1111..11.1111.',J:'....11....11....11....1111..1111..11.1111.',W:'11...1111...1111...1111.1.111111111111.11111...11',R:'11111.11..1111..1111111.1111..11.11.11..11',I:'11111111111111',T:'111111111111..11....11....11....11....11..',G:'.1111111....11....11.11111..1111..11.11111',C:'.1111111....11....11....11....11.....11111',P:'11111.11..1111..1111111.11....11....11....',U:'11..1111..1111..1111..1111..1111..11.1111.'};
+ const blocks=(box,lines,cols,max,live)=>{const c=$('canvas',box),k=c.getContext('2d'),bits=[],rows=lines.length*9-2;let u,wide=0,raf,px=-999,py=-999,last=0;
+ lines.forEach((w,row)=>{let x=0;for(const ch of w){const g=G[ch],n=g.length/7;[...g].forEach((b,i)=>{if(b=='1')bits.push({c:x+i%n,r:row*9+(i/n|0),x:0,y:0,a:0,b:0,s:Math.random()})});x+=n+1}wide=Math.max(wide,x-1)});
+ const fit=()=>{u=Math.min(box.clientWidth/cols,max);box.style.setProperty('--h',u*rows+'px');const d=Math.min(devicePixelRatio,2),W=wide*u+140,H=u*rows+140;c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';k.setTransform(d,0,0,d,70*d,70*d);wake()};
+ const step=()=>{raf=0;let busy=false;k.clearRect(-70,-70,c.width,c.height);const R=u*5.5;
+  for(const t of bits){const hx=t.c*u,hy=t.r*u,dx=hx+t.x+u/2-px,dy=hy+t.y+u/2-py,d=Math.hypot(dx,dy)||1;if(d<R){const f=(1-d/R)*(2.2+t.s*2.4);t.a+=dx/d*f;t.b+=dy/d*f}
+   t.a=(t.a-t.x*.055)*.84;t.b=(t.b-t.y*.055)*.84;t.x=Math.max(-66,Math.min(66,t.x+t.a));t.y=Math.max(-66,Math.min(66,t.y+t.b));if(Math.abs(t.x)+Math.abs(t.y)+Math.abs(t.a)>.05)busy=true;
+   const q=t.r/rows,m=Math.min(1,Math.hypot(t.x,t.y)/40);k.fillStyle=`rgb(255,${250-q*62-m*80|0},${246-q*118-m*110|0})`;k.fillRect(hx+t.x,hy+t.y,u-1.2,u-1.2)}
+  if(busy||performance.now()-last<200)wake()};
+ const wake=()=>{if(!raf)raf=requestAnimationFrame(step)};
+ const poke=e=>{if(calm||!live())return;const b=box.getBoundingClientRect();px=e.clientX-b.left;py=e.clientY-b.top;if(py<-90||py>b.height+90){if(last){px=py=-999;last=0;wake()}return}last=performance.now();wake()};
+ addEventListener('pointermove',poke,{passive:true});addEventListener('pointerdown',poke,{passive:true});
+ addEventListener('pointerup',e=>{if(e.pointerType!='mouse')px=py=-999});
+ const toss=()=>{if(calm)return;for(const t of bits){t.x=(Math.random()-.5)*130;t.y=(Math.random()-.5)*130}wake()};new ResizeObserver(fit).observe(box);return toss};
+ blocks($('h1'),['AKASH','MANOJ'],35,12.4,()=>site.pos<.6)();
+ // each title assembles itself as its piece arrives
+ const toss=cols.map((c,i)=>c&&blocks($('h2',c),[$('h2 span',c).textContent.toUpperCase()],51,10.2,()=>Math.abs(site.pos-i)<.5));let at=0;
+ addEventListener('scroll',()=>{const n=Math.round(site.pos);if(n!=at){at=n;toss[n]&&toss[n]()}},{passive:true})}
+$$('.watch a').forEach(a=>{a.onpointerenter=()=>site.wave=1;a.onpointerleave=()=>site.wave=0});
+new ResizeObserver(measure).observe($('main'));addEventListener('resize',measure);measure();
+}
+</script>
+<script>
+function start3d(){try{
+const T=THREE,cv=document.getElementById('scene'),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const R=new T.WebGLRenderer({canvas:cv,alpha:true,premultipliedAlpha:true});R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
+const S=new T.Scene();S.fog=new T.Fog(0x120a1c,18,44);
+const C=new T.PerspectiveCamera(30,1,.1,120);
+const h=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)},m=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+// a dark studio with a few strip lights, for the reflections
+{const E=new T.Scene();E.background=new T.Color(0x020202);const box=(w,hh,x,y,z,v)=>{const o=new T.Mesh(new T.PlaneGeometry(w,hh),new T.MeshBasicMaterial({color:new T.Color(v,v,v),side:T.DoubleSide}));o.position.set(x,y,z);o.lookAt(0,0,0);E.add(o)};
+ box(9,.4,3,10,1.5,1.6);box(1,12,-10,1,2,7);box(.5,10,10,2,-3,8);box(7,.5,3,-8,4,2);box(5,2,5,6,9,.22);
+ const P=new T.PMREMGenerator(R);S.environment=P.fromScene(E,.025).texture;P.dispose()}
+const back=new T.DirectionalLight(0xffffff,.22);back.position.set(-9,-1,-6);S.add(back);
+S.add(new T.HemisphereLight(0xffffff,0x554466,.5));
+const torch=new T.PointLight(0xffffff,1.3,26,1.3);torch.position.set(3,4,7);S.add(torch);
+const slab=(w,t,d,r=.14)=>{const s=new T.Shape(),a=w/2-.03,b=d/2-.03;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);
+ const g=new T.ExtrudeGeometry(s,{depth:t-.06,bevelSize:.03,bevelThickness:.03,bevelSegments:3,curveSegments:8});g.rotateX(-Math.PI/2);g.translate(0,.03-t/2,0);return g};
+const mat=(c,o={})=>new T.MeshPhysicalMaterial({color:c,roughness:.3,metalness:.86,clearcoat:.8,clearcoatRoughness:.07,envMapIntensity:.85,...o});
+const seam=v=>new T.MeshBasicMaterial({color:new T.Color(v,v*.72,v*.42),toneMapped:false});
+const decal=(g,w,d,y,n,draw)=>{const c=document.createElement('canvas');c.width=n;c.height=Math.round(n*d/w);const t=new T.CanvasTexture(c);t.anisotropy=8;const o=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false}));o.rotation.x=-Math.PI/2;o.position.y=y;g.add(o);
+ const redo=hot=>{const k=c.getContext('2d');k.clearRect(0,0,c.width,c.height);k.globalAlpha=1;k.fillStyle=k.strokeStyle='#ffd08a';draw(k,c.width,c.height,hot);t.needsUpdate=true};redo(-1);return redo};
+const L=[0,1,2,3,4,5].map(()=>{const g=new T.Group();S.add(g);return g});
+const add=(g,geo,ma,x=0,y=0,z=0)=>{const o=new T.Mesh(geo,ma);o.position.set(x,y,z);g.add(o);return o};
+// 0 lid
+add(L[0],slab(4.9,.3,4.9,.34),mat(0xc4c4c4,{roughness:.5,metalness:.1,clearcoat:.3}));
+const etch=decal(L[0],4.4,4.4,.155,1024,(k,w)=>{k.fillStyle='#000';k.textBaseline='alphabetic';k.font='800 168px "Inter Tight",Inter,Arial,sans-serif';k.fillText('AKASH',50,190);k.fillText('MANOJ',50,350);k.beginPath();k.arc(w-74,w-74,16,0,7);k.fill()});
+// 1 four memory stacks
+const seams=[];{const s=slab(1.35,.15,1.9,.07),q=new T.BoxGeometry(1.33,.07,1.88);[[-1,-1.15],[1,-1.15],[-1,1.15],[1,1.15]].forEach(([x,z])=>{const g=seam(.7),b=mat(0x4b4156,{emissive:0xffffff,emissiveIntensity:0});g.body=b;seams.push(g);for(let i=0;i<8;i++){add(L[1],s,b,x,i*.2-.7,z);if(i<7)add(L[1],q,g,x,i*.2-.6,z)}})}
+// 2 optics: two modules with glowing fibre running out of each side
+const beams=[];{add(L[2],slab(4.3,.14,3.2,.12),Object.assign(mat(0x171a24,{roughness:.5,metalness:.2}),{k:.4}));
+ [-1,1].forEach(d=>{const g=seam(.8),body=mat(0x565b78,{emissive:0xffffff,emissiveIntensity:0});g.body=body;beams.push(g);add(L[2],slab(1.6,.34,2.6,.12),body,d*1.03,.24,0);
+  const lens=new T.CylinderGeometry(.13,.13,.05,16),fib=new T.CylinderGeometry(.045,.045,1.15,8);for(let i=0;i<3;i++)for(let j=0;j<5;j++)add(L[2],lens,g,d*1.03+(i-1)*.46,.42,(j-2)*.48);
+  for(let j=0;j<7;j++){const f=add(L[2],fib,g,d*2.4,.2,(j-3)*.36);f.rotation.z=Math.PI/2}})}
+// 3 logic die, one row per campus group
+add(L[3],slab(3.1,.22,4.3,.08),Object.assign(mat(0x060606,{roughness:.5,metalness:.3,clearcoat:.2}),{k:.3}));
+const die=decal(L[3],2.9,4.1,.115,820,(k,w,H,hot)=>{const a=w/3,b=H/5;for(let i=0;i<15;i++){const x=(i%3)*a+9,y=(i/3|0)*b+9,on=(i/3|0)==hot;k.globalAlpha=on?1:.8;k.lineWidth=7;k.strokeRect(x,y,a-18,b-18);if(on){k.fillRect(x,y,a-18,b-18);continue}const n=3+(h(i,2)*5|0),v=h(i,4)>.5;for(let j=0;j<n;j++)for(let c=0;c<4;c++){k.globalAlpha=h(i*9+j,c)<.42?.1:.95;const u=(a-42)/(v?n:4),r=(b-42)/(v?4:n);k.fillRect(x+14+(v?j:c)*u,y+14+(v?c:j)*r,u-11,r-11)}}});
+// 4 interposer, one trace per post
+add(L[4],slab(5,.1,4.4,.1),Object.assign(mat(0x060606,{roughness:.5,metalness:.2,clearcoat:.2}),{k:.3}));
+const trace=decal(L[4],4.8,4.2,.055,1024,(k,w,H,hot)=>{for(let i=0;i<15;i++){const g=i,b=i/5|0,y=40+i*(H-80)/14,x=w*(.2+.1*h(b,1))+(i%5)*34,d=(b%2?1:-1)*34;k.globalAlpha=hot<0?.9:g==hot?1:.1;k.lineWidth=g==hot?30:16;k.beginPath();k.moveTo(30,y);k.lineTo(x,y);k.lineTo(x+34,cl(y+d,10,H-10));k.lineTo(w-30-(i%3)*40,cl(y+d,10,H-10));k.stroke();k.beginPath();k.arc(30,y,15,0,7);k.fill()}});
+// 5 substrate, contacts underneath
+add(L[5],slab(6.2,.26,6.2,.24),mat(0x5b3a78,{roughness:.6,metalness:.05,clearcoat:.2}));
+{const gold=new T.MeshStandardMaterial({color:0xffb648,roughness:.35,metalness:.25,emissive:0xff9a2e,emissiveIntensity:.35}),chrome=gold,b=new T.InstancedMesh(new T.SphereGeometry(.17,16,12),gold,144),c=new T.InstancedMesh(new T.BoxGeometry(.24,.1,.13),chrome,40),M=new T.Matrix4();
+ for(let i=0;i<144;i++)b.setMatrixAt(i,M.makeTranslation(-2.64+(i%12)*.48,-.16,-2.64+(i/12|0)*.48));
+ for(let i=0;i<40;i++){const s=i%4,k=-2.4+(i>>2)*.53;c.setMatrixAt(i,M.makeTranslation(s<2?(s?2.82:-2.82):k,.17,s<2?k:(s>2?2.75:-2.75)))}L[5].add(b,c);
+ const legs=new T.InstancedMesh(new T.BoxGeometry(.2,.1,.62),gold,44),feet=new T.InstancedMesh(new T.BoxGeometry(.2,.34,.1),gold,44),Q=new T.Matrix4();
+ for(let i=0;i<44;i++){const k=(i%11)*.5-2.5;M.makeRotationY((i/11|0)*Math.PI/2);legs.setMatrixAt(i,Q.copy(M).multiply(new T.Matrix4().makeTranslation(k,.02,3.34)));feet.setMatrixAt(i,Q.copy(M).multiply(new T.Matrix4().makeTranslation(k,-.12,3.62)))}L[5].add(legs,feet)}
+// robot arm, hung from the ceiling, posed by two-bone inverse kinematics
+const shell=new T.MeshStandardMaterial({color:0xbdbdbd,roughness:.45,metalness:.25}),dark=new T.MeshStandardMaterial({color:0x4a4a4a,roughness:.4,metalness:.5}),lamp=seam(1);
+const arm=new T.Group();S.add(arm);const LEN=3.7,GR=1.75;
+const part=(p,geo,ma,x=0,y=0,z=0,rx=0,rz=0)=>{const o=add(p,geo,ma,x,y,z);o.rotation.set(rx,0,rz);return o},cyl=(a,b,l,n=20)=>new T.CylinderGeometry(a,b,l,n),bx=(a,b,c)=>new T.BoxGeometry(a,b,c);
+const [base,upper,fore,hand]=[0,1,2,3].map(()=>{const g=new T.Group();g.matrixAutoUpdate=false;arm.add(g);return g});
+part(base,cyl(1.25,1.05,.7),shell,0,.5);part(base,cyl(.8,.8,.5),dark,0,0);part(base,bx(1,1.1,1.1),shell,0,-.1);
+const limb=(g,w)=>{part(g,cyl(w*1.5,w*1.5,w*2.5),shell,0,0,0,Math.PI/2);part(g,cyl(w*.95,w*.95,w*2.7),dark,0,0,0,Math.PI/2);part(g,cyl(w*.45,w*.45,w*2.8),lamp,0,0,0,Math.PI/2);
+ for(const z of[-1,1])part(g,bx(w*1.3,LEN*.86,w*.42),shell,0,LEN/2,z*w*.78);part(g,bx(w*.8,LEN*.6,w*1.1),dark,0,LEN/2,0);part(g,cyl(w*.2,w*.2,LEN*.62,10),shell,w*1.05,LEN*.48,0);part(g,cyl(w*.32,w*.32,LEN*.3,10),dark,w*1.05,LEN*.36,0)};
+limb(upper,.5);limb(fore,.4);
+part(hand,cyl(.6,.6,1),shell,0,0,0,Math.PI/2);part(hand,cyl(.36,.36,1.1),lamp,0,0,0,Math.PI/2);part(hand,cyl(.42,.5,.6),dark,0,.5);part(hand,bx(1.5,.3,.8),shell,0,.85);
+const claw=[-1,1].map(k=>{const g=new T.Group();g.position.set(k*.5,.95,0);hand.add(g);part(g,bx(.24,.75,.6),shell,k*.16,.3,0,0,-k*.5);part(g,bx(.2,.62,.5),dark,k*.17,.85,0,0,k*.42);return g});
+const skins=L.map(g=>{const a=new Set();g.traverse(o=>o.material&&o.material.isMeshPhysicalMaterial&&a.add(o.material));return[...a]});
+const P0=new T.Vector3(),tgt=new T.Vector3(0,3,2),want=new T.Vector3(),dir=new T.Vector3(0,-1,0),wr=new T.Vector3(),al=new T.Vector3(),pe=new T.Vector3(),el=new T.Vector3(),nz=new T.Vector3(),bxv=new T.Vector3(),tmp=new T.Vector3(),M4=new T.Matrix4();let grip=1,awake=-9e9,pinch=0;
+const seat=(g,at,y,n,k)=>{bxv.crossVectors(y,n).normalize();g.matrix.makeBasis(bxv,y,n).setPosition(at);g.matrix.scale(tmp.set(k,k,k));g.matrixWorldNeedsUpdate=true};
+const pose=(t,dt,hero,gone)=>{const k=small?.5:m(.82,1,gone),a=LEN*k;P0.set(small?m(-vw*.36,vw*.3,gone):m(-vw*.17,vw*.25+3.1,gone),vh/2+(small?-.3:.35),small?-.5:0);
+ let held=0,hi=-1;L.forEach((g,i)=>{const d=cl(1-Math.abs(pos-i-1));if(d>held){held=d;hi=i}});
+ if(held>.82){v.set(0,0,(hi==5?1:-1)*[2.3,1.9,1.65,2,2.05,2.95][hi]);want.copy(L[hi].localToWorld(v))}
+ else if(hero>.5){const i=hov>=0?hov:Math.floor(t/2400)%6;
+  if(hov>=0||t-awake>2600||calm){v.set(hov<0&&!calm?Math.sin(t/900)*.6:0,0,0);want.copy(L[calm?0:hov<0?0:i].position);want.x-=(small?1.6:hov>0?3.2:3.5)*k;want.y+=(hov>0?.4:calm?.4:.2+Math.sin(t/1300)*.5)*k;want.z+=2.4*k;want.add(v)}
+  else want.set(cx*vw*.5,-cy*vh*.5,3)}
+ else{want.copy(L[Math.max(0,hi)].position);want.y+=2.6*k}
+ tgt.lerp(want,1-Math.pow(1-m(.09,.5,cl((held-.9)*10)),dt));
+ nz.set(cl((tgt.x-P0.x)*.12,-.6,.6)*hero,-1,.12).normalize();dir.lerp(nz,.1*dt).normalize();
+ wr.copy(tgt).addScaledVector(dir,-GR*k);al.subVectors(wr,P0);let d=al.length()||1;al.divideScalar(d);d=cl(d,.6*k,a*1.985);wr.copy(P0).addScaledVector(al,d);
+ const ht=Math.sqrt(Math.max(0,a*a-d*d/4));pe.set(m(-.35,1,gone),m(-1,.35,gone),-.3);pe.addScaledVector(al,-pe.dot(al)).normalize();el.copy(P0).addScaledVector(al,d/2).addScaledVector(pe,ht);
+ const n=v.crossVectors(al,pe).normalize();if(n.z<0)n.negate();const nn=n.clone();
+ seat(base,P0,tmp.set(0,1,0).clone(),new T.Vector3(0,0,1),k);seat(upper,P0,new T.Vector3().subVectors(el,P0).normalize(),nn,k);seat(fore,el,new T.Vector3().subVectors(wr,el).normalize(),nn,k);
+ const hn=new T.Vector3(gone,0,1-gone*.9).normalize();hn.addScaledVector(dir,-hn.dot(dir)).normalize();seat(hand,wr,dir.clone(),hn,k);
+ pinch*=Math.pow(.93,dt);const open=site.wave?.5+.5*Math.sin(t/110):held>.9?.12:hov>=0?.35:.8-pinch*.8;grip+=(open-grip)*.2*dt;claw.forEach((c,i)=>c.rotation.z=(i?-1:1)*(grip*.55-.08));arm.updateMatrixWorld(true)};
+// everything is drawn small, then rebuilt as dithered pixels you can push around
+const rt=new T.WebGLRenderTarget(2,2,{minFilter:T.LinearFilter,magFilter:T.LinearFilter}),U={t:{value:rt.texture},res:{value:new T.Vector2()},cell:{value:4},fine:{value:2},ptr:{value:new T.Vector3(-999,-999,0)},clk:{value:new T.Vector3(0,0,9)},rad:{value:90},time:{value:0},pos:{value:0},sun:{value:new T.Vector3()},quiet:{value:0},small:{value:0},into:{value:0}};
+const post=new T.Scene(),flat=new T.OrthographicCamera(-1,1,1,-1,0,1);post.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:U,transparent:true,depthTest:false,toneMapped:false,blending:T.NoBlending,vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`
+precision highp float;uniform sampler2D t;uniform vec2 res;uniform vec3 ptr,clk,sun;uniform float cell,fine,rad,time,pos,quiet,small,into;
+float b2(vec2 a){a=floor(a);return fract(a.x/2.+a.y*a.y*.75);}float b4(vec2 a){return b2(.5*a)*.25+b2(a);}float b8(vec2 a){return b4(.5*a)*.25+b2(a);}
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){vec2 id=floor(gl_FragCoord.xy/cell),q=fract(gl_FragCoord.xy/cell),c=(id+.5)*cell;float n=h(id);
+ vec2 d=c-ptr.xy;float r=length(d)+.01,f=exp(-r*r/(rad*rad))*ptr.z;vec2 off=d/r*f*rad*(.25+.9*n);
+ vec2 e=c-clk.xy;float w=length(e)+.01,ring=exp(-pow((w-clk.z*rad*9.)/(rad*.45),2.))*max(0.,1.-clk.z*.9);off+=e/w*ring*rad*(.3+.6*n);
+ vec2 s=(floor((c-off)/cell)+.5)*cell,uv=s/res;vec2 fi=floor(gl_FragCoord.xy/fine),fs=((fi+.5)*fine-off)/res;vec4 o=texture2D(t,fs);float a=step(.5,o.a);
+ float rim=0.;for(int i=0;i<8;i++){float an=float(i)*.7854;rim=max(rim,texture2D(t,uv+vec2(cos(an),sin(an))*cell*2.6/res).a);}
+ vec3 v=pow(clamp(o.rgb*.92,0.,1.),vec3(.78));float L=dot(v,vec3(.333)),ft=b8(fi)*.96+.02;vec3 ink=floor(v*5.+ft)/5.;
+ float th=b8(id)*.94+.04,g=step(.0,q.x)*step(q.x,.8)*step(q.y,.8);
+ float y=gl_FragCoord.y/res.y;vec3 lit=mix(vec3(1.,.62,.34),vec3(1.,.95,.93),smoothstep(.12,.62,y+L*.25));
+ vec2 sd=s-sun.xy;float sr=length(sd)/sun.z,top=sd.y/sun.z,sl=step(.0,top)+step(.28+.5*clamp(-top,0.,1.),fract(-top*5.));
+ float disc=smoothstep(1.02,.97,sr)*min(1.,sl),halo=exp(-max(0.,sr-1.)*2.6)*.3*step(1.,sr),hush=mix(1.,small>.5?smoothstep(.53,.66,uv.y)*(1.-into):smoothstep(.44,.6,uv.x),quiet);
+ float on=step(th,L),bg=0.;vec3 col=lit;
+ float sky=disc*(.5+.5*smoothstep(-1.,.9,top))*mix(1.,.62,quiet)+halo*mix(1.,.5,quiet);
+ float star=step(.9965,n)*smoothstep(.4,.9,y)*(.35+.3*pos)*(.6+.4*sin(time*1.7+n*900.));
+ float near=exp(-r*r/(rad*rad*3.))*.22*min(1.,ptr.z*1.6)+ring*.35;
+ bg=max(step(th,sky*hush),step(th,near*hush))*(1.-step(.3,rim));vec3 sc=mix(vec3(.86,.25,.45),vec3(1.,.72,.34),smoothstep(-1.,.8,top));
+ vec4 back=vec4(sc,1.)*bg;if(star*hush>.05&&bg<.5)back=vec4(vec3(1.,.9,.85)*star*2.,star*2.);
+ vec4 body=vec4(max(ink*mix(vec3(1.,.82,.72),vec3(1.),smoothstep(.1,.5,y)),vec3(.085,.045,.13)),1.);
+ vec4 res4=mix(back*g,body,step(.5,a));gl_FragColor=vec4(res4.rgb*(res4.a>0.?1.:0.),res4.a);}`})));
+const tags=document.getElementById('tags'),links=[...tags.children],wires=document.getElementById('wires'),NS='http://www.w3.org/2000/svg';
+const wire=links.map(()=>{const l=document.createElementNS(NS,'path');l.setAttribute('stroke','#fff');l.setAttribute('fill','none');l.setAttribute('stroke-opacity','.55');wires.append(l);return l});
+let W,H,small,vw,vh,hov=-1,pos=site.pos,mx=.3,my=-.2,cx=.3,cy=-.2,spin=0,vel=0,open=calm?1:0,raf=0,heatp=0,burst=9,drag=null,moved=0,t0=0;
+site.relight=l=>{const v=site.hot[l]??-1;if(l==1)seams.forEach((s,n)=>{const i=Math.max(0,n-1);{const b=v<0?.7:i==v?1:.06;s.color.setRGB(b,b*.72,b*.42)};s.body.emissiveIntensity=i==v?.55:0;s.body.k=v<0||i==v?1:.3});if(l==2)beams.forEach((s,i)=>{const b=v<0?.8:i==v?1:.08;s.color.setRGB(b,b*.72,b*.42);s.body.emissiveIntensity=i==v?.4:0;s.body.k=v<0||i==v?1:.35});if(l==3)die(v);if(l==4)trace(v);kick()};
+// slow machine: first draw fewer pixels, then give up on live 3D
+let seen=0,gaps=[],prevT=0,lowq=false;const pace=t=>{const g=t-prevT;prevT=t;if(calm||document.hidden||g>500||++seen<40)return;gaps.push(g);if(gaps.length<50)return;const md=gaps.sort((a,b)=>a-b)[25];gaps=[];seen=0;if(md>60&&lowq)startStill();else if(md>36&&!lowq){lowq=true;size()}};
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();startStill()});
+const kick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+links.forEach((a,i)=>{a.onmouseenter=a.onfocus=()=>{hov=i;kick()};a.onmouseleave=a.onblur=()=>{hov=-1;kick()}});
+const size=()=>{W=innerWidth;H=innerHeight;small=W<=900;const dp=lowq?1:Math.min(devicePixelRatio,2);R.setPixelRatio(dp);R.setSize(W,H,false);{const cs=Math.round((small?2.3:2.9)*(lowq?1.4:1)*dp),w=Math.floor(W*dp),hh=Math.floor(H*dp);U.cell.value=cs;U.res.value.set(w,hh);U.fine.value=Math.max(2,Math.round(cs/2));{const m=lowq?2:3;rt.setSize(Math.ceil(w/cs)*m,Math.ceil(hh/cs)*m)};U.rad.value=(small?58:92)*dp;U.small.value=small?1:0}C.aspect=W/H;const z=Math.max(21,small?4.35/(Math.tan(Math.PI/12)*C.aspect):0);C.position.set(0,0,z);S.fog.near=z+4;S.fog.far=z+27;C.updateProjectionMatrix();vh=2*z*Math.tan(Math.PI/12);vw=vh*C.aspect;kick()};
+// poses: in the stack, or pulled out and turned to face you
+const up=[3.75,1.85,.1,-1.1,-2.05,-3.1],shut=[1.2,.25,-.72,-1.02,-1.2,-1.42],tilt=[1.12,.82,1.05,1.08,1.02,1.08-Math.PI],big=[1.06,1.12,.98,1.12,1.04,.86],lift=L.map(()=>0);
+const X=new T.Vector3(1,0,0),Y=new T.Vector3(0,1,0),v=new T.Vector3(),A=new T.Vector3(),B=new T.Vector3(),q1=new T.Quaternion(),q2=new T.Quaternion(),qa=new T.Quaternion(),sq=new T.Quaternion();
+const turn=(out,yaw,x)=>out.setFromAxisAngle(Y,yaw).multiply(qa.setFromAxisAngle(X,x));
+function draw(t){raf=0;if(site.still)return;pace(t);const dt=Math.min(50,t-t0)/16.7;t0=t;
+ pos=calm?site.pos:pos+(site.pos-pos)*(1-Math.pow(.89,dt));open+=(1-open)*(1-Math.pow(.955,dt));cx+=(mx-cx)*.13*dt;cy+=(my-cy)*.13*dt;
+ if(!drag){spin+=vel*dt;vel*=Math.pow(.94,dt);if(pos>.5)spin*=Math.pow(.985,dt)}
+ const hero=cl(1-pos),gone=1-hero,bob=calm?0:Math.sin(t/1700)*.09;
+ sq.setFromAxisAngle(X,.46+cy*.08).multiply(qa.setFromAxisAngle(Y,.74+spin+cx*.16+pos*.5+(calm?0:Math.sin(t/5200)*.1)));
+ B.set(small?-vw*.1*hero:m(vw*.13,vw*.27,gone),(small?vh*(.165+.165*gone)+site.into/H*vh*gone:-.95*hero)+bob,-(small?24:15)*gone);const sc=small?m(.6,.7,gone):.82;
+ L.forEach((g,i)=>{const d=cl(1-Math.abs(pos-i-1)),e=d*d*(3-2*d);lift[i]+=((hov==i?hero:0)-lift[i])*.14*dt;
+  v.set(lift[i]*.7,m(shut[i],up[i],open*(1+gone*.15))*sc,lift[i]*.7).applyQuaternion(sq).add(B);
+  A.set(small?0:vw*.25,(small?vh*.24+site.into/H*vh:0)+bob*1.3,small?0:1.5);
+  g.position.copy(v).lerp(A,e);g.position.z+=Math.sin(e*Math.PI)*3.2;g.position.y+=Math.sin(e*Math.PI)*(pos>i+1?-1.2:1.2);
+  turn(q2,-.42+spin+cx*.28+(calm?0:Math.sin(t/3600)*.07),tilt[i]+cy*.16);q1.copy(sq).slerp(q2,e);
+  if(!calm)q1.multiply(qa.setFromAxisAngle(X,e*Math.PI*2));g.quaternion.copy(q1);skins[i].forEach(s=>s.envMapIntensity=m(.75+lift[i]*.8,1.5,e)*(s.k??1));g.scale.setScalar(m(sc,big[i]*(small?.7:1),e));g.updateMatrixWorld()});
+ torch.position.set(cx*vw*.5,-cy*vh*.5+1,7);pose(t,dt,hero,gone);
+ C.position.x=cx*.5;C.position.y=-cy*.3;C.lookAt(cx*.2,0,0);C.updateMatrixWorld();heatp+=((t-awake<900?1:0)-heatp)*.06*dt;if(burst<3)burst+=dt*.0167;
+ const D=U.res.value.x/W;U.ptr.value.set((cx+1)/2*W*D,(1-(cy+1)/2)*H*D,calm?0:heatp);U.clk.value.z=burst;U.time.value=calm?0:t/1000;U.pos.value=pos;U.quiet.value=gone;U.into.value=cl(site.into/H*2.6);
+ U.sun.value.set((small?.5:.665)*W*D,H*D*(small?m(.67,.77,cl(pos))-Math.max(0,pos-1)*.025:.47-pos*.104),(small?W*.4:Math.min(H*.37,W*.25))*D);
+ R.setRenderTarget(rt);R.clear();R.render(S,C);R.setRenderTarget(null);R.render(post,flat);
+ const vis=cl(1-pos*3.5)*cl(open*2-1);tags.style.opacity=wires.style.opacity=vis;
+ if(vis>0){const run=small?14:56,hw=[2.45,1.7,2.9,1.55,2.5,3.4],hd=[2.45,2.1,1.3,2.15,2.2,3.4],pts=L.map((g,i)=>{let best=[-1e9,0];for(const a of[-1,1])for(const b of[-1,1]){v.set(hw[i]*a,0,hd[i]*b);g.localToWorld(v);v.project(C);const x=(v.x+1)/2*W;if(x>best[0])best=[x,(1-v.y)/2*H]}return best}),lx=Math.min(W-(small?84:120),Math.max(...pts.map(p=>p[0]))+run);let last=-99;
+  pts.forEach((p,i)=>{const y=Math.max(p[1],last+(small?46:58));last=y;links[i].style.transform=`translate(${lx}px,${y-(small?25:28)}px)`;links[i].classList.toggle('hit',hov==i);wire[i].setAttribute('d',`M${p[0]},${p[1]}L${Math.max(p[0],lx-run*.4)},${y}H${lx+3}`)})}
+ root.classList.add('live');if(!document.hidden&&(!calm||drag||Math.abs(vel)>.0005))kick()}
+// hover, click and drag the chip itself
+const ray=new T.Raycaster(),pt=new T.Vector2(),pick=e=>{if(pos>.3)return-1;pt.set(e.clientX/W*2-1,1-e.clientY/H*2);ray.setFromCamera(pt,C);const r=ray.intersectObjects(L,true)[0];return r?L.indexOf(r.object.parent):-1};
+addEventListener('pointermove',e=>{mx=e.clientX/W*2-1;my=e.clientY/H*2-1;awake=performance.now();if(drag!==null){const d=e.clientX-drag;moved+=Math.abs(d);spin+=d*.007;vel=d*.004;drag=e.clientX}else if(e.target==cv&&e.pointerType=='mouse'){hov=pick(e);cv.classList.toggle('hit',hov>=0)}kick()},{passive:true});
+cv.addEventListener('pointerdown',e=>{mx=e.clientX/W*2-1;my=e.clientY/H*2-1;awake=performance.now();pinch=1;burst=0;{const D=U.res.value.x/W;U.clk.value.set(e.clientX*D,(H-e.clientY)*D,0)}drag=e.clientX;moved=0;vel=0;cv.classList.add('drag');cv.setPointerCapture(e.pointerId)});
+const drop=e=>{if(drag===null)return;drag=null;cv.classList.remove('drag');if(e.type=='pointerup'&&moved<6){const i=pick(e);if(i>=0)site.go(i+1)}};
+cv.addEventListener('pointerup',drop);cv.addEventListener('pointercancel',drop);cv.addEventListener('pointerleave',()=>{if(drag===null)hov=-1});
+addEventListener('resize',size);addEventListener('scroll',kick,{passive:true});document.addEventListener('visibilitychange',kick);
+size();if(document.fonts)document.fonts.load('800 40px "Inter Tight"').then(()=>{etch(-1);kick()});
+}catch(e){console.warn('3D unavailable, using still art',e);startStill()}}
+// no graphics acceleration: the same scenes as ready-made pixel art, drawn with plain 2D
+const MARKS={d:{"p":[[0.801,0.318],[0.759,0.462],[0.747,0.531],[0.745,0.66],[0.764,0.692],[0.825,0.757]],"x":0.869,"y":[0.318,0.462,0.535,0.66,0.732,0.805]},m:{"p":[[0.643,0.217],[0.587,0.28],[0.6,0.317],[0.581,0.37],[0.626,0.39],[0.726,0.422]],"x":0.763,"y":[0.217,0.28,0.336,0.393,0.45,0.506]}};
+function startStill(){if(site.still)return;site.still=true;
+ const old=document.getElementById('scene'),c=document.createElement('canvas'),k=c.getContext('2d'),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,Q=4;
+ c.id='scene';c.setAttribute('aria-hidden','true');c.style.cssText='cursor:default;touch-action:auto;inset:auto';old.replaceWith(c);
+ const tags=document.getElementById('tags'),links=[...tags.children],wires=document.getElementById('wires'),NS='http://www.w3.org/2000/svg';wires.replaceChildren();
+ const wire=links.map(()=>{const l=document.createElementNS(NS,'path');l.setAttribute('stroke','#fff');l.setAttribute('fill','none');l.setAttribute('stroke-opacity','.55');wires.append(l);return l});
+ const gc=document.createElement('canvas'),gk=gc.getContext('2d',{willReadFrequently:true});
+ const load=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
+ const hash=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
+ let set='',art=[],w=0,h=0,scale=1,ox=0,oy=0,now=-1,cur=null,mix=null,raf=0,px=-99,py=-99,hot=0,dirty=null;
+ const put=(img,x,y)=>k.putImageData(img,x,y);
+ const part=(x,y,n)=>{const o=new ImageData(n,n),A=new Uint32Array(o.data.buffer),B=new Uint32Array(cur.data.buffer),R=n/2.6;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const X=x+i,Y=y+j,gx=Math.floor(X/Q),gy=Math.floor(Y/Q),dx=gx*Q+2-px,dy=gy*Q+2-py,r=Math.hypot(dx,dy)+.01,q=Math.exp(-r*r/(R*R*.5))*hot*R*(.25+.9*hash(gx,gy))/r,sx=Math.round(X-dx*q),sy=Math.round(Y-dy*q);if(sx>=0&&sy>=0&&sx<w&&sy<h)A[j*n+i]=B[sy*w+sx]}return o};
+ const frame=t=>{raf=0;if(mix){const p=calm?1:Math.min(1,(t-mix.t)/420),o=new ImageData(w,h),A=new Uint32Array(o.data.buffer),a=new Uint32Array(mix.from.data.buffer),b=new Uint32Array(cur.data.buffer);for(let i=0;i<A.length;i++)A[i]=mix.n[i]<p?b[i]:a[i];put(o,0,0);if(p>=1)mix=null;else go();return}
+  const n=256;hot*=.94;if(dirty){put(part(dirty[0],dirty[1],n),dirty[0],dirty[1]);dirty=null}if(hot>.02){const x=Math.round(px-n/2),y=Math.round(py-n/2);put(part(x,y,n),x,y);dirty=[x,y];go()}};
+ const go=()=>{if(!raf)raf=requestAnimationFrame(frame)};
+ const noise=()=>{const n=new Float32Array(w*h);for(let i=0;i<n.length;i++)n[i]=hash((i%w)>>2,(i/w|0)>>2);return n};let grain;
+ const sync=()=>{const i=Math.max(0,Math.min(6,Math.round(site.pos))),vis=Math.max(0,1-site.pos*3.5);tags.style.opacity=wires.style.opacity=vis;
+  c.style.transform=innerWidth<=900?`translateY(${-site.into}px)`:'';if(!art[i]||i==now)return;const from=cur;gk.clearRect(0,0,w,h);gk.drawImage(art[i],0,0);cur=gk.getImageData(0,0,w,h);now=i;dirty=null;if(from&&from.width==w){mix={from,t:performance.now(),n:grain};go()}else put(cur,0,0)};
+ const fit=()=>{if(!w)return;const W=innerWidth,H=innerHeight,m=set=='m';scale=Math.max(H/h,W/w);if(m&&W>w/h*H*1.35)scale=Math.max(H/h,W/w*.8);c.style.width=w*scale+'px';c.style.height=h*scale+'px';ox=m?(W-w*scale)/2:W-w*scale;oy=(H-h*scale)/2;c.style.left=ox+'px';c.style.top=oy+'px';
+  const M=MARKS&&MARKS[set];if(M)links.forEach((a,i)=>{const X=Math.min(W-(m?92:120),M.x*w*scale+ox),y=M.y[i]*h*scale+oy;a.style.transform=`translate(${X}px,${y-(m?25:28)}px)`;wire[i].setAttribute('d',`M${M.p[i][0]*w*scale+ox},${M.p[i][1]*h*scale+oy}L${X-12},${y}H${X}`)});root.classList.add('live')};
+ const choose=async()=>{const s=innerWidth<=900?'m':'d';if(s!=set){set=s;const at=Math.max(0,Math.min(6,Math.round(site.pos))),ok=await load(`still/${s}${at}.png`),im=[];if(set!=s||!ok)return;im[at]=ok;for(let i=0;i<7;i++)if(i!=at)load(`still/${s}${i}.png`).then(g=>{im[i]=g;if(set==s)sync()});w=ok.width;h=ok.height;c.width=gc.width=w;c.height=gc.height=h;
+   art=im;grain=noise();now=-1;cur=null;mix=null}fit();sync()};
+ const poke=e=>{if(calm||!cur||mix)return;const b=c.getBoundingClientRect();px=(e.clientX-b.left)/scale;py=(e.clientY-b.top)/scale;hot=1;go()};
+ addEventListener('pointermove',poke,{passive:true});addEventListener('pointerdown',poke,{passive:true});addEventListener('scroll',sync,{passive:true});addEventListener('resize',choose);choose()}
+// pick: ?gl=off or #no-gpu forces the light version, for checking it
+{const soft=()=>{try{const c=document.createElement('canvas'),o={failIfMajorPerformanceCaveat:true},g=c.getContext('webgl2',o)||c.getContext('webgl',o);if(!g)return true;const x=g.getExtension('WEBGL_debug_renderer_info'),n=String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER)),l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext();return/swiftshader|llvmpipe|softpipe|software|basic render/i.test(n)}catch{return true}};
+ if(/gl=off/.test(location.search)||location.hash=='#no-gpu'||soft())startStill();
+ else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=start3d;s.onerror=startStill;document.body.append(s)}}
+</script></body></html>
