@@ -195,7 +195,7 @@ footer{margin-top:40px;color:var(--soft);font-size:15px}
  <button id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v.9l-11 6.9L1 5.9V5a1 1 0 0 1 1-1zM1 8.3l11 6.9 11-6.9V19a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1z"/></svg><span aria-live="polite">Copy Email</span></button>
  </div>
  <p class="addr">manoj.15@osu.edu</p>
- <footer>Columbus, Ohio. Last updated December 13, 2026. My writing reflects my own views and is not investment advice.</footer>
+ <footer>Columbus, Ohio. Last updated December 15, 2026. My writing reflects my own views and is not investment advice.</footer>
 </div></section>
 </main>
 <div id="part"><i></i><small></small><b></b><span></span></div>
@@ -205,6 +205,7 @@ footer{margin-top:40px;color:var(--soft);font-size:15px}
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 // To add a post: title, one line, date, topic, the last part of its Substack link
 const posts=[
+['The Ontology of Models','Why recursive self-improvement is not as close as people think','Dec 15','Software','the-ontology-of-models-why-rsi-is'],
 ['The Permanent Bifurcation','A manifesto on AI, depravity, and the end of the middle class','Dec 13','Macro','the-permanent-bifurcation-a-manifesto'],
 ['Renting Compute','Neoclouds are a credit business that happens to rent GPUs','Nov 21','Compute','renting-compute-how-neoclouds-make'],
 ['Memory Going Vertical','zHBM, 3D HBM, and the next leg of the memory trade','Nov 19','Memory','memory-going-vertical-zhbm-3d-hbm'],
@@ -278,7 +279,7 @@ addEventListener('keydown',e=>{if(e.metaKey||e.altKey||e.ctrlKey)return;const si
  const d={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1,' ':e.shiftKey?-1:1}[e.key];if(!d||e.key==' '&&e.target.closest('button,a,summary'))return;
  if(from!=to||edge(d)){e.preventDefault();if(!e.repeat&&from==to)turn(d)}else if(!secs[to].contains(document.activeElement))secs[to].focus({preventScroll:true})});
 const jump=()=>secs.findIndex(e=>'#'+e.id==location.hash);addEventListener('hashchange',()=>{const i=jump();if(i>=0)site.go(i)});
-// rows light up their part of the piece: 3 jobs share 4 memory stacks, 2 events = 2 optical modules, 5 campus groups = 5 rows on the processor, 16 posts = 16 traces
+// rows light up their part of the piece: 3 jobs share 4 memory stacks, 2 events = 2 optical modules, 5 campus groups = 5 rows on the processor, 17 posts = 17 traces
 const heat=(box,layer,find)=>{const set=v=>{site.hot[layer]=v;site.relight&&site.relight(layer)};
  box.addEventListener('pointerover',e=>set(find(e.target)));box.addEventListener('pointerleave',()=>set(-1));box.addEventListener('focusin',e=>set(find(e.target)));box.addEventListener('focusout',()=>set(-1))};
 const nth=sel=>t=>{const r=t.closest(sel[0]);return r?$$(sel[1]).indexOf(r):-1};
@@ -373,7 +374,7 @@ add(L[3],slab(3.1,.22,4.3,.08),Object.assign(mat(0x060606,{roughness:.5,metalnes
 const die=decal(L[3],2.9,4.1,.115,820,(k,w,H,hot)=>{const a=w/3,b=H/5;for(let i=0;i<15;i++){const x=(i%3)*a+9,y=(i/3|0)*b+9,on=(i/3|0)==hot;k.globalAlpha=on?1:.8;k.lineWidth=7;k.strokeRect(x,y,a-18,b-18);if(on){k.fillRect(x,y,a-18,b-18);continue}const n=3+(h(i,2)*5|0),v=h(i,4)>.5;for(let j=0;j<n;j++)for(let c=0;c<4;c++){k.globalAlpha=h(i*9+j,c)<.42?.1:.95;const u=(a-42)/(v?n:4),r=(b-42)/(v?4:n);k.fillRect(x+14+(v?j:c)*u,y+14+(v?c:j)*r,u-11,r-11)}}});
 // 4 interposer, one trace per post
 add(L[4],slab(5,.1,4.4,.1),Object.assign(mat(0x060606,{roughness:.5,metalness:.2,clearcoat:.2}),{k:.3}));
-const trace=decal(L[4],4.8,4.2,.055,1024,(k,w,H,hot)=>{for(let i=0;i<16;i++){const g=i,b=i/5|0,y=40+i*(H-80)/15,x=w*(.2+.1*h(b,1))+(i%5)*34,d=(b%2?1:-1)*34;k.globalAlpha=hot<0?.9:g==hot?1:.1;k.lineWidth=g==hot?30:16;k.beginPath();k.moveTo(30,y);k.lineTo(x,y);k.lineTo(x+34,cl(y+d,10,H-10));k.lineTo(w-30-(i%3)*40,cl(y+d,10,H-10));k.stroke();k.beginPath();k.arc(30,y,15,0,7);k.fill()}});
+const trace=decal(L[4],4.8,4.2,.055,1024,(k,w,H,hot)=>{for(let i=0;i<17;i++){const g=i,b=i/5|0,y=40+i*(H-80)/16,x=w*(.2+.1*h(b,1))+(i%5)*34,d=(b%2?1:-1)*34;k.globalAlpha=hot<0?.9:g==hot?1:.1;k.lineWidth=g==hot?30:16;k.beginPath();k.moveTo(30,y);k.lineTo(x,y);k.lineTo(x+34,cl(y+d,10,H-10));k.lineTo(w-30-(i%3)*40,cl(y+d,10,H-10));k.stroke();k.beginPath();k.arc(30,y,15,0,7);k.fill()}});
 // 5 substrate, contacts underneath
 add(L[5],slab(6.2,.26,6.2,.24),mat(0x5b3a78,{roughness:.6,metalness:.05,clearcoat:.2}));
 {const gold=new T.MeshStandardMaterial({color:0xffb648,roughness:.35,metalness:.25,emissive:0xff9a2e,emissiveIntensity:.35}),chrome=gold,b=new T.InstancedMesh(new T.SphereGeometry(.17,16,12),gold,144),c=new T.InstancedMesh(new T.BoxGeometry(.24,.1,.13),chrome,40),M=new T.Matrix4();
