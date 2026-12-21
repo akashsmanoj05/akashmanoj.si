@@ -1,511 +1,424 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Akash Manoj</title>
-<meta name="claude:search" content="Personal website and portfolio of Akash Manoj: work, campus leadership, essays on semiconductors and AI infrastructure, and contact links. A pixelated robot arm hangs over a 3D chip stack in front of an orange and purple sunset on graph paper; visitors push the pixels around, and scrolling has the arm present one piece per section while the sun sets.">
-<meta name="description" content="Akash Manoj is an investment banker and builder at Ohio State, writing on AI infrastructure and semiconductors.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23140c22'/%3E%3Cpath fill='%23ff8a4c' d='M8 8h16v16H8zM10 3h2v4h-2zm5 0h2v4h-2zm5 0h2v4h-2zM10 25h2v4h-2zm5 0h2v4h-2zm5 0h2v4h-2zM3 10h4v2H3zm0 5h4v2H3zm0 5h4v2H3zM25 10h4v2h-4zm0 5h4v2h-4zm0 5h4v2h-4z'/%3E%3Cpath fill='%23140c22' d='M12 12h8v8h-8z'/%3E%3C/svg%3E">
+<meta name="description" content="Akash Manoj is building in physical AI and writing about semiconductors, infrastructure, and the capital behind them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2055%2035%22%20width%3D%2250%22%20height%3D%2232%22%20fill%3D%22%23a6430e%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M0%2032h3L16%202h1l13%2030h4v1H19v-1h5l-3.4-8H8.4L5%2032h5v1H0zm9-9h11L14.5%2010z%22/%3E%3Cpath%20d%3D%22M19%202h9l9%2022%209-22h9v1h-4v29h4v1H41v-1h5V6L35%2033h-.6L22%203h-3z%22/%3E%3C/svg%3E">
 <link rel="canonical" href="https://akashmanoj.si/">
-<meta name="theme-color" content="#140c22">
-<meta property="og:type" content="website"><meta property="og:url" content="https://akashmanoj.si/">
-<meta property="og:title" content="Akash Manoj"><meta property="og:description" content="Investment banker and builder. Capital, compute, and the machines they bring to life.">
-<meta property="og:image" content="https://akashmanoj.si/share.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Inter+Tight:wght@700;800&display=swap">
-<style>
-:root{color-scheme:dark;--soft:#d3c3d6;--line:#ffd9c43b;--night:#140c22;--sun:#ff8a4c;--head:'Inter Tight',Inter,Arial,sans-serif;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;background:var(--night)}
-body{margin:0;color:#fff;font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#ffffff70}a:hover{text-decoration-color:#fff}
-:focus-visible{outline:1px solid #fff;outline-offset:4px}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}
-#scene{position:fixed;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
-#scene.hit{cursor:pointer}#scene.drag{cursor:grabbing}
-#sky{position:fixed;inset:0;background:linear-gradient(90deg,#140c22d9,#140c2200 62%),linear-gradient(0deg,#140c22 2%,#140c2200 26%),linear-gradient(#170e28,#321848 34%,#6b2c62 58%,#b84a4c 78%,#e0703f 92%)}
-#grid{position:fixed;inset:0;background:linear-gradient(#ffd9c41c 1px,#0000 1px) 0 0/100% 120px,linear-gradient(90deg,#ffd9c41c 1px,#0000 1px) 0 0/120px 100%,linear-gradient(#ffd9c40d 1px,#0000 1px) 0 0/100% 24px,linear-gradient(90deg,#ffd9c40d 1px,#0000 1px) 0 0/24px 100%}
-.skip{position:fixed;left:16px;top:-60px;z-index:9;background:#fff;color:#000;padding:10px}.skip:focus{top:12px}
-header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);background:linear-gradient(#140c22 55%,#140c2200);pointer-events:none}
-header a{pointer-events:auto;text-decoration:none;padding:11px 0}
-header>a{font:800 17px var(--head);text-transform:uppercase}
-nav{display:flex;gap:30px}nav a{font:14px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--soft);transition:color .25s}nav a:hover,nav a[aria-current]{color:#fff}
-#next{position:fixed;z-index:5;right:max(4vw,16px);bottom:24px;min-height:44px;padding:8px 18px;border:0;border-radius:2px;font:800 16px var(--head);background:var(--sun);color:#1b0f24;transition:background .25s,color .25s,opacity .25s}
-#next:hover{background:#fff}
-#part{position:fixed;z-index:2;left:60vw;bottom:24px;width:min(290px,calc(40vw - max(4vw,16px) - 135px));padding:10px 14px;background:#140c22e0;border:1px solid var(--line);opacity:0;pointer-events:none;line-height:1.4}
-#part small{display:block;font:13px/1.5 var(--mono);color:var(--soft)}#part b{display:block;font:800 21px/1.2 var(--head);text-transform:uppercase;color:var(--sun)}#part span{display:block;font-size:15px;margin-top:3px}
-#part i{position:absolute;left:10vw;bottom:100%;width:1px;height:calc(15vh + var(--gap,0px));background:#fff}#part i::before{content:'';position:absolute;left:-4px;top:-4px;width:9px;height:9px;background:#fff;box-shadow:0 0 0 3px #140c22}
-#part[data-n='3'] i{height:calc(23vh + var(--gap,0px))}
-main{position:relative;z-index:1;pointer-events:none}
-.hero{height:100vh;height:100svh;min-height:540px;position:relative;overflow:clip}
-.intro{position:absolute;left:max(4vw,16px);bottom:clamp(28px,8vh,80px);width:min(430px,34vw)}
-h1{position:relative;height:var(--h,170px);margin-bottom:22px}h1 span{position:absolute;opacity:0}h1 canvas{position:absolute;left:-70px;top:-70px;pointer-events:none}
-.kick{font:14px/1.5 var(--mono);letter-spacing:.04em;text-transform:uppercase;margin-bottom:16px;color:var(--soft)}
-.say{text-wrap:balance;font:800 clamp(21px,1.95vw,28px)/1.08 var(--head);letter-spacing:-.012em;text-transform:uppercase}
+<meta name="theme-color" content="#faf4e9">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://akashmanoj.si/">
+<meta property="og:title" content="Akash Manoj">
+<meta property="og:description" content="Akash Manoj is building in physical AI and writing about semiconductors, infrastructure, and the capital behind them.">
+<meta property="og:image" content="https://akashmanoj.si/share-orange.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Akash Manoj, Investment Banker and Operator. An industrial robot holds a chip against orange graph paper.">
+<meta name="twitter:card" content="summary_large_image">
+<noscript><style>.filters,.rotation{display:none!important}</style></noscript>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}h1,h2,p{margin:0}a,button{color:inherit;text-decoration:none}button,summary{cursor:pointer}button{background:none;border:none;padding:0;font:inherit}button,a,summary{transition:color .18s}a:hover,button:hover,summary:hover{color:var(--accent)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid currentColor;outline-offset:4px}i{font-style:normal}::selection{background:#713636;color:white}.site{max-width:1480px;margin:auto;padding:0 clamp(24px,6.2vw,108px)}header,nav,.social,.switch,footer,.headline,.cap,.atop,.filters{display:flex;align-items:center}header,footer,.headline,.cap,.atop{justify-content:space-between}header{padding:21px 0;border-bottom:1px solid var(--rule)}nav{gap:clamp(15px,2.35vw,40px);font-size:14px}nav a:hover,.down:hover{text-decoration:underline;text-underline-offset:5px}.eyebrow,time,.switch,.filters,footer,.cap,.place,.focus span,nav small{font:12px/1.5 'SFMono-Regular',Menlo,Consolas,monospace}.eyebrow{text-transform:uppercase;letter-spacing:.1em}.viewer{position:relative;min-width:0}.photos{position:relative;aspect-ratio:1.2}.shot,.shot img{position:absolute;width:100%;height:100%;inset:0;object-fit:contain}.shot{opacity:0;transition:opacity 1.25s ease-in-out}.shot.sel{opacity:1}.switch{justify-content:center;gap:24px}.switch button,.filters button,.cap button{color:var(--mut);padding:9px 0;white-space:nowrap}.switch button[aria-pressed=true],.filters button[aria-pressed=true],.switch button:hover,.filters button:hover,.cap button:hover{color:var(--ink);text-decoration:underline;text-underline-offset:6px}.block,.blurb{display:grid;grid-template-columns:26% minmax(0,1fr);border-top:1px solid var(--rule);padding:54px 0 72px;scroll-margin-top:12px}.block>div{min-width:0}h2{font-weight:500;font-size:clamp(24px,2.45vw,40px);letter-spacing:-.042em;line-height:1.08}.deck,.blurb p{font-size:clamp(18px,1.6vw,24px);letter-spacing:-.018em;line-height:1.43;max-width:54ch;margin-bottom:28px}.deck a{text-decoration:underline;text-underline-offset:4px}.filters{flex-wrap:wrap;gap:0 clamp(14px,2vw,36px);margin-bottom:18px}.post:not([hidden]),summary{display:grid;align-items:baseline;column-gap:20px;padding:19px 0;border-bottom:1px solid var(--rule);font-size:clamp(19px,1.6vw,26px);line-height:1.23;letter-spacing:-.024em}.post{grid-template-columns:68px 1fr 20px}summary{grid-template-columns:1fr auto 20px;list-style:none}summary::-webkit-details-marker{display:none}b{font-weight:500}summary:after{content:'+';grid-column:3;grid-row:1}details[open] summary:after{content:'−'}summary span,.post small,.more{color:var(--mut);display:block;font:15px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:0;margin-top:6px}summary span{grid-column:1/-2}.more{margin:20px 0 28px;max-width:70ch;color:inherit}.more p+p{margin-top:16px}details:first-child summary{padding-top:3px}time{color:var(--mut);letter-spacing:0}.moreposts{margin-top:24px;font-size:14px}.email{font-size:clamp(23px,3vw,50px);letter-spacing:-.04em}.social{gap:6px;margin:13px 0 -9px -12px;flex-wrap:wrap}footer{border-top:1px solid var(--rule);color:var(--mut);padding:22px 0 36px}
+@media(max-width:840px){.site{padding:0 4.5vw}.block,.blurb{grid-template-columns:23% minmax(0,1fr);padding:37px 0 48px}.post:not([hidden]),summary{column-gap:12px}nav{font-size:13px}}
+@media(max-width:650px){.site{padding:0 5.5vw}.block,.blurb{display:block}h2{font-size:30px}.block h2,.blurb h2{margin-bottom:24px}header{padding:15px 0}nav{justify-content:space-between;font-size:12px;gap:9px}.eyebrow{font-size:10px}summary span{grid-column:1/-1}.post{grid-template-columns:50px 1fr 14px}.post small,summary span{font-size:14px}.post:not([hidden]),summary{font-size:18px}.filters,time{font-size:11px}.filters{column-gap:15px}.switch{gap:20px}.deck,.blurb p{font-size:19px}summary{grid-template-columns:1fr auto 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.paper{--bg:#f6f3eb;--ink:#231f1a;--mut:#665f55;--rule:#cbc6ba;--accent:#80372b;--serif:'Times New Roman',Times,serif}.paper .site{max-width:1400px;padding:0 7.8vw}.mark{display:flex;color:var(--accent)}header{border-color:var(--ink)}.front{display:grid;grid-template-columns:56% 44%;align-items:center;padding:clamp(35px,4.4vw,69px) 0;gap:0}.eyebrow,.post i,.headline a{color:var(--accent)}h1,h2,.lead,.post span,summary b,.deck,.email{font-family:var(--serif);font-weight:400}h1{font-size:clamp(56px,7.9vw,124px);line-height:1.04;letter-spacing:-.054em;margin:21px 0 26px -5px}.lead{font-size:clamp(24px,2.32vw,37px);max-width:27ch;letter-spacing:-.026em;line-height:1.18;text-wrap:pretty}.bio{font-size:clamp(15px,1.28vw,19px);color:var(--mut);text-wrap:balance;line-height:1.54;margin:21px 0 0}.story .social{margin-top:20px}.social a{display:grid;place-items:center;width:44px;height:44px;border-radius:4px}.social a:focus-visible{color:var(--accent)}.photos{aspect-ratio:1.18;mix-blend-mode:multiply}.photos:before,.photos:after{position:absolute;content:'+';font:16px monospace;color:#918877}.photos:before{left:3%;top:3%}.photos:after{right:3%;bottom:3%}.switch{margin-top:15px}.switch button[aria-pressed=true]{color:var(--accent)}.chosen{border-top:1px solid;padding:32px 0 55px}.headline{margin-bottom:12px}.headline a{font-size:14px}.chosen .post{font-size:clamp(23px,2.08vw,35px);grid-template-columns:10% 1fr 25px}.chosen .post i{font:18px Arial}.post span,summary b{font-size:1.16em;line-height:1.08}.chosen .post span{font-size:1em}.paper h2{font-size:clamp(29px,3.07vw,48px);letter-spacing:-.045em}.deck{font-size:clamp(22px,2.12vw,31px)}.paper .block{border-color:var(--ink)}
+@media(max-width:1000px){.paper .site{padding:0 5vw}.switch{font-size:11px;gap:15px}.lead{margin-right:5%}.paper h1{font-size:8.3vw}.paper .block{grid-template-columns:26% 1fr}}
+@media(max-width:650px){.paper .site{padding:0 5.5vw}.mark svg{width:34px}.front{display:flex;flex-direction:column;align-items:stretch;padding:35px 0 25px}.paper h1{font-size:15vw;margin:13px 0 16px -2px}.lead{font-size:24px;max-width:27ch;margin:0}.bio{margin:15px 0 0;font-size:15px}.story .social{margin-top:10px}.viewer{width:88%;margin:26px auto 0}.photos{aspect-ratio:1.42}.switch{margin-top:8px}.chosen{padding:25px 0 38px}.chosen .post{grid-template-columns:48px 1fr 22px;font-size:21px}.headline a{font-size:12px}.paper nav{width:80%}.paper .block{display:block}}
+@media(max-width:370px){nav{font-size:11px}.paper nav{width:83%}}
 
-#tags a{font:500 15px/1.5 var(--mono);text-transform:uppercase;position:absolute;left:0;top:0;padding:7px 10px;text-decoration:none;white-space:nowrap;color:#fff;background:#140c22d0;will-change:transform}
-#tags a:hover,#tags a:focus-visible,#tags a.hit{color:#1b0f24;background:var(--sun)}
-#tags small{display:block;font:400 13px/1.3 var(--mono);text-transform:none;color:var(--soft)}#tags a:hover small,#tags a.hit small,#tags a:focus-visible small{color:#1b0f24}
-#tags{visibility:hidden}.live #tags{visibility:visible}.live #tags a{pointer-events:auto}.away #tags a{pointer-events:none}
-#wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.sec{margin-top:30vh;min-height:100vh;min-height:100svh;padding:110px max(4vw,16px);display:flex;flex-direction:column;justify-content:center}
-.sec>div{width:min(540px,44vw);will-change:opacity,transform}
-h2{position:relative;height:var(--h,70px);margin:0 0 30px}h2 span{position:absolute;opacity:0}h2 canvas{position:absolute;left:-70px;top:-70px;max-width:none;pointer-events:none}
-h3{font:500 15px var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--soft);margin:40px 0 12px}
-.lead{font-size:19px;line-height:1.55;color:#f3e9f1}.lead+.lead{margin-top:14px}
-.row{border-top:1px solid var(--line);transition:border-color .25s}.row:last-child{border-bottom:1px solid var(--line)}.row:hover{border-top-color:#fff}
-summary,.flat{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;padding:15px 0}
-summary{cursor:pointer}summary::-webkit-details-marker{display:none}
-summary b,.flat b{font:700 21px/1.25 var(--head)}
-summary span,.flat span{grid-column:1;color:var(--soft);line-height:1.45}
-time,.when{font:14px/1.85 var(--mono);color:var(--soft);white-space:nowrap;font-variant-numeric:tabular-nums}
-summary::after{content:'+';grid-column:2;grid-row:2;justify-self:end;font-size:22px;line-height:1}
-details[open] summary::after{content:'\2212'}
-.more{padding:0 44px 20px 0;color:#f3e9f1}.more p+p{margin-top:10px}
-.all{padding:10px 0;margin-bottom:10px;color:var(--soft)}.all:hover{color:#fff}
-.watch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:solid var(--line);border-width:1px 0 0 1px}
-.watch>*{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:baseline;gap:2px 10px;text-align:left;border:solid var(--line);border-width:0 1px 1px 0;padding:0 16px 15px;text-decoration:none;line-height:1.4;background:#140c22b3;transition:background .25s,color .25s}
-.watch canvas{grid-column:1/-1;display:block;width:calc(100% + 32px);height:88px;margin:0 -16px 11px;border-bottom:1px solid var(--line);image-rendering:pixelated}
-.watch b{font:700 21px/1.25 var(--head)}.watch i{font:normal 14px/1.4 var(--mono);color:var(--sun);white-space:nowrap}.watch span{grid-column:1/-1;color:var(--soft);font-size:15px}
-.watch>*:hover,.watch>*:focus-visible{background:var(--sun);color:#1b0f24}.watch>*:hover :is(span,i),.watch>*:focus-visible :is(span,i){color:#1b0f24}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
-.chips button{border:1px solid var(--line);border-radius:2px;font:14px var(--mono);text-transform:uppercase;padding:8px 13px;min-height:44px;background:#140c2299}
-.chips button:hover{border-color:#fff}.chips button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#1b0f24}
-#posts a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;padding:13px 0;text-decoration:none}
-#posts b{font:700 19px/1.3 var(--head)}
-#posts span{grid-column:1;color:var(--soft);font-size:16px;line-height:1.45}
-.role{padding:0 0 14px}.role b{color:var(--sun)}.fund{display:flex;align-items:center;gap:6px 20px;margin:22px 0 26px}.fund b{flex:none;font:800 clamp(46px,5vw,68px)/1 var(--head);letter-spacing:-.03em}.fund span{max-width:13em;line-height:1.4}.ev{padding:16px 0 4px}.ev h3{font:700 22px/1.25 var(--head);text-transform:none;letter-spacing:0;color:#fff;margin:0 0 4px}.ev p{color:var(--soft)}.ev .num{margin:14px 0 16px}.ev .num b{font-size:clamp(25px,2.4vw,34px)}
-.num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0 26px}
-.num b{display:block;font:800 clamp(30px,3.1vw,44px)/1.1 var(--head);letter-spacing:-.02em}.num span{display:block;color:var(--soft);font-size:15px;line-height:1.4;margin-top:6px}
-.icons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:28px 0 16px}
-.icons>*{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 4px 16px;border:1px solid var(--line);background:#140c2299;text-decoration:none;font:14px/1.3 var(--mono);white-space:nowrap;transition:background .2s,color .2s}
-.icons svg{width:34px;height:34px;fill:currentColor}.icons>*:hover,.logo:hover{background:var(--sun);color:#1b0f24}
-.addr{color:var(--soft);font:15px var(--mono)}
-.logo{flex:none;margin-left:auto;display:grid;place-items:center;width:68px;height:68px;border:1px solid var(--line);background:#140c2299;transition:background .2s,color .2s}.logo svg{width:36px;height:36px;fill:currentColor}
-footer{margin-top:40px;color:var(--soft);font-size:15px}
-:where(.deck,.deck body){height:100%;overflow:hidden}
-:where(.deck) main{position:fixed;inset:0}
-:where(.deck) .hero,:where(.deck) .sec{position:absolute;inset:0;height:auto;min-height:0;margin:0;visibility:hidden}
-:where(.deck) .sec{padding-block:78px 70px;overflow:hidden auto;overscroll-behavior:none;scrollbar-width:thin;scrollbar-color:#ffd9c455 #0000;justify-content:flex-start;pointer-events:auto;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;cursor:grab;outline:0}
-:where(.still) .sec{cursor:auto}:where(.deck) .sec>div{flex:none;margin:auto 0;cursor:auto;user-select:text;-webkit-user-select:text}
-.deck main>.on{visibility:visible}
-/* the button stays quiet while there is more to read, and fills in at the end of the page */
-.more-below #next{background:#140c22e6;color:#fff;box-shadow:inset 0 0 0 1px var(--line)}.more-below #next:hover{background:#fff;color:#1b0f24}
-@media(max-width:560px),(max-width:800px) and (min-height:561px),(max-width:1100px) and (orientation:portrait){
- .more-below #next{opacity:0;pointer-events:none}
- /* phones: a slim bar under the chip, so it can never cover a part */
- #part{--in:max(4vw,16px,calc(50vw - 310px));left:var(--in);right:var(--in);top:44vh;bottom:auto;width:auto;height:58px;padding:0 12px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-content:center;column-gap:14px}#part i{display:none}#part small{font-size:13px;line-height:1.3}#part b{font-size:17px;grid-row:2}#part span{grid-area:1/2/3/3;align-self:center;margin:0;padding-left:14px;border-left:1px solid var(--line);font-size:14px;line-height:1.35}
- .sec{overflow-x:clip}
- #sky{background:linear-gradient(0deg,#140c22 4%,#140c2200 34%),linear-gradient(#170e28,#321848 34%,#6b2c62 58%,#b84a4c 78%,#e0703f 92%)}
- header>a{display:none}header{padding-block:4px}nav{width:100%;justify-content:space-between;gap:0}nav a{padding:12px 2px}
- .sec{padding-top:calc(44vh + 82px);padding-bottom:100px;justify-content:flex-start}.sec>div{width:min(620px,100%);margin:auto;margin-top:0}
- .intro{bottom:84px;width:min(340px,calc(100vw - 32px))}h1{margin-bottom:14px}.kick{margin-bottom:10px}nav a{font-size:13px;letter-spacing:0}h2{margin-bottom:22px}.more{padding-right:0}
+.switch .rotation{display:grid;place-items:center;width:28px;height:36px;margin:0 -8px;flex:none}
+.rotation .play,.rotation.stopped .pause{display:none}
+.rotation.stopped .play{display:block}
+#builders summary .count{grid-column:2;grid-row:1;font:12px/1.5 Menlo,Consolas,monospace;margin:0;white-space:nowrap}
+#builders details{container-type:inline-size}
+@container (max-width:460px){
+ #builders summary{grid-template-columns:1fr 20px;row-gap:5px}
+ #builders summary .count{grid-column:1;grid-row:2}
+ #builders summary:after{grid-column:2}
 }
-@media(max-width:560px),(max-height:560px){#tags a{padding:3px 8px}}
-@media(max-height:740px) and (max-width:560px),(min-width:561px) and (max-height:560px) and (orientation:landscape){#tags small{display:none}}
-/* a phone on its side: words left, chip right */
-@media(min-width:561px) and (max-height:560px) and (orientation:landscape){
- .more-below #next{opacity:0;pointer-events:none}
- .hero{min-height:0}.intro{bottom:20px;width:min(300px,34vw)}h1{margin-bottom:12px}.kick{font-size:12px;margin-bottom:8px}.say{font-size:17px}
- .sec{padding-top:64px;padding-bottom:64px}.sec>div{width:50vw}h2{margin-bottom:20px}
- #part{left:calc(max(4vw,16px) + 50vw + 10px);bottom:12px;width:auto;padding:5px 11px}#part i,#part span{display:none}#part small{line-height:1.3}#part b{font-size:17px}
- .icons{gap:4px}.icons>*{font-size:13px;padding:16px 0 12px}.icons svg{width:28px;height:28px}
+@media(max-width:370px){.switch{gap:10px}.headline a{font-size:11px}.headline h2{font-size:26px}}
+/* Paper and graph ruling are behind the content. */
+.paper{isolation:isolate;--noise:.055;--fine:.041;--major:.044}
+.paper::before,.paper::after{
+ content:"";position:fixed;inset:0;z-index:-2;pointer-events:none
 }
-@media(max-width:900px) and (max-height:560px) and (orientation:landscape){header>a{display:none}header{padding-block:4px}nav{width:100%;justify-content:space-between;gap:0}nav a{padding:12px 2px;font-size:13px;letter-spacing:0}.num{grid-template-columns:1fr;gap:14px}.num span{margin-top:2px}.fund b{font-size:42px}.logo{width:54px;height:54px}}
-@media(min-width:700px) and (max-width:1100px) and (orientation:portrait){.intro{width:52vw}}
-@media(max-width:600px) and (orientation:landscape){#part b{font-size:14px}#part small{font-size:12px}}
-@media(max-width:560px){.watch>*{padding:0 12px 13px}.watch canvas{width:calc(100% + 24px);margin:0 -12px 10px}.watch i{grid-column:1/-1;grid-row:4;margin-top:4px}}
-@media(max-width:350px){.say{font-size:18px}h1{margin-bottom:10px}#part span{font-size:13px;line-height:1.25}}
-@media(max-width:420px){.icons{gap:7px}.icons>*{font-size:13px;padding:18px 2px 13px}.icons svg{width:28px;height:28px}.fund{gap:6px 12px}.fund span{font-size:15px}.fund b{font-size:42px}.logo{width:54px;height:54px}.logo svg{width:28px;height:28px}.num{grid-template-columns:1fr;gap:14px}.num span{margin-top:2px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body>
-<div id="sky"></div><div id="grid"></div><canvas id="scene" aria-hidden="true"></canvas>
-<a class="skip" href="#now">Skip to content</a>
-<header><a href="#top">Akash Manoj</a><nav aria-label="Sections"><a href="#now">Now</a><a href="#work">Work</a><a href="#builders">Builders</a><a href="#campus">Campus</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav></header>
-<main>
-<section class="hero" id="top">
- <svg id="wires" aria-hidden="true"></svg>
- <div id="tags"></div>
- <div class="intro"><p class="kick">Investment Banker &amp; Builder</p><h1><span>Akash Manoj</span><canvas id="name" aria-hidden="true"></canvas></h1><p class="say">Capital, compute, and the machines they bring to life.</p></div>
-</section>
-
-<section class="sec" id="now"><div>
- <h2><span>Now</span><canvas aria-hidden="true"></canvas></h2>
- <p class="lead">I am an investment banker and builder, studying honors finance and history at The Ohio State University’s Fisher College of Business.</p>
- <p class="lead">My work sits where capital meets emerging technology. I am building in physical AI and publishing independent research on the infrastructure behind it.</p>
- <h3>Areas of Focus</h3>
- <div class="watch">
-  <button data-go="Memory"><canvas aria-hidden="true"></canvas><b>Memory</b><i></i><span>The supply that sets the pace</span></button>
-  <button data-go="Optics"><canvas aria-hidden="true"></canvas><b>Optics</b><i></i><span>Moving data at the speed of light</span></button>
-  <button data-go="Compute"><canvas aria-hidden="true"></canvas><b>Inference</b><i></i><span>Turning compute into revenue</span></button>
-  <a href="https://x.com/akashmanojAI" target="_blank" rel="noopener"><canvas aria-hidden="true"></canvas><b>Physical AI</b><i>On X ↗</i><span>Where I’m building</span></a>
- </div>
-</div></section>
-
-<section class="sec" id="work"><div>
- <h2><span>Work</span><canvas aria-hidden="true"></canvas></h2>
- <button class="all">Open all</button>
- <div>
- <details class="row"><summary><b>William Blair</b><time>Jun–Aug 2026</time><span>Investment Banking Summer Analyst, Tech-Enabled Services. Received a return offer.</span></summary><div class="more"><p>Advised across real estate services and human capital management, supporting live sell-side work from the CIP through initial indications of interest. I completed the CIP, organized the databook and data room, assembled trading comparables, and built the EBITDA bridge.</p><p>I also contributed to the materials and financial analysis that won the largest mandate in group history.</p></div></details>
- <details class="row"><summary><b>Nyrus</b><time>Jan–May 2026</time><span>Growth and Strategy. Led growth at a pre-seed agentic AI company.</span></summary><div class="more"><p>Nyrus automates how organizations gather, synthesize, analyze, and present data. I partnered with the CFO to bring on 4+ enterprise clients and directed outreach across healthcare, public policy, government, and digital marketing.</p></div></details>
- <details class="row"><summary><b>J.P. Morgan</b><time>Jun–Aug 2025</time><span>Asset Management Summer Analyst. Constructed a multi-asset portfolio from the ground up.</span></summary><div class="more"><p>I led an eight-week capstone and presented the portfolio to managing directors. Alongside it, I reported daily and weekly flows across the multi-asset desks and fielded requests from internal and external clients.</p></div></details>
- </div>
-</div></section>
-
-<section class="sec" id="builders"><div>
- <h2><span>Builders</span><canvas aria-hidden="true"></canvas></h2>
- <div class="flat role"><b>Head of Operations and Outreach</b><time>Aug 2026–Now</time></div>
- <p class="lead">Builders is a nonprofit creating the startup ecosystem of the Midwest, with one ambition: to make it the Silicon Valley of the Midwest. I run all operations and all outreach.</p>
- <div class="fund"><b>$550K</b><span>raised to write first checks into early-stage startups</span><a class="logo" href="https://joinbuilders.org/" target="_blank" rel="noopener" aria-label="Visit the Builders website" title="Visit the Builders website"><svg viewBox="-1 0 71 71" aria-hidden="true"><path d="M68.929 5.401V48.279C68.929 51.013 66.705 53.25 63.98 53.25H52.21V22.491C52.21 19.757 49.987 17.526 47.262 17.526H16.284V5.401C16.284 2.667 18.519.436 21.232.436H63.98C66.705.436 68.929 2.667 68.929 5.401ZM52.21 53.244V65.368C52.21 68.102 49.987 70.333 47.262 70.333H4.507C1.788 70.333-.441 68.102-.441 65.368V22.491C-.441 19.757 1.788 17.526 4.507 17.526H16.284V48.279C16.284 51.013 18.519 53.244 21.232 53.244H52.21Z"/></svg></a></div>
- <div>
- <div class="row ev"><h3>The Buildathon</h3><p>A global student hackathon, and the largest in Ohio’s history.</p><div class="num"><div><b>3,300+</b><span>signups in under 48 hours of outreach</span></div><div><b>350+</b><span>universities represented</span></div><div><b>49</b><span>countries represented</span></div></div></div>
- <div class="row ev"><h3>The Startup Career Fair</h3><p>Built from nothing to connect Ohio State students with the companies shaping what comes next.</p><div class="num"><div><b>~30</b><span>startups in one room</span></div><div><b>~250</b><span>students in attendance</span></div><div><b>3 weeks</b><span>from idea to event</span></div></div></div>
- </div>
-</div></section>
-
-<section class="sec" id="campus"><div>
- <h2><span>Campus</span><canvas aria-hidden="true"></canvas></h2>
- <p class="lead">The organizations I help lead, spanning private equity, public markets, and the next generation of finance leaders.</p>
- 
- <button class="all">Open all</button>
- <div>
- <details class="row"><summary><b>Scholars of Finance</b><time>2025–Now</time><span>Co-Founder and President, The Ohio State Chapter</span></summary><div class="more"><p>Selected as 1 of 37 students from 1,000+ applicants to establish a chapter of this nonprofit for finance leadership. We have guided 45+ students through its leadership and finance curriculum, with a 100% internship rate.</p></div></details>
- <details class="row"><summary><b>Buckeye PEVC</b><time>2025–Now</time><span>Chief Investment Officer and TMT Sector Principal</span></summary><div class="more"><p>We pitched the take-private of Electronic Arts in spring 2025, months before the actual $55 billion buyout was announced that September. The pitch, built on a full LBO model and synergy analysis, took first place.</p><p>I was 1 of 17 selected from 300+ applicants. The group has also advised Kalshi and local businesses on software and marketing.</p></div></details>
- <details class="row"><summary><b>Buckeye Capital Investors</b><time>2025–Now</time><span>Technology Sector Vice President</span></summary><div class="more"><p>Selected as 1 of 25 from 300+ applicants for a program in fundamental equity analysis. I now help lead technology coverage.</p></div></details>
- <details class="row"><summary><b>Fisher Futures</b><time>Ohio State</time><span>Investment Banking Accelerator</span></summary><div class="more"><p>1 of 35 students chosen by faculty for a highly selective program in investment banking.</p></div></details>
- <details class="row"><summary><b>Gamma Iota Sigma</b><time>2024–Now</time><span>Investment Banking Cohort Coordinator, Business Fraternity</span></summary><div class="more"><p>I coordinated a cohort of eight students through the fundamentals of investment banking and interview preparation.</p><p>I also organized a pickleball fundraiser that drew 50+ participants and raised $2,500 for the Orchid Endowment Fund.</p></div></details>
- </div>
- <h3>Interests</h3>
- <p>Debate, Poker, Pickleball, Tennis, NBA, NFL, UFC, Ohio State Athletics, Fantasy Football, Game of Thrones, One Piece</p>
-</div></section>
-
-<section class="sec" id="writing"><div>
- <h2><span>Writing</span><canvas aria-hidden="true"></canvas></h2>
- <p class="lead">Independent research on semiconductors, software, and the transactions reshaping both. <a href="https://akashmanoj.substack.com/subscribe" target="_blank" rel="noopener">Subscribe on Substack</a></p>
- <div class="chips" id="chips" role="group" aria-label="Filter posts by topic"></div>
- <ul id="posts" aria-live="polite"></ul>
-</div></section>
-
-<section class="sec" id="contact"><div>
- <h2><span>Contact</span><canvas aria-hidden="true"></canvas></h2>
- <p class="lead">If you are building, financing, or studying AI infrastructure and physical AI, I would welcome the conversation.</p>
- <div class="icons">
- <a href="https://x.com/akashmanojAI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a>
- <a href="https://www.linkedin.com/in/akashmanoj05/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452z"/></svg><span>LinkedIn</span></a>
- <a href="https://akashmanoj.substack.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg><span>Substack</span></a>
- <button id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v.9l-11 6.9L1 5.9V5a1 1 0 0 1 1-1zM1 8.3l11 6.9 11-6.9V19a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1z"/></svg><span aria-live="polite">Copy Email</span></button>
- </div>
- <p class="addr">manoj.15@osu.edu</p>
- <footer>Columbus, Ohio. Last updated December 15, 2026. My writing reflects my own views and is not investment advice.</footer>
-</div></section>
-</main>
-<div id="part"><i></i><small></small><b></b><span></span></div>
-<button id="next">Now ↓</button>
-<script>
-{
-const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-// To add a post: title, one line, date, topic, the last part of its Substack link
-const posts=[
-['The Ontology of Models','Why recursive self-improvement is not as close as people think','Dec 15','Software','the-ontology-of-models-why-rsi-is'],
-['The Permanent Bifurcation','A manifesto on AI, depravity, and the end of the middle class','Dec 13','Macro','the-permanent-bifurcation-a-manifesto'],
-['Renting Compute','Neoclouds are a credit business that happens to rent GPUs','Nov 21','Compute','renting-compute-how-neoclouds-make'],
-['Memory Going Vertical','zHBM, 3D HBM, and the next leg of the memory trade','Nov 19','Memory','memory-going-vertical-zhbm-3d-hbm'],
-['Elections, War, and Rates','The macro forces putting pressure on the AI buildout','Nov 16','Macro','elections-war-and-rates-the-macro'],
-['Marvell Goes Vertical in Their Optics Stack','The $115 billion Lumentum deal, and why I disagree with the bears','Nov 11','Optics','marvell-goes-vertical-in-their-optics'],
-['The NAND Supply Constraint','Why Kioxia is a strong bet on the memory super-cycle','Jun 16','Memory','the-nand-supply-constraint-why-kioxia'],
-['Optics & Networking','The next ~$150 billion AI bottleneck','May 11','Optics','optics-and-networking-the-next-150'],
-['The Question Is Not Will Legacy Software Be Done, It Is When','A Salesforce case study','Apr 29','Software','the-question-is-not-will-legacy-software'],
-['GPUs to CPUs','The orchestration bottleneck','Apr 29','Compute','gpus-cpus-the-orchestration-bottleneck'],
-['Intel','The argument for America’s semiconductor fab','Apr 17','Compute','intel-nasdaq-intc-the-argument-for'],
-['The Bet on GRC Software','Breaking down the $2.5 billion NAVEX deal','Apr 13','Software','the-bet-on-grc-software'],
-['Adobe Deep Dive','What AI does to one of the largest software businesses','Apr 8','Software','adobe-deep-dive'],
-['The Foundation of Semiconductors','Writing down the fundamentals to learn them properly','Apr 5','Compute','the-foundation-of-semiconductors'],
-['Google Should Acquire Lightmatter','A photonics startup for the TPU’s next bottleneck','Apr 1','Optics','google-nasdaq-goog-should-acquire'],
-['The $35 Billion Bet by Synopsys','Chip design and physics simulation in one company','Apr 1','Software','the-35-billion-dollar-bet-by-synopsys'],
-['The Shift to Inference','How it is collapsing the FPGA market','Mar 30','Compute','the-shift-to-inference-how-the-shift']];
-const names={All:'All',Memory:'Memory',Optics:'Optics',Compute:'Compute and inference',Software:'Software',Macro:'Macro'};
-const show=k=>{
- $('#chips').innerHTML=Object.keys(names).map(n=>`<button data-k="${n}" aria-pressed="${n==k}">${names[n]}</button>`).join('');
- $('#posts').innerHTML=posts.filter(p=>k=='All'||p[3]==k).map(p=>`<li class="row" data-i="${posts.indexOf(p)}"><a href="https://akashmanoj.substack.com/p/${p[4]}" target="_blank" rel="noopener"><b>${p[0]}</b><time>${p[2]}</time><span>${p[1]}</span></a></li>`).join('')};
-show('All');
-$('#chips').onclick=e=>{const b=e.target.closest('button');if(b){show(b.dataset.k);$(`#chips [data-k=${b.dataset.k}]`).focus({preventScroll:true})}};
-$$('[data-go]').forEach(b=>b.onclick=()=>{show(b.dataset.go);site.go(5)});
-$$('.all').forEach(b=>b.onclick=()=>{const d=$$('details',b.nextElementSibling),o=d.some(x=>!x.open);d.forEach(x=>x.open=o);b.textContent=o?'Close all':'Open all'});
-$('#copy').onclick=async()=>{const b=$('#copy span');try{await navigator.clipboard.writeText('manoj.15@osu.edu');b.textContent='Copied'}catch{const g=getSelection();g.selectAllChildren($('.addr'));b.textContent='Selected'}setTimeout(()=>b.textContent='Copy Email',2000)};
-// five pieces, five sections, top to bottom
-const layers=[['now','Now','Lid','Seals the package and spreads its heat'],['work','Work','Memory','Stacked chips that feed data to the processor'],['builders','Builders','Optics','Light-based links that connect it to other chips'],['campus','Campus','Processor','The logic die, where the computing happens'],['writing','Writing','Wiring','The interposer, linking memory and processor'],['contact','Contact','Base','The substrate, connecting the chip to the board']];
-$('#tags').innerHTML=layers.map(l=>`<a href="#${l[0]}">${l[1]}<small>${l[2]}</small></a>`).join('');
-const secs=[$('#top'),...layers.map(l=>$('#'+l[0]))],cols=secs.map((s,i)=>i?s.firstElementChild:null);
-// SM: stacked layout (phones, upright tablets). SH: short and wide (a phone on its side). Same rules as the CSS
-const SM=matchMedia('(max-width:560px),(max-width:800px) and (min-height:561px),(max-width:1100px) and (orientation:portrait)'),SH=matchMedia('(min-width:561px) and (max-height:560px) and (orientation:landscape)');
-const site=window.site={SM,SH,pos:0,into:0,hot:{}};
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-// each page scrolls on its own and stops at its last line. Only a fresh push from there turns the page, and every turn is the same timed move
-const TURN=1100,clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-let from=0,to=0,s=1,began=0,queued=null,moved=0;
-// how present page i is, 0 to 1
-site.w=i=>i==to?s:i==from?1-s:0;
-const below=e=>e.scrollHeight-e.clientHeight-e.scrollTop>3,above=e=>e.scrollTop>3;
-const paint=()=>{const H=innerHeight,f=from+(to-from)*s,way=Math.sign(to-from),a=s<.5?from:to,depth=i=>i?Math.min(secs[i].scrollTop,H*.75):0;
- site.pos=f;site.into=depth(from)*(1-s)+depth(to)*s;
- secs.forEach((e,i)=>{const on=i==from&&s<1||i==to;e.classList.toggle('on',on);if(!on)return;const c=cols[i]||$('.intro'),v=i==to&&from!=to?clamp(s*2-1):i==to?1:clamp(1-s*2);
-  c.style.opacity=v;c.style.transform=v<1&&!calm?`translateY(${(i==to?1-v:v-1)*way*36}px)`:''});
- $('#sky').style.opacity=1-.36*Math.min(1,f)-.083*f;document.documentElement.classList.toggle('away',to>0);
- $$('nav a').forEach((n,i)=>i==to-1?n.setAttribute('aria-current','true'):n.removeAttribute('aria-current'));
- {const p=$('#part'),near=a?clamp(Math.abs(s*2-1)*1.6-.6):0;if(a&&p.dataset.n!=a){p.dataset.n=a;$('small',p).textContent=`Part ${a} of 6`;$('b',p).textContent=layers[a-1][2];$('span',p).textContent=layers[a-1][3]}p.style.opacity=near;p.style.transform=`translateY(${SM.matches?-site.into:(1-near)*14}px)`}
- $('#next').textContent=to<6?layers[to][1]+' \u2193':'Top \u2191';$('#next').dataset.to=to<6?to+1:0;
- document.documentElement.classList.toggle('more-below',to>0&&below(secs[to]));dispatchEvent(new Event('turn'))};
-const tick=t=>{const x=clamp((t-began)/TURN);s=x*x*x*(x*(x*6-15)+10);if(x>=1){s=1;from=to}paint();if(x<1)requestAnimationFrame(tick);else if(queued!==null){const q=queued;queued=null;site.go(q)}};
-// keep: going back by scrolling returns you to where you left that page
-site.go=(i,keep)=>{if(from!=to){queued=i;return}if(i==to){secs[i].scrollTo({top:0,behavior:calm?'auto':'smooth'});return}
- if(!keep)secs[i].scrollTop=0;from=to;to=i;moved=0;secs[i].classList.add('on');secs[i].focus({preventScroll:true});
- try{history.replaceState(null,'',i?'#'+secs[i].id:location.pathname+location.search)}catch{}
- if(calm){from=to;s=1;paint();return}s=0;began=performance.now();requestAnimationFrame(tick)};
-const turn=d=>{const i=to+d;if(i>=0&&i<7)site.go(i,d<0)};
-const edge=d=>d>0?!below(secs[to]):!above(secs[to]);
-secs.forEach((e,i)=>{e.tabIndex=-1;e.addEventListener('scroll',()=>{if(i==to){moved=performance.now();if(from==to)paint()}},{passive:true})});
-// wheel and trackpad: the glide left over from one swipe never counts as the next
-{let last=0,peak=0,low=0,free=false,spent=false,push=0,way=0;
-addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;const now=performance.now(),dy=e.deltaY*(e.deltaMode==1?32:e.deltaMode==2?innerHeight:1),v=Math.abs(dy),d=Math.sign(dy);
- if(now-last>180||d!=way||low<peak*.4&&v>low*2.2+12){free=edge(d);spent=false;push=0;peak=low=v;way=d}else{if(v>peak)peak=low=v;low=Math.min(low,v)}last=now;
- if(from!=to)spent=true;if(spent){if(e.cancelable)e.preventDefault();return}
- if(to&&!secs[to].contains(e.target))secs[to].scrollTop+=dy;
- if(free&&edge(d)&&now-moved>300&&(push+=v)>=60){spent=true;turn(d)}},{passive:false})}
-{let y=0,x=0,up=false,down=false;
-addEventListener('touchstart',e=>{const p=e.touches[0],ok=e.touches.length==1&&from==to;y=p.clientY;x=p.clientX;down=ok&&edge(1);up=ok&&edge(-1)},{passive:true});
-addEventListener('touchmove',e=>{const p=e.touches[0],dy=y-p.clientY;if(e.touches.length>1){up=down=false;return}if(Math.abs(dy)<56||Math.abs(dy)<Math.abs(p.clientX-x)*1.3)return;const d=Math.sign(dy),ok=d>0?down:up;up=down=false;if(ok)turn(d)},{passive:true})}
-addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const i=secs.indexOf($(a.getAttribute('href')));if(i<0)return;e.preventDefault();site.go(i)});
-$('#next').onclick=e=>site.go(+e.currentTarget.dataset.to);
-addEventListener('keydown',e=>{if(e.metaKey||e.altKey||e.ctrlKey)return;const side={ArrowRight:1,ArrowLeft:-1}[e.key];if(side){e.preventDefault();site.go(clamp((queued??to)+side,0,6));return}
- const d={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1,' ':e.shiftKey?-1:1}[e.key];if(!d||e.key==' '&&e.target.closest('button,a,summary'))return;
- if(from!=to||edge(d)){e.preventDefault();if(!e.repeat&&from==to)turn(d)}else if(!secs[to].contains(document.activeElement))secs[to].focus({preventScroll:true})});
-const jump=()=>secs.findIndex(e=>'#'+e.id==location.hash);addEventListener('hashchange',()=>{const i=jump();if(i>=0)site.go(i)});
-// rows light up their part of the piece: 3 jobs share 4 memory stacks, 2 events = 2 optical modules, 5 campus groups = 5 rows on the processor, 17 posts = 17 traces
-const heat=(box,layer,find)=>{const set=v=>{site.hot[layer]=v;site.relight&&site.relight(layer)};
- box.addEventListener('pointerover',e=>set(find(e.target)));box.addEventListener('pointerleave',()=>set(-1));box.addEventListener('focusin',e=>set(find(e.target)));box.addEventListener('focusout',()=>set(-1))};
-const nth=sel=>t=>{const r=t.closest(sel[0]);return r?$$(sel[1]).indexOf(r):-1};
-heat($('#work'),1,nth(['.row','#work .row']));
-heat($('#posts'),4,t=>{const r=t.closest('[data-i]');return r?+r.dataset.i:-1});
-heat($('#builders'),2,nth(['.ev','#builders .ev']));
-heat($('#campus'),3,nth(['.row','#campus .row']));
-{const G={B:'11111.11..1111..1111111.11..1111..1111111.',L:'11....11....11....11....11....111111111111',D:'11111.11..1111..1111..1111..1111..1111111.',E:'11111111....11....11111.11....11....111111',A:'.1111.11111111..1111..1111111111..1111..11',K:'11..1111.11.1111..111...1111..11.11.11..11',S:'.1111111....11.....1111.....11....1111111.',H:'11..1111..1111..1111111111..1111..1111..11',M:'11...11111.111111111111.1.1111...1111...1111...11',N:'11..11111.1111111111.11111..1111..1111..11',O:'.1111.11..1111..1111..1111..1111..11.1111.',J:'....11....11....11....1111..1111..11.1111.',W:'11...1111...1111...1111.1.111111111111.11111...11',R:'11111.11..1111..1111111.1111..11.11.11..11',I:'11111111111111',T:'111111111111..11....11....11....11....11..',G:'.1111111....11....11.11111..1111..11.11111',C:'.1111111....11....11....11....11.....11111',P:'11111.11..1111..1111111.11....11....11....',U:'11..1111..1111..1111..1111..1111..11.1111.'};
- const blocks=(box,lines,cols,max,live)=>{const c=$('canvas',box),k=c.getContext('2d'),bits=[],rows=lines.length*9-2;let u,wide=0,raf,px=-999,py=-999,last=0;
- lines.forEach((w,row)=>{let x=0;for(const ch of w){const g=G[ch],n=g.length/7;[...g].forEach((b,i)=>{if(b=='1')bits.push({c:x+i%n,r:row*9+(i/n|0),x:0,y:0,a:0,b:0,s:Math.random()})});x+=n+1}wide=Math.max(wide,x-1)});
- const fit=()=>{u=Math.min(box.clientWidth/cols,max);box.style.setProperty('--h',u*rows+'px');const d=Math.min(devicePixelRatio,2),W=wide*u+140,H=u*rows+140;c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';k.setTransform(d,0,0,d,70*d,70*d);wake()};
- const step=()=>{raf=0;let busy=false;k.clearRect(-70,-70,c.width,c.height);const R=u*5.5;
-  for(const t of bits){const hx=t.c*u,hy=t.r*u,dx=hx+t.x+u/2-px,dy=hy+t.y+u/2-py,d=Math.hypot(dx,dy)||1;if(d<R){const f=(1-d/R)*(2.2+t.s*2.4);t.a+=dx/d*f;t.b+=dy/d*f}
-   t.a=(t.a-t.x*.055)*.84;t.b=(t.b-t.y*.055)*.84;t.x=Math.max(-66,Math.min(66,t.x+t.a));t.y=Math.max(-66,Math.min(66,t.y+t.b));if(Math.abs(t.x)+Math.abs(t.y)+Math.abs(t.a)>.05)busy=true;
-   const q=t.r/rows,m=Math.min(1,Math.hypot(t.x,t.y)/40);k.fillStyle=`rgb(255,${250-q*62-m*80|0},${246-q*118-m*110|0})`;k.fillRect(hx+t.x,hy+t.y,u-1.2,u-1.2)}
-  if(busy||performance.now()-last<200)wake()};
- const wake=()=>{if(!raf)raf=requestAnimationFrame(step)};
- const poke=e=>{if(calm||!live())return;const b=box.getBoundingClientRect();px=e.clientX-b.left;py=e.clientY-b.top;if(py<-90||py>b.height+90){if(last){px=py=-999;last=0;wake()}return}last=performance.now();wake()};
- addEventListener('pointermove',poke,{passive:true});addEventListener('pointerdown',poke,{passive:true});
- addEventListener('pointerup',e=>{if(e.pointerType!='mouse')px=py=-999});
- const toss=()=>{if(calm)return;for(const t of bits){t.x=(Math.random()-.5)*130;t.y=(Math.random()-.5)*130}wake()};new ResizeObserver(fit).observe(box);return toss};
- blocks($('h1'),['AKASH','MANOJ'],35,12.4,()=>site.pos<.6)();
- // each title assembles itself as its piece arrives
- const toss=cols.map((c,i)=>c&&blocks($('h2',c),[$('h2 span',c).textContent.toUpperCase()],51,10.2,()=>Math.abs(site.pos-i)<.5));let at=0;
- addEventListener('turn',()=>{const n=s<.5?from:to;if(n!=at){at=n;toss[n]&&toss[n]()}})}
-// areas of focus: four small scenes, drawn tiny in grey and dithered into the same sunset pixels as the chip. Post counts come from the list above
-{const PX=2,B=[0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21],rnd=n=>{const q=Math.sin(n*127.1)*43758.5453;return q-Math.floor(q)};
- const g=v=>`rgb(${v*255|0} ${v*255|0} ${v*255|0})`,line=(k,v,w,...p)=>{k.strokeStyle=g(v);k.lineWidth=w;k.beginPath();p.forEach(([x,y],i)=>i?k.lineTo(x,y):k.moveTo(x,y));k.stroke()},dot=(k,v,x,y,q)=>{k.fillStyle=g(v);k.beginPath();k.arc(x,y,q,0,7);k.fill()};
- // the site's striped sun, small and faint
- const sun=(k,w,h,x,q)=>{dot(k,.3,x,h,q);k.fillStyle='#000';for(let i=0;i<4;i++)k.fillRect(0,h-3-i*5,w,2.4-i*.5)};
- const scenes=[
-  // stacked memory, filling layer by layer
-  (k,w,h,t)=>{const n=Math.max(3,Math.round(w/34)),gap=w/n;for(let i=0;i<n;i++){const L=[5,7,6,7,5,6][i%6],x=Math.round(gap*(i+.5)-11),full=(t*2.2+i*2.7)%(L+6);for(let j=0;j<L;j++){const y=h-8-j*5,d=full-j;k.fillStyle=g(d>0&&d<2?1:d>=2?.62:.3);k.fillRect(x,y,22,4)}k.fillStyle=g(.95);k.fillRect(x-3,h-3,28,1);for(let b=0;b<7;b++)k.fillRect(x-2+b*4,h-2,2,2)}},
-  // light gathered by a lens
-  (k,w,h,t)=>{const m=Math.round(w*.38),f=Math.round(w*.76),c=Math.round(h/2);for(let i=-3;i<=3;i++){const y=c+i*5,e=c-i*(w-f)*5/(f-m);line(k,.4,1,[0,y+.5],[m,y+.5],[f,c+.5],[w,e+.5]);for(let j=0;j<3;j++){const p=((t*.28+j/3+i*i*.012)%1)*w,at=p<m?y:p<f?y+(c-y)*(p-m)/(f-m):c+(e-c)*(p-f)/(w-f);k.fillStyle=g(1);for(let s=0;s<6;s++){const q=p-s,z=q<m?y:q<f?y+(c-y)*(q-m)/(f-m):c+(e-c)*(q-f)/(w-f);k.fillRect(Math.round(q),Math.round(z),1,1)}}}
-   k.fillStyle='#000';k.beginPath();k.ellipse(m,c,7,h*.47,0,0,7);k.fill();k.fillStyle=g(.6);k.beginPath();k.ellipse(m,c,5,h*.43,0,0,7);k.fill();k.fillStyle=g(1);k.fillRect(m-2,c-13,1,15);dot(k,0,f,c+.5,5);dot(k,1,f,c+.5,3+.5*Math.sin(t*4))},
-  // a compute grid answering, one wave at a time
-  (k,w,h,t)=>{const u=7,c=Math.ceil(w/u),R=Math.floor((h-2)/u),oy=(h-R*u+1)/2|0,head=(t*9)%(c+7)-1;for(let y=0;y<R;y++)for(let x=0;x<c;x++){const d=head-x-Math.abs(y-R/2)*.8,q=rnd(x*7+y*31),v=.16+.32*q+(d>0?Math.exp(-d*.2)*(.45+.55*q):0);k.fillStyle=g(Math.min(1,v));k.fillRect(x*u+1,oy+y*u,u-2,u-2)}},
-  // an arm passing a block along
-  (k,w,h,t)=>{const a=Math.sin(t*.9),bx=Math.round(w*.5),by=h-8,L=h*.62,x=bx+a*w*.29,y=h*.56-Math.abs(Math.cos(t*.9))*h*.16,D=Math.hypot(x-bx,y-by),nx=(x-bx)/D,ny=(y-by)/D,d=Math.min(D,L*1.96),q=Math.sqrt(Math.max(0,L*L-d*d/4)),hx=bx+nx*d,hy=by+ny*d,s=nx>0?1:-1,up=Math.abs(nx),ex=bx+nx*d/2+ny*q*s*up,ey=Math.max(5,by+ny*d/2-Math.abs(nx)*q-(1-up)*0);
-   sun(k,w,h,bx,h*.82);k.fillStyle=g(1);k.fillRect(0,h-1,w,1);
-   // once as a dark outline, once in light
-   for(const o of[1,0]){const e=o*2.5,v=z=>o?0:z;line(k,v(.8),5+e*2,[bx,by],[ex,ey]);line(k,v(.8),4+e*2,[ex,ey],[hx,hy]);dot(k,v(1),ex,ey,4+e);dot(k,v(1),bx,by,5+e);k.fillStyle=g(v(1));k.fillRect(bx-9-e,h-5-e,18+e*2,4+e);const X=Math.round(hx),Y=Math.round(hy);k.fillRect(X-6-e,Y-e,12+e*2,3+e*2);k.fillRect(X-6-e,Y+2,2+e*2,6+e);k.fillRect(X+4-e,Y+2,2+e*2,6+e);k.fillRect(X-3-e,Y+5,6+e*2,5+e)}
-   dot(k,0,ex,ey,1.4);dot(k,0,bx,by,1.8)}];
- const art=$$('.watch>*').map((el,i)=>{const c=$('canvas',el),k=c.getContext('2d'),lo=document.createElement('canvas'),q=lo.getContext('2d',{willReadFrequently:true});let hot=false,t=1.5+i;
-  const draw=dt=>{const w=c.width,h=c.height;if(!w)return;t+=dt*(hot?1.9:1);q.fillStyle='#000';q.fillRect(0,0,w,h);scenes[i](q,w,h,t);const o=q.getImageData(0,0,w,h),d=o.data;
-   for(let n=0,p=0;n<w*h;n++,p+=4){const x=n%w,y=n/w|0,v=d[p]/255,m=y/h;if(v>.03&&v>(B[(y&7)*8+(x&7)]+.5)/64*.94){if(hot){d[p]=27;d[p+1]=15;d[p+2]=36}else{d[p]=255;d[p+1]=236-m*98;d[p+2]=214-m*138}d[p+3]=255}else d[p+3]=0}k.putImageData(o,0,0)};
-  const fit=()=>{const w=Math.round(c.clientWidth/PX),h=44;if(w!=c.width||h!=c.height){c.width=lo.width=w;c.height=lo.height=h}draw(0)};new ResizeObserver(fit).observe(c);
-  const set=v=>()=>{hot=v||el.matches(':hover,:focus-visible');draw(0)};el.addEventListener('pointerenter',set(true));el.addEventListener('pointerleave',()=>{hot=el.matches(':focus-visible');draw(0)});el.addEventListener('focus',set(false));el.addEventListener('blur',set(false));
-  const m=$('i',el);if(el.dataset.go){const n=posts.filter(p=>p[3]==el.dataset.go).length;m.textContent=`${n} post${n==1?'':'s'} \u2192`}return draw});
- // ten steps a second, and only while the Now page is showing
- if(!calm)setInterval(()=>{if(site.pos==1&&!document.hidden)art.forEach(d=>d(.1))},100)}
-$$('.watch a').forEach(a=>{a.onpointerenter=()=>site.wave=1;a.onpointerleave=()=>site.wave=0});
-document.documentElement.classList.add('deck');{const i=jump();if(i>0)from=to=i}
-{const o=new ResizeObserver(()=>{if(from==to)paint()});cols.forEach(c=>c&&o.observe(c))}addEventListener('resize',paint);paint();
+.paper::before{
+ background-image:
+ linear-gradient(rgb(var(--ruling) / var(--major)) 1px,transparent 1px),
+ linear-gradient(90deg,rgb(var(--ruling) / var(--major)) 1px,transparent 1px),
+ linear-gradient(rgb(var(--ruling) / var(--fine)) 1px,transparent 1px),
+ linear-gradient(90deg,rgb(var(--ruling) / var(--fine)) 1px,transparent 1px);
+ background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+ background-position:center top;
+ mask-image:linear-gradient(110deg,#000a 15%,#000 74%,#000d)
 }
-</script>
-<script>
-function start3d(){try{
-const T=THREE,cv=document.getElementById('scene'),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const R=new T.WebGLRenderer({canvas:cv,alpha:true,premultipliedAlpha:true});R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.1;
-const S=new T.Scene();S.fog=new T.Fog(0x120a1c,18,44);
-const C=new T.PerspectiveCamera(30,1,.1,120);
-const h=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)},m=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-// a dark studio with a few strip lights, for the reflections
-{const E=new T.Scene();E.background=new T.Color(0x020202);const box=(w,hh,x,y,z,v)=>{const o=new T.Mesh(new T.PlaneGeometry(w,hh),new T.MeshBasicMaterial({color:new T.Color(v,v,v),side:T.DoubleSide}));o.position.set(x,y,z);o.lookAt(0,0,0);E.add(o)};
- box(9,.4,3,10,1.5,1.6);box(1,12,-10,1,2,7);box(.5,10,10,2,-3,8);box(7,.5,3,-8,4,2);box(5,2,5,6,9,.22);
- const P=new T.PMREMGenerator(R);S.environment=P.fromScene(E,.025).texture;P.dispose()}
-const back=new T.DirectionalLight(0xffffff,.22);back.position.set(-9,-1,-6);S.add(back);
-S.add(new T.HemisphereLight(0xffffff,0x554466,.5));
-const torch=new T.PointLight(0xffffff,1.3,26,1.3);torch.position.set(3,4,7);S.add(torch);
-const slab=(w,t,d,r=.14)=>{const s=new T.Shape(),a=w/2-.03,b=d/2-.03;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);
- const g=new T.ExtrudeGeometry(s,{depth:t-.06,bevelSize:.03,bevelThickness:.03,bevelSegments:3,curveSegments:8});g.rotateX(-Math.PI/2);g.translate(0,.03-t/2,0);return g};
-const mat=(c,o={})=>new T.MeshPhysicalMaterial({color:c,roughness:.3,metalness:.86,clearcoat:.8,clearcoatRoughness:.07,envMapIntensity:.85,...o});
-const seam=v=>new T.MeshBasicMaterial({color:new T.Color(v,v*.72,v*.42),toneMapped:false});
-const decal=(g,w,d,y,n,draw)=>{const c=document.createElement('canvas');c.width=n;c.height=Math.round(n*d/w);const t=new T.CanvasTexture(c);t.anisotropy=8;const o=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false}));o.rotation.x=-Math.PI/2;o.position.y=y;g.add(o);
- const redo=hot=>{const k=c.getContext('2d');k.clearRect(0,0,c.width,c.height);k.globalAlpha=1;k.fillStyle=k.strokeStyle='#ffd08a';draw(k,c.width,c.height,hot);t.needsUpdate=true};redo(-1);return redo};
-const L=[0,1,2,3,4,5].map(()=>{const g=new T.Group();S.add(g);return g});
-const add=(g,geo,ma,x=0,y=0,z=0)=>{const o=new T.Mesh(geo,ma);o.position.set(x,y,z);g.add(o);return o};
-// 0 lid
-add(L[0],slab(4.9,.3,4.9,.34),mat(0xc4c4c4,{roughness:.5,metalness:.1,clearcoat:.3}));
-const etch=decal(L[0],4.4,4.4,.155,1024,(k,w)=>{k.fillStyle='#000';k.textBaseline='alphabetic';k.font='800 168px "Inter Tight",Inter,Arial,sans-serif';k.fillText('AKASH',50,190);k.fillText('MANOJ',50,350);k.beginPath();k.arc(w-74,w-74,16,0,7);k.fill()});
-// 1 four memory stacks
-const seams=[];{const s=slab(1.35,.15,1.9,.07),q=new T.BoxGeometry(1.33,.07,1.88);[[-1,-1.15],[1,-1.15],[-1,1.15],[1,1.15]].forEach(([x,z])=>{const g=seam(.7),b=mat(0x4b4156,{emissive:0xffffff,emissiveIntensity:0});g.body=b;seams.push(g);for(let i=0;i<8;i++){add(L[1],s,b,x,i*.2-.7,z);if(i<7)add(L[1],q,g,x,i*.2-.6,z)}})}
-// 2 optics: two modules with glowing fibre running out of each side
-const beams=[];{add(L[2],slab(4.3,.14,3.2,.12),Object.assign(mat(0x171a24,{roughness:.5,metalness:.2}),{k:.4}));
- [-1,1].forEach(d=>{const g=seam(.8),body=mat(0x565b78,{emissive:0xffffff,emissiveIntensity:0});g.body=body;beams.push(g);add(L[2],slab(1.6,.34,2.6,.12),body,d*1.03,.24,0);
-  const lens=new T.CylinderGeometry(.13,.13,.05,16),fib=new T.CylinderGeometry(.045,.045,1.15,8);for(let i=0;i<3;i++)for(let j=0;j<5;j++)add(L[2],lens,g,d*1.03+(i-1)*.46,.42,(j-2)*.48);
-  for(let j=0;j<7;j++){const f=add(L[2],fib,g,d*2.4,.2,(j-3)*.36);f.rotation.z=Math.PI/2}})}
-// 3 logic die, one row per campus group
-add(L[3],slab(3.1,.22,4.3,.08),Object.assign(mat(0x060606,{roughness:.5,metalness:.3,clearcoat:.2}),{k:.3}));
-const die=decal(L[3],2.9,4.1,.115,820,(k,w,H,hot)=>{const a=w/3,b=H/5;for(let i=0;i<15;i++){const x=(i%3)*a+9,y=(i/3|0)*b+9,on=(i/3|0)==hot;k.globalAlpha=on?1:.8;k.lineWidth=7;k.strokeRect(x,y,a-18,b-18);if(on){k.fillRect(x,y,a-18,b-18);continue}const n=3+(h(i,2)*5|0),v=h(i,4)>.5;for(let j=0;j<n;j++)for(let c=0;c<4;c++){k.globalAlpha=h(i*9+j,c)<.42?.1:.95;const u=(a-42)/(v?n:4),r=(b-42)/(v?4:n);k.fillRect(x+14+(v?j:c)*u,y+14+(v?c:j)*r,u-11,r-11)}}});
-// 4 interposer, one trace per post
-add(L[4],slab(5,.1,4.4,.1),Object.assign(mat(0x060606,{roughness:.5,metalness:.2,clearcoat:.2}),{k:.3}));
-const trace=decal(L[4],4.8,4.2,.055,1024,(k,w,H,hot)=>{for(let i=0;i<17;i++){const g=i,b=i/5|0,y=40+i*(H-80)/16,x=w*(.2+.1*h(b,1))+(i%5)*34,d=(b%2?1:-1)*34;k.globalAlpha=hot<0?.9:g==hot?1:.1;k.lineWidth=g==hot?30:16;k.beginPath();k.moveTo(30,y);k.lineTo(x,y);k.lineTo(x+34,cl(y+d,10,H-10));k.lineTo(w-30-(i%3)*40,cl(y+d,10,H-10));k.stroke();k.beginPath();k.arc(30,y,15,0,7);k.fill()}});
-// 5 substrate, contacts underneath
-add(L[5],slab(6.2,.26,6.2,.24),mat(0x5b3a78,{roughness:.6,metalness:.05,clearcoat:.2}));
-{const gold=new T.MeshStandardMaterial({color:0xffb648,roughness:.35,metalness:.25,emissive:0xff9a2e,emissiveIntensity:.35}),chrome=gold,b=new T.InstancedMesh(new T.SphereGeometry(.17,16,12),gold,144),c=new T.InstancedMesh(new T.BoxGeometry(.24,.1,.13),chrome,40),M=new T.Matrix4();
- for(let i=0;i<144;i++)b.setMatrixAt(i,M.makeTranslation(-2.64+(i%12)*.48,-.16,-2.64+(i/12|0)*.48));
- for(let i=0;i<40;i++){const s=i%4,k=-2.4+(i>>2)*.53;c.setMatrixAt(i,M.makeTranslation(s<2?(s?2.82:-2.82):k,.17,s<2?k:(s>2?2.75:-2.75)))}L[5].add(b,c);
- const legs=new T.InstancedMesh(new T.BoxGeometry(.2,.1,.62),gold,44),feet=new T.InstancedMesh(new T.BoxGeometry(.2,.34,.1),gold,44),Q=new T.Matrix4();
- for(let i=0;i<44;i++){const k=(i%11)*.5-2.5;M.makeRotationY((i/11|0)*Math.PI/2);legs.setMatrixAt(i,Q.copy(M).multiply(new T.Matrix4().makeTranslation(k,.02,3.34)));feet.setMatrixAt(i,Q.copy(M).multiply(new T.Matrix4().makeTranslation(k,-.12,3.62)))}L[5].add(legs,feet)}
-// robot arm, hung from the ceiling, posed by two-bone inverse kinematics
-const shell=new T.MeshStandardMaterial({color:0xbdbdbd,roughness:.45,metalness:.25}),dark=new T.MeshStandardMaterial({color:0x4a4a4a,roughness:.4,metalness:.5}),lamp=seam(1);
-const arm=new T.Group();S.add(arm);const LEN=3.7,GR=1.75;
-const part=(p,geo,ma,x=0,y=0,z=0,rx=0,rz=0)=>{const o=add(p,geo,ma,x,y,z);o.rotation.set(rx,0,rz);return o},cyl=(a,b,l,n=20)=>new T.CylinderGeometry(a,b,l,n),bx=(a,b,c)=>new T.BoxGeometry(a,b,c);
-const [base,upper,fore,hand]=[0,1,2,3].map(()=>{const g=new T.Group();g.matrixAutoUpdate=false;arm.add(g);return g});
-part(base,cyl(1.25,1.05,.7),shell,0,.5);part(base,cyl(.8,.8,.5),dark,0,0);part(base,bx(1,1.1,1.1),shell,0,-.1);
-const limb=(g,w)=>{part(g,cyl(w*1.5,w*1.5,w*2.5),shell,0,0,0,Math.PI/2);part(g,cyl(w*.95,w*.95,w*2.7),dark,0,0,0,Math.PI/2);part(g,cyl(w*.45,w*.45,w*2.8),lamp,0,0,0,Math.PI/2);
- for(const z of[-1,1])part(g,bx(w*1.3,LEN*.86,w*.42),shell,0,LEN/2,z*w*.78);part(g,bx(w*.8,LEN*.6,w*1.1),dark,0,LEN/2,0);part(g,cyl(w*.2,w*.2,LEN*.62,10),shell,w*1.05,LEN*.48,0);part(g,cyl(w*.32,w*.32,LEN*.3,10),dark,w*1.05,LEN*.36,0)};
-limb(upper,.5);limb(fore,.4);
-part(hand,cyl(.6,.6,1),shell,0,0,0,Math.PI/2);part(hand,cyl(.36,.36,1.1),lamp,0,0,0,Math.PI/2);part(hand,cyl(.42,.5,.6),dark,0,.5);part(hand,bx(1.5,.3,.8),shell,0,.85);
-const claw=[-1,1].map(k=>{const g=new T.Group();g.position.set(k*.5,.95,0);hand.add(g);part(g,bx(.24,.75,.6),shell,k*.16,.3,0,0,-k*.5);part(g,bx(.2,.62,.5),dark,k*.17,.85,0,0,k*.42);return g});
-const skins=L.map(g=>{const a=new Set();g.traverse(o=>o.material&&o.material.isMeshPhysicalMaterial&&a.add(o.material));return[...a]});
-const P0=new T.Vector3(),tgt=new T.Vector3(0,3,2),want=new T.Vector3(),dir=new T.Vector3(0,-1,0),wr=new T.Vector3(),al=new T.Vector3(),pe=new T.Vector3(),el=new T.Vector3(),nz=new T.Vector3(),bxv=new T.Vector3(),tmp=new T.Vector3(),M4=new T.Matrix4();let grip=1,awake=-9e9,pinch=0;
-const seat=(g,at,y,n,k)=>{bxv.crossVectors(y,n).normalize();g.matrix.makeBasis(bxv,y,n).setPosition(at);g.matrix.scale(tmp.set(k,k,k));g.matrixWorldNeedsUpdate=true};
-const pose=(t,dt,hero,gone)=>{const k=small?.5:m(.82,1,gone),a=LEN*k;P0.set(small?m(-vw*.36,vw*.3,gone):m(-vw*.17,vw*.25+3.1,gone),vh/2+(small?-.3:.35),small?-.5:0);
- let held=0,hi=-1;L.forEach((g,i)=>{const d=site.w(i+1);if(d>held){held=d;hi=i}});
- if(held>.82){v.set(0,0,(hi==5?1:-1)*[2.3,1.9,1.65,2,2.05,2.95][hi]);want.copy(L[hi].localToWorld(v))}
- else if(hero>.5){const i=hov>=0?hov:Math.floor(t/2400)%6;
-  if(hov>=0||t-awake>2600||calm){v.set(hov<0&&!calm?Math.sin(t/900)*.6:0,0,0);want.copy(L[calm?0:hov<0?0:i].position);want.x-=(small?1.6:hov>0?3.2:3.5)*k;want.y+=(hov>0?.4:calm?.4:.2+Math.sin(t/1300)*.5)*k;want.z+=2.4*k;want.add(v)}
-  else want.set(cx*vw*.5,-cy*vh*.5,3)}
- else{want.copy(L[Math.max(0,hi)].position);want.y+=2.6*k}
- tgt.lerp(want,1-Math.pow(1-m(.09,.5,cl((held-.9)*10)),dt));
- nz.set(cl((tgt.x-P0.x)*.12,-.6,.6)*hero,-1,.12).normalize();dir.lerp(nz,.1*dt).normalize();
- wr.copy(tgt).addScaledVector(dir,-GR*k);al.subVectors(wr,P0);let d=al.length()||1;al.divideScalar(d);d=cl(d,.6*k,a*1.985);wr.copy(P0).addScaledVector(al,d);
- const ht=Math.sqrt(Math.max(0,a*a-d*d/4));pe.set(m(-.35,1,gone),m(-1,.35,gone),-.3);pe.addScaledVector(al,-pe.dot(al)).normalize();el.copy(P0).addScaledVector(al,d/2).addScaledVector(pe,ht);
- const n=v.crossVectors(al,pe).normalize();if(n.z<0)n.negate();const nn=n.clone();
- seat(base,P0,tmp.set(0,1,0).clone(),new T.Vector3(0,0,1),k);seat(upper,P0,new T.Vector3().subVectors(el,P0).normalize(),nn,k);seat(fore,el,new T.Vector3().subVectors(wr,el).normalize(),nn,k);
- const hn=new T.Vector3(gone,0,1-gone*.9).normalize();hn.addScaledVector(dir,-hn.dot(dir)).normalize();seat(hand,wr,dir.clone(),hn,k);
- pinch*=Math.pow(.93,dt);const open=site.wave?.5+.5*Math.sin(t/110):held>.9?.12:hov>=0?.35:.8-pinch*.8;grip+=(open-grip)*.2*dt;claw.forEach((c,i)=>c.rotation.z=(i?-1:1)*(grip*.55-.08));arm.updateMatrixWorld(true)};
-// everything is drawn small, then rebuilt as dithered pixels you can push around
-const rt=new T.WebGLRenderTarget(2,2,{minFilter:T.LinearFilter,magFilter:T.LinearFilter}),U={t:{value:rt.texture},res:{value:new T.Vector2()},cell:{value:4},fine:{value:2},ptr:{value:new T.Vector3(-999,-999,0)},clk:{value:new T.Vector3(0,0,9)},rad:{value:90},time:{value:0},pos:{value:0},sun:{value:new T.Vector3()},quiet:{value:0},small:{value:0},into:{value:0}};
-const post=new T.Scene(),flat=new T.OrthographicCamera(-1,1,1,-1,0,1);post.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:U,transparent:true,depthTest:false,toneMapped:false,blending:T.NoBlending,vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`
-precision highp float;uniform sampler2D t;uniform vec2 res;uniform vec3 ptr,clk,sun;uniform float cell,fine,rad,time,pos,quiet,small,into;
-float b2(vec2 a){a=floor(a);return fract(a.x/2.+a.y*a.y*.75);}float b4(vec2 a){return b2(.5*a)*.25+b2(a);}float b8(vec2 a){return b4(.5*a)*.25+b2(a);}
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-void main(){vec2 id=floor(gl_FragCoord.xy/cell),q=fract(gl_FragCoord.xy/cell),c=(id+.5)*cell;float n=h(id);
- vec2 d=c-ptr.xy;float r=length(d)+.01,f=exp(-r*r/(rad*rad))*ptr.z;vec2 off=d/r*f*rad*(.25+.9*n);
- vec2 e=c-clk.xy;float w=length(e)+.01,ring=exp(-pow((w-clk.z*rad*9.)/(rad*.45),2.))*max(0.,1.-clk.z*.9);off+=e/w*ring*rad*(.3+.6*n);
- vec2 s=(floor((c-off)/cell)+.5)*cell,uv=s/res;vec2 fi=floor(gl_FragCoord.xy/fine),fs=((fi+.5)*fine-off)/res;vec4 o=texture2D(t,fs);float a=step(.5,o.a);
- float rim=0.;for(int i=0;i<8;i++){float an=float(i)*.7854;rim=max(rim,texture2D(t,uv+vec2(cos(an),sin(an))*cell*2.6/res).a);}
- vec3 v=pow(clamp(o.rgb*.92,0.,1.),vec3(.78));float L=dot(v,vec3(.333)),ft=b8(fi)*.96+.02;vec3 ink=floor(v*5.+ft)/5.;
- float th=b8(id)*.94+.04,g=step(.0,q.x)*step(q.x,.8)*step(q.y,.8);
- float y=gl_FragCoord.y/res.y;vec3 lit=mix(vec3(1.,.62,.34),vec3(1.,.95,.93),smoothstep(.12,.62,y+L*.25));
- vec2 sd=s-sun.xy;float sr=length(sd)/sun.z,top=sd.y/sun.z,sl=step(.0,top)+step(.28+.5*clamp(-top,0.,1.),fract(-top*5.));
- float disc=smoothstep(1.02,.97,sr)*min(1.,sl),halo=exp(-max(0.,sr-1.)*2.6)*.3*step(1.,sr),hush=mix(1.,small>.5?smoothstep(.53,.66,uv.y)*(1.-into):smoothstep(.44,.6,uv.x),quiet);
- float on=step(th,L),bg=0.;vec3 col=lit;
- float sky=disc*(.5+.5*smoothstep(-1.,.9,top))*mix(1.,.62,quiet)+halo*mix(1.,.5,quiet);
- float star=step(.9965,n)*smoothstep(.4,.9,y)*(.35+.3*pos)*(.6+.4*sin(time*1.7+n*900.));
- float near=exp(-r*r/(rad*rad*3.))*.22*min(1.,ptr.z*1.6)+ring*.35;
- bg=max(step(th,sky*hush),step(th,near*hush))*(1.-step(.3,rim));vec3 sc=mix(vec3(.86,.25,.45),vec3(1.,.72,.34),smoothstep(-1.,.8,top));
- vec4 back=vec4(sc,1.)*bg;if(star*hush>.05&&bg<.5)back=vec4(vec3(1.,.9,.85)*star*2.,star*2.);
- vec4 body=vec4(max(ink*mix(vec3(1.,.82,.72),vec3(1.),smoothstep(.1,.5,y)),vec3(.085,.045,.13)),1.);
- vec4 res4=mix(back*g,body,step(.5,a));gl_FragColor=vec4(res4.rgb*(res4.a>0.?1.:0.),res4.a);}`})));
-const tags=document.getElementById('tags'),links=[...tags.children],wires=document.getElementById('wires'),NS='http://www.w3.org/2000/svg';
-const wire=links.map(()=>{const l=document.createElementNS(NS,'path');l.setAttribute('stroke','#fff');l.setAttribute('fill','none');l.setAttribute('stroke-opacity','.55');wires.append(l);return l});
-let lane=[58,80,1e4],W,H,small,vw,vh,hov=-1,pos=site.pos,mx=.3,my=-.2,cx=.3,cy=-.2,spin=0,vel=0,open=calm?1:0,raf=0,heatp=0,burst=9,drag=null,moved=0,t0=0;
-site.relight=l=>{const v=site.hot[l]??-1;if(l==1)seams.forEach((s,n)=>{const i=Math.max(0,n-1);{const b=v<0?.7:i==v?1:.06;s.color.setRGB(b,b*.72,b*.42)};s.body.emissiveIntensity=i==v?.55:0;s.body.k=v<0||i==v?1:.3});if(l==2)beams.forEach((s,i)=>{const b=v<0?.8:i==v?1:.08;s.color.setRGB(b,b*.72,b*.42);s.body.emissiveIntensity=i==v?.4:0;s.body.k=v<0||i==v?1:.35});if(l==3)die(v);if(l==4)trace(v);kick()};
-// slow machine: first draw fewer pixels, then give up on live 3D
-let seen=0,gaps=[],prevT=0,lowq=false;const pace=t=>{const g=t-prevT;prevT=t;if(calm||document.hidden||g>500||++seen<40)return;gaps.push(g);if(gaps.length<50)return;const md=gaps.sort((a,b)=>a-b)[25];gaps=[];seen=0;if(md>60&&lowq)startStill();else if(md>36&&!lowq){lowq=true;size()}};
-cv.addEventListener('webglcontextlost',e=>{e.preventDefault();startStill()});
-const kick=()=>{if(!raf)raf=requestAnimationFrame(draw)};
-links.forEach((a,i)=>{a.onmouseenter=a.onfocus=()=>{hov=i;kick()};a.onmouseleave=a.onblur=()=>{hov=-1;kick()}});
-const size=()=>{W=innerWidth;H=innerHeight;small=site.SM.matches;const dp=lowq?1:Math.min(devicePixelRatio,2);R.setPixelRatio(dp);R.setSize(W,H,false);{const cs=Math.round((small?2.3:2.9)*(lowq?1.4:1)*dp),w=Math.floor(W*dp),hh=Math.floor(H*dp);U.cell.value=cs;U.res.value.set(w,hh);U.fine.value=Math.max(2,Math.round(cs/2));{const m=lowq?2:3;rt.setSize(Math.ceil(w/cs)*m,Math.ceil(hh/cs)*m)};U.rad.value=(small?58:92)*dp;U.small.value=small?1:0}C.aspect=W/H;const z=Math.max(21,small?4.35/(Math.tan(Math.PI/12)*C.aspect):0);C.position.set(0,0,z);S.fog.near=z+4;S.fog.far=z+27;C.updateProjectionMatrix();vh=2*z*Math.tan(Math.PI/12);vw=vh*C.aspect;const gap=(links[0].offsetHeight||50)+(small?1:4);lane=[gap,52+gap/2,(small?document.querySelector('.intro').offsetTop-6:H-74)-gap/2];kick()};
-// poses: in the stack, or pulled out and turned to face you
-const up=[3.75,1.85,.1,-1.1,-2.05,-3.1],shut=[1.2,.25,-.72,-1.02,-1.2,-1.42],tilt=[1.12,.82,1.05,1.08,1.02,1.08-Math.PI],big=[1.06,1.12,.98,1.12,1.04,.86],lift=L.map(()=>0);
-const X=new T.Vector3(1,0,0),Y=new T.Vector3(0,1,0),v=new T.Vector3(),A=new T.Vector3(),B=new T.Vector3(),q1=new T.Quaternion(),q2=new T.Quaternion(),qa=new T.Quaternion(),sq=new T.Quaternion();
-const turn=(out,yaw,x)=>out.setFromAxisAngle(Y,yaw).multiply(qa.setFromAxisAngle(X,x));
-function draw(t){raf=0;if(site.still)return;pace(t);const dt=Math.min(50,t-t0)/16.7;t0=t;
- pos=site.pos;open+=(1-open)*(1-Math.pow(.955,dt));cx+=(mx-cx)*.13*dt;cy+=(my-cy)*.13*dt;
- if(!drag){spin+=vel*dt;vel*=Math.pow(.94,dt);if(pos>.5)spin*=Math.pow(.985,dt)}
- const hero=site.w(0),gone=1-hero,bob=calm?0:Math.sin(t/1700)*.09;
- sq.setFromAxisAngle(X,.46+cy*.08).multiply(qa.setFromAxisAngle(Y,.74+spin+cx*.16+pos*.5+(calm?0:Math.sin(t/5200)*.1)));
- const squat=cl(1-(2.1-vh/vw)*.8,.6,1);B.set(small?-vw*.1*hero:m(vw*.13,vw*.27,gone),(small?vh*(.165+.165*gone+(1-squat)*.2*hero)+site.into/H*vh*gone:-.95*hero)+bob,-(small?24:15)*gone);const low=small?1:cl(H/760,.72,1),sc=small?m(.6*squat,.7,gone):.82*cl(vw/16.5,.55,1)*low;
- L.forEach((g,i)=>{const e=site.w(i+1);lift[i]+=((hov==i?hero:0)-lift[i])*.14*dt;
-  v.set(lift[i]*.7,m(shut[i],up[i],open*(1+gone*.15))*sc,lift[i]*.7).applyQuaternion(sq).add(B);
-  A.set(small?0:vw*.25,(small?vh*.24+site.into/H*vh:(1-low)*vh*.12)+bob*1.3,small?0:1.5);
-  g.position.copy(v).lerp(A,e);g.position.z+=Math.sin(e*Math.PI)*3.2;g.position.y+=Math.sin(e*Math.PI)*(pos>i+1?-1.2:1.2);
-  turn(q2,-.42+spin+cx*.28+(calm?0:Math.sin(t/3600)*.07),tilt[i]+cy*.16);q1.copy(sq).slerp(q2,e);
-  if(!calm)q1.multiply(qa.setFromAxisAngle(X,e*Math.PI*2));g.quaternion.copy(q1);skins[i].forEach(s=>s.envMapIntensity=m(.75+lift[i]*.8,1.5,e)*(s.k??1));g.scale.setScalar(m(sc,big[i]*(small?.7:low),e));g.updateMatrixWorld()});
- torch.position.set(cx*vw*.5,-cy*vh*.5+1,7);pose(t,dt,hero,gone);
- C.position.x=cx*.5;C.position.y=-cy*.3;C.lookAt(cx*.2,0,0);C.updateMatrixWorld();heatp+=((t-awake<900?1:0)-heatp)*.06*dt;if(burst<3)burst+=dt*.0167;
- const D=U.res.value.x/W;U.ptr.value.set((cx+1)/2*W*D,(1-(cy+1)/2)*H*D,calm?0:heatp);U.clk.value.z=burst;U.time.value=calm?0:t/1000;U.pos.value=pos;U.quiet.value=gone;U.into.value=cl(site.into/H*2.6);
- U.sun.value.set((small?.5:.665)*W*D,H*D*(small?m(.67,.77,cl(pos))-Math.max(0,pos-1)*.025:.47-pos*.104),(small?W*.4:Math.min(H*.37,W*.25))*D);
- R.setRenderTarget(rt);R.clear();R.render(S,C);R.setRenderTarget(null);R.render(post,flat);
- const vis=cl(1-pos*3.5)*cl(open*2-1);tags.style.opacity=wires.style.opacity=vis;
- if(vis>0){const run=small?14:56,hw=[2.45,1.7,2.9,1.55,2.5,3.4],hd=[2.45,2.1,1.3,2.15,2.2,3.4],pts=L.map((g,i)=>{let best=[-1e9,0];for(const a of[-1,1])for(const b of[-1,1]){v.set(hw[i]*a,0,hd[i]*b);g.localToWorld(v);v.project(C);const x=(v.x+1)/2*W;if(x>best[0])best=[x,(1-v.y)/2*H]}return best}),lx=Math.min(W-(small?90:120),Math.max(...pts.map(p=>p[0]))+run);let last=-99;const gap=lane[0],ys=pts.map(p=>last=Math.max(p[1],last+gap,lane[1])),over=Math.max(0,last-lane[2]);
-  pts.forEach((p,i)=>{const y=Math.max(lane[1]+i*gap,ys[i]-over);links[i].style.transform=`translate(${lx}px,${y-gap/2}px)`;links[i].classList.toggle('hit',hov==i);wire[i].setAttribute('d',`M${p[0]},${p[1]}L${Math.max(p[0],lx-run*.4)},${y}H${lx+3}`)})}
- root.classList.add('live');if(!document.hidden&&(!calm||drag||Math.abs(vel)>.0005))kick()}
-// hover, click and drag the chip itself
-const ray=new T.Raycaster(),pt=new T.Vector2(),pick=e=>{if(pos>.3)return-1;pt.set(e.clientX/W*2-1,1-e.clientY/H*2);ray.setFromCamera(pt,C);const r=ray.intersectObjects(L,true)[0];return r?L.indexOf(r.object.parent):-1};
-addEventListener('pointermove',e=>{mx=e.clientX/W*2-1;my=e.clientY/H*2-1;awake=performance.now();if(drag!==null){const d=e.clientX-drag;moved+=Math.abs(d);spin+=d*.007;vel=d*.004;drag=e.clientX}else if(e.target==cv&&e.pointerType=='mouse'){hov=pick(e);cv.classList.toggle('hit',hov>=0)}kick()},{passive:true});
-addEventListener('pointerdown',e=>{if(e.target!=cv&&!e.target.classList?.contains('sec')||site.still)return;mx=e.clientX/W*2-1;my=e.clientY/H*2-1;awake=performance.now();pinch=1;burst=0;{const D=U.res.value.x/W;U.clk.value.set(e.clientX*D,(H-e.clientY)*D,0)}drag=e.clientX;moved=0;vel=0;cv.classList.add('drag');e.target.setPointerCapture(e.pointerId)});
-const drop=e=>{if(drag===null)return;drag=null;cv.classList.remove('drag');if(e.type=='pointerup'&&moved<6){const i=pick(e);if(i>=0)site.go(i+1)}};
-addEventListener('pointerup',drop);addEventListener('pointercancel',drop);cv.addEventListener('pointerleave',()=>{if(drag===null)hov=-1});
-addEventListener('resize',size);addEventListener('turn',kick);document.addEventListener('visibilitychange',kick);
-size();if(document.fonts)document.fonts.load('800 40px "Inter Tight"').then(()=>{etch(-1);kick()});
-}catch(e){console.warn('3D unavailable, using still art',e);startStill()}}
-// no graphics acceleration: the same scenes as ready-made pixel art, drawn with plain 2D
-const MARKS={d:{"p":[[0.801,0.318],[0.759,0.462],[0.747,0.531],[0.745,0.66],[0.764,0.692],[0.825,0.757]],"x":0.869,"y":[0.318,0.462,0.535,0.66,0.732,0.805]},m:{"p":[[0.643,0.217],[0.587,0.28],[0.6,0.317],[0.581,0.37],[0.626,0.39],[0.726,0.422]],"x":0.763,"y":[0.217,0.28,0.336,0.393,0.45,0.506]}};
-function startStill(){if(site.still)return;site.still=true;document.documentElement.classList.add('still');
- const old=document.getElementById('scene'),c=document.createElement('canvas'),k=c.getContext('2d'),root=document.documentElement,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,Q=4;
- c.id='scene';c.setAttribute('aria-hidden','true');c.style.cssText='cursor:default;touch-action:auto;inset:auto';old.replaceWith(c);
- const tags=document.getElementById('tags'),links=[...tags.children],wires=document.getElementById('wires'),NS='http://www.w3.org/2000/svg';wires.replaceChildren();
- const wire=links.map(()=>{const l=document.createElementNS(NS,'path');l.setAttribute('stroke','#fff');l.setAttribute('fill','none');l.setAttribute('stroke-opacity','.55');wires.append(l);return l});
- const gc=document.createElement('canvas'),gk=gc.getContext('2d',{willReadFrequently:true});
- const load=src=>new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
- const hash=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
- let set='',art=[],w=0,h=0,scale=1,ox=0,oy=0,now=-1,cur=null,mix=null,raf=0,px=-99,py=-99,hot=0,dirty=null;
- const put=(img,x,y)=>k.putImageData(img,x,y);
- const part=(x,y,n)=>{const o=new ImageData(n,n),A=new Uint32Array(o.data.buffer),B=new Uint32Array(cur.data.buffer),R=n/2.6;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const X=x+i,Y=y+j,gx=Math.floor(X/Q),gy=Math.floor(Y/Q),dx=gx*Q+2-px,dy=gy*Q+2-py,r=Math.hypot(dx,dy)+.01,q=Math.exp(-r*r/(R*R*.5))*hot*R*(.25+.9*hash(gx,gy))/r,sx=Math.round(X-dx*q),sy=Math.round(Y-dy*q);if(sx>=0&&sy>=0&&sx<w&&sy<h)A[j*n+i]=B[sy*w+sx]}return o};
- const frame=t=>{raf=0;if(mix){const p=calm?1:Math.min(1,(t-mix.t)/420),o=new ImageData(w,h),A=new Uint32Array(o.data.buffer),a=new Uint32Array(mix.from.data.buffer),b=new Uint32Array(cur.data.buffer);for(let i=0;i<A.length;i++)A[i]=mix.n[i]<p?b[i]:a[i];put(o,0,0);if(p>=1)mix=null;else go();return}
-  const n=256;hot*=.94;if(dirty){put(part(dirty[0],dirty[1],n),dirty[0],dirty[1]);dirty=null}if(hot>.02){const x=Math.round(px-n/2),y=Math.round(py-n/2);put(part(x,y,n),x,y);dirty=[x,y];go()}};
- const go=()=>{if(!raf)raf=requestAnimationFrame(frame)};
- const noise=()=>{const n=new Float32Array(w*h);for(let i=0;i<n.length;i++)n[i]=hash((i%w)>>2,(i/w|0)>>2);return n};let grain;
- const sync=()=>{const i=Math.max(0,Math.min(6,Math.round(site.pos))),vis=Math.max(0,1-site.pos*3.5);tags.style.opacity=wires.style.opacity=vis;
-  c.style.transform=site.SM.matches?`translateY(${-site.into}px)`:'';if(!art[i]||i==now)return;const from=cur;gk.clearRect(0,0,w,h);gk.drawImage(art[i],0,0);cur=gk.getImageData(0,0,w,h);now=i;dirty=null;if(from&&from.width==w){mix={from,t:performance.now(),n:grain};go()}else put(cur,0,0)};
- const fit=()=>{if(!w)return;const W=innerWidth,H=innerHeight,m=set=='m';scale=m?Math.max(H/h,W/w):site.SH.matches?H/h*.8:Math.min(W/w,H/h*1.12);if(m&&W>w/h*H*1.35)scale=Math.max(H/h,W/w*.8);c.style.width=w*scale+'px';c.style.height=h*scale+'px';ox=m?(W-w*scale)/2:W-w*scale;oy=Math.min(0,(H-h*scale)/2);{const gap=m?0:Math.max(0,H-h*scale);c.style.maskImage=c.style.webkitMaskImage=gap>2?'linear-gradient(#000 97%,#0000)':'';root.style.setProperty('--gap',gap*.85+'px')}c.style.left=ox+'px';c.style.top=oy+'px';
-  const M=MARKS&&MARKS[set];if(M)links.forEach((a,i)=>{const X=Math.min(W-(m?92:120),M.x*w*scale+ox),end=m?document.querySelector('.intro').offsetTop-4:H-70,y=Math.min(M.y[i]*h*scale+oy,end-(5.5-i)*(a.offsetHeight+1));a.style.transform=`translate(${X}px,${y-a.offsetHeight/2}px)`;wire[i].setAttribute('d',`M${M.p[i][0]*w*scale+ox},${M.p[i][1]*h*scale+oy}L${X-12},${y}H${X}`)});root.classList.add('live')};
- const choose=async()=>{const s=site.SM.matches?'m':'d';if(s!=set){set=s;const at=Math.max(0,Math.min(6,Math.round(site.pos))),ok=await load(`still/${s}${at}.png`),im=[];if(set!=s||!ok)return;im[at]=ok;for(let i=0;i<7;i++)if(i!=at)load(`still/${s}${i}.png`).then(g=>{im[i]=g;if(set==s)sync()});w=ok.width;h=ok.height;c.width=gc.width=w;c.height=gc.height=h;
-   art=im;grain=noise();now=-1;cur=null;mix=null}fit();sync()};
- const poke=e=>{if(calm||!cur||mix)return;const b=c.getBoundingClientRect();px=(e.clientX-b.left)/scale;py=(e.clientY-b.top)/scale;hot=1;go()};
- addEventListener('pointermove',poke,{passive:true});addEventListener('pointerdown',poke,{passive:true});addEventListener('turn',sync);addEventListener('resize',choose);choose()}
-// pick: ?gl=off or #no-gpu forces the light version, for checking it
-{const soft=()=>{try{const c=document.createElement('canvas'),o={failIfMajorPerformanceCaveat:true},g=c.getContext('webgl2',o)||c.getContext('webgl',o);if(!g)return true;const x=g.getExtension('WEBGL_debug_renderer_info'),n=String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER)),l=g.getExtension('WEBGL_lose_context');if(l)l.loseContext();return/swiftshader|llvmpipe|softpipe|software|basic render/i.test(n)}catch{return true}};
- if(/gl=off/.test(location.search)||location.hash=='#no-gpu'||soft())startStill();
- else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=start3d;s.onerror=startStill;document.body.append(s)}}
-</script></body></html>
+.paper::after{
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' seed='12' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 3 -1 0 0 0 3 -1 0 0 0 3 -1 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ opacity:var(--noise);mix-blend-mode:multiply
+}
+.paper[data-sky="orange"] {
+ --bg:#faf4e9;--ink:#2b2019;--mut:#5e4a3e;--rule:#55301945;--accent:#953e17;
+ --ruling:124 67 30;--high:#f6ad83;--middle:#ff8852;--low:#ff9d36;--edge:#ffd588;
+ --spectrum:linear-gradient(90deg,#f9b345,#c9532d);
+}
+.paper:before{z-index:-2}.paper:after{z-index:-1}
+.front{position:relative}
+.front:before{
+ content:"";position:absolute;left:50%;top:-83px;width:100vw;height:calc(100% + 170px);transform:translateX(-50%);
+ z-index:-3;pointer-events:none;
+ background:
+ radial-gradient(ellipse 37% 15% at var(--focus) 67%,#ffe1a898,transparent),
+ radial-gradient(ellipse 53% 27% at 90% 58%,var(--low),transparent 87%),
+ radial-gradient(ellipse 53% 34% at 87% 46%,var(--middle),transparent 91%),
+ radial-gradient(ellipse 61% 66% at 80% 9%,var(--high),transparent 86%),
+ radial-gradient(ellipse 62% 26% at 67% 69%,var(--edge),transparent 87%);
+ mask-image:linear-gradient(180deg,#0009 0%,black 29%,black 63%,transparent 98%);
+}
+.paper{overflow-x:clip}
+@media(min-width:1400px){.paper .site{padding-inline:109px}}
+.list .post{grid-template-columns:68px minmax(0,1fr) 26px}
+.list .post i{font:18px Arial}
+@media(max-width:650px){
+ .list .post{grid-template-columns:48px minmax(0,1fr) 22px}
+ .list .post span{overflow-wrap:anywhere}
+}
+.photos{mix-blend-mode:normal}
+.photos:before,.photos:after{color:var(--ink);opacity:.47}
+.switch button{color:var(--ink)}
+.switch button[aria-pressed=true]{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:1.5px}
+::selection{background:var(--ink);color:var(--bg)}
+.meter{position:fixed;z-index:5;pointer-events:none;top:0;left:0;width:100%;height:2px;background:var(--spectrum);transform-origin:left;transform:scaleX(0)}
+.block h2{align-self:start}
+.post i{transition:transform .23s ease}
+.post:hover i,.post:focus-visible i{transform:translate(2px,-2px)}
+@media(min-width:651px){.block h2{position:sticky;top:32px}}
+@media(max-width:850px){
+ .front:before{background-size:100% 100%;opacity:.9}
+ }
+@media(max-width:650px){
+ .paper .front:before{top:auto;bottom:-82px;height:calc(100% + 190px);
+ background:
+ radial-gradient(ellipse 65% 16% at 48% 71%,var(--edge),transparent 92%),
+ radial-gradient(ellipse 80% 21% at 79% 66%,var(--low),transparent 95%),
+ radial-gradient(ellipse 82% 27% at 68% 55%,var(--middle),transparent 84%),
+ radial-gradient(ellipse 89% 48% at 105% 33%,var(--high),transparent 85%),
+ radial-gradient(ellipse 52% 36% at 0 71%,var(--high),transparent 90%);
+ mask-image:linear-gradient(180deg,#0007, #0005 28%,#000 65%,#0000 98%)}
+ .paper .bio{color:var(--ink)}
+}
+.paper{--focus:74%}
+.light,.light>div{position:fixed;inset:0;z-index:-4;pointer-events:none}
+.light{
+ background:
+ radial-gradient(ellipse 55% 70% at 110% 28%,#ff975780,transparent 93%),
+ radial-gradient(ellipse 52% 65% at -8% 79%,#ffb05766,transparent 90%),
+ linear-gradient(115deg,#fff1dd5c,#fff4e75c 54%,#f9bd802d)}
+.light>div{
+ position:absolute;z-index:auto;opacity:0;
+ background:
+ radial-gradient(ellipse 65% 47% at 83% 103%,#ffa13894,transparent 90%),
+ radial-gradient(ellipse 58% 58% at 5% 2%,#ff9c5c61,transparent 95%)}
+.front:before{opacity:.94}
+@media(max-width:650px){
+ .light{background:
+ radial-gradient(ellipse 72% 75% at 115% 29%,#ff9c5680,transparent),
+ radial-gradient(ellipse 74% 63% at -16% 79%,#ffb35765,transparent),
+ #ffecd633}
+ .paper .viewer{width:98%;margin:22px auto 0}
+}
+figure.viewer{margin:0}
+.photos :is(video,.still,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.photos video{opacity:0}
+.photos .still{height:98.77%;top:.615%}
+.photos.playable .still{visibility:hidden}
+.switch{gap:12px}
+.labels{display:grid;place-items:center;color:var(--accent)}
+.labels span{grid-area:1/1;transition:opacity .38s ease}
+.labels span+span,.on-chip .labels span:first-child{opacity:0}
+.on-chip .labels span+span{opacity:1}
+.switch .rotation{margin:0 0 0 -8px}
+.switch .rotation[hidden]{display:none}
+@media(max-width:355px){.paper nav{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){
+ .rise{opacity:var(--visible,1);translate:0 var(--lift,0px);scale:var(--scale,1);transform-origin:center top}
+ .rise:focus-within{opacity:1;translate:none;scale:1}
+}
+@media(prefers-reduced-motion:reduce){.meter{display:none}}
+@media print{.light,.meter,.front:before,.switch{display:none}.rise{opacity:1;translate:none;scale:1}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:12px}
+body{overflow-wrap:break-word}
+.sr,.skip:not(:focus){position:absolute;height:1px;width:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.skip:focus{position:fixed;top:12px;left:12px;z-index:12;padding:12px 16px;background:var(--ink);color:var(--bg)}
+main:focus{outline:none}
+:where(a,button,summary){touch-action:manipulation}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+nav a,.headline a,footer a,.filters button,.mark{display:inline-flex;align-items:center;min-height:44px}
+header{padding:15px 0}
+nav{flex-wrap:wrap;row-gap:0}
+.switch .rotation{width:44px;height:44px;margin:-4px -8px;color:var(--ink)}
+.switch .rotation svg{width:16px;height:16px}
+.filters button{min-width:30px}
+.filters button[aria-pressed=true]{font-weight:600}
+.filters{gap:0 clamp(14px,1.75vw,28px)}
+.labels,.eyebrow,.headline a,.post i,.post:hover,summary:hover{color:#74300f}
+.switch,.eyebrow,time,.cap,footer,.filters,#builders summary .count{font-size:13px}
+.paper .site{padding-bottom:env(safe-area-inset-bottom)}
+.front>*{min-width:0}
+h1,h2,.post span,summary b,summary span,.email,.deck{overflow-wrap:anywhere}
+.chosen .post,.list .post{grid-template-columns:max(62px,5.5vw) minmax(0,1fr) 22px}
+.post time{white-space:nowrap}
+.post small{letter-spacing:normal}
+summary{grid-template-columns:minmax(0,1fr) auto 20px}
+summary time{white-space:normal;text-align:right}
+summary span,.more,.post small{font-size:16px}
+summary:after{font-family:Arial,sans-serif;justify-self:center}
+summary b{line-height:1.2}
+.more p{line-height:1.55}
+.block,.blurb{min-width:0}
+@media(min-width:651px){.block h2{padding-right:12px}}
+@media(max-width:900px){
+ .paper .site{padding-inline:5%}
+ .post time,time,.filters,.eyebrow,.switch,footer,#builders summary .count{font-size:12px}
+ .filters{column-gap:16px}
+ .paper nav{font-size:14px}
+ .block,.blurb,.paper .block{grid-template-columns:25% minmax(0,1fr)}
+ .block h2{font-size:clamp(25px,3.45vw,31px)}
+ .bio{font-size:16px}
+}
+@media(max-width:650px){
+ .paper .site{padding-inline:5.5%}
+ .paper nav{width:auto;column-gap:clamp(10px,3vw,20px);justify-content:flex-end;font-size:13px}
+ .paper .block h2{font-size:30px}
+ .mark{min-width:42px}
+ header{gap:8px;padding:9px 0}
+ .chosen .post,.list .post{grid-template-columns:48px minmax(0,1fr) 20px}
+ .headline{gap:10px;flex-wrap:wrap}
+ .headline a{font-size:13px}
+ .filters{column-gap:16px;margin-bottom:8px}
+ .filters button{padding-block:10px}
+ .paper .post small,.paper .more,.paper summary span{font-size:15px}
+ .paper #builders summary .count{white-space:normal;text-align:right;font-size:12px}
+ .story .social{margin-top:12px}
+ .paper .viewer{max-width:395px}
+ .front{padding-top:28px}
+ .paper h1{font-size:clamp(42px,14.5vw,76px)}
+ .bio{line-height:1.45}
+ .chosen{padding-top:23px}
+ .paper .lead{max-width:30ch}
+}
+@container (max-width:460px){.paper #builders summary .count{text-align:left}}
+@media(max-width:380px){
+ .paper nav{font-size:12px;column-gap:9px}
+ .mark{min-width:34px}
+ .paper .headline h2{font-size:26px}
+ .paper .headline a{font-size:12px}
+ .paper .lead{font-size:22px}
+}
+@media(max-width:345px){
+ .paper nav{font-size:11.5px;column-gap:7px}
+ .paper .headline h2{font-size:24px}
+ .post:not([hidden]),summary{column-gap:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .rise{transition:opacity .12s linear,translate .12s ease-out,scale .12s ease-out}
+ :where(.post,details,.headline,.block h2,.filters,.deck,#contact>div,footer):not(.rise){transition:opacity .22s,translate .22s,scale .22s,color .18s}
+ .rise:focus-within{transition:none}
+}
+@media(forced-colors:active){
+ .light,.meter,.paper:before,.paper:after,.front:before{display:none}
+ a{text-decoration:underline}
+ .filters [aria-pressed=true]{outline:2px solid Highlight}
+}
+@media print{.filters,.rotation,.meter,.light,.paper:before,.paper:after,.front:before{display:none!important}.block h2{position:static}.post,details{break-inside:avoid}}
+
+</style></head>
+<body class="paper" data-sky="orange"><div class="light" aria-hidden="true"><div></div></div><div class="meter" aria-hidden="true"></div><div class="site" id="now"><a class="skip" href="#main">Skip to main content</a><header><a href="#now" class="mark" aria-label="Akash Manoj, back to top"><svg viewBox="0 0 55 35" width="50" height="32" fill="currentColor" aria-hidden="true"><path d="M0 32h3L16 2h1l13 30h4v1H19v-1h5l-3.4-8H8.4L5 32h5v1H0zm9-9h11L14.5 10z"/><path d="M19 2h9l9 22 9-22h9v1h-4v29h4v1H41v-1h5V6L35 33h-.6L22 3h-3z"/></svg></a><nav><a href="#writing">Writing</a><a href="#work">Work</a><a href="#builders">Builders</a><a href="#campus">Campus</a><a href="#contact">Contact</a></nav>
+</header>
+<main id="main" tabindex="-1"><div class="front">
+<div class="story"><div class="eyebrow">Investment Banker &amp; Operator</div><h1>Akash Manoj</h1>
+<p class="lead">I’m building in physical AI and writing about the chips, infrastructure, and capital behind it.</p><p class="bio">I study Honors Finance and History at Ohio State.</p>
+<div class="social" role="group" aria-label="Social profiles"><a href="https://akashmanoj.substack.com/" target="_blank" rel="noopener" aria-label="Substack (opens in a new tab)" title="Substack"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a>
+<a href="https://x.com/akashmanojAI" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" title="X"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+<a href="https://www.linkedin.com/in/akashmanoj05/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path d="M2 0h20a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2ZM20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452z"/></svg></a></div></div>
+<figure class="viewer" aria-label="Animated industrial arm and semiconductor assembly">
+<div class="photos">
+<video aria-hidden="true" muted playsinline disablepictureinpicture loop preload="none" src="hardware-orange.mp4"></video>
+<img fetchpriority="high" class="still" src="arm-orange.webp" width="640" height="640" alt="Robotic arm lifting a chip">
+<canvas width="768" height="648" role="img" aria-label="A robotic arm moves a chip, then a semiconductor package separates into layers and reassembles."></canvas>
+</div>
+<figcaption class="switch">
+<span aria-hidden="true" class="labels"><span>Physical AI</span><span>Semiconductors</span></span>
+<button class="rotation" aria-label="Pause animation" title="Pause animation"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path class="pause" d="M3 2h2v8H3zM7 2h2v8H7z"/><path class="play" d="M3 1l8 5-8 5z"/></svg></button>
+</figcaption></figure></div>
+<div class="chosen"><div class="headline"><h2>Selected Writing</h2><a href="#writing">All 17 essays ↓</a></div>
+<a class="post" href="https://akashmanoj.substack.com/p/the-ontology-of-models-why-rsi-is" target="_blank" rel="noopener" data-topic="Software"><time>Dec 15</time><span>The Ontology of Models</span><i aria-hidden="true">↗</i></a>
+<a class="post" href="https://akashmanoj.substack.com/p/the-permanent-bifurcation-a-manifesto" target="_blank" rel="noopener" data-topic="Philosophy"><time>Dec 13</time><span>My Philosophy on AI</span><i aria-hidden="true">↗</i></a>
+<a class="post" href="https://akashmanoj.substack.com/p/memory-going-vertical-zhbm-3d-hbm" target="_blank" rel="noopener" data-topic="Memory"><time>Nov 19</time><span>Memory Going Vertical</span><i aria-hidden="true">↗</i></a></div>
+<section class="block" id="work"><h2>Work</h2><div>
+<details class="row"><summary><b>William Blair</b><time>Jun–Aug 2026</time><span>Investment Banking Summer Analyst, Tech-Enabled Services. Received a return offer.</span></summary><div class="more"><p>Advised across real estate services and human capital management, supporting live sell-side work from the CIP through initial indications of interest. I completed the CIP, organized the databook and data room, assembled trading comparables, and built the EBITDA bridge.</p></div></details>
+<details class="row"><summary><b>Nyrus</b><time>Jan–May 2026</time><span>Growth and Strategy. Led growth at a pre-seed agentic AI company.</span></summary><div class="more"><p>Nyrus automates how organizations gather, synthesize, analyze, and present data. I partnered with the CFO to bring on 4+ enterprise clients and directed outreach across healthcare, public policy, government, and digital marketing.</p></div></details>
+<details class="row"><summary><b>J.P. Morgan</b><time>Jun–Aug 2025</time><span>Asset Management Summer Analyst. Constructed a multi-asset portfolio from the ground up.</span></summary><div class="more"><p>I led an eight-week capstone and presented the portfolio to managing directors. Alongside it, I reported daily and weekly flows across the multi-asset desks and fielded requests from internal and external clients.</p></div></details></div></section>
+<section class="block" id="builders"><h2>Builders</h2><div><p class="deck">I lead all operations and outreach at <a target="_blank" rel="noopener" href="https://joinbuilders.org/">Builders ↗</a>, a nonprofit working to make the Midwest the next Silicon Valley. We’ve raised $550,000 so far.</p>
+<details><summary><b>The Buildathon</b><span class="count">3,300+ registrations</span></summary><div class="more"><p>In under 48 hours, students from 350+ universities across 49 countries registered for the event.</p></div></details>
+<details><summary><b>Startup Career Fair</b><span class="count">~30 startups · ~250 students</span></summary><div class="more"><p>We organized the fair at Ohio State in three weeks.</p></div></details></div></section>
+<section class="block" id="campus"><h2>Campus</h2><div>
+<details class="row"><summary><b>Scholars of Finance</b><time>2025–Now</time><span>Co-Founder and President, The Ohio State Chapter</span></summary><div class="more"><p>Selected as 1 of 37 students from 1,000+ applicants to establish a chapter of this nonprofit for finance leadership. We have guided 45+ students through its leadership and finance curriculum, with a 100% internship rate.</p></div></details>
+<details class="row"><summary><b>Buckeye PEVC</b><time>2025–Now</time><span>Chief Investment Officer and TMT Sector Principal</span></summary><div class="more"><p>We pitched the take-private of Electronic Arts in spring 2025, months before the actual $55 billion buyout was announced that September. The pitch, built on a full LBO model and synergy analysis, took first place.</p><p>I was 1 of 17 selected from 300+ applicants. The group has also advised Kalshi and local businesses on software and marketing.</p></div></details>
+<details class="row"><summary><b>Buckeye Capital Investors</b><time>2025–Now</time><span>Managing Director of TMT</span></summary><div class="more"><p>Selected as 1 of 25 from 300+ applicants for a program in fundamental equity analysis. I now help lead technology coverage.</p></div></details>
+<details class="row"><summary><b>Fisher Futures</b><time>Ohio State</time><span>Investment Banking Accelerator</span></summary><div class="more"><p>1 of 35 students chosen by faculty for a highly selective program in investment banking.</p></div></details>
+<details class="row"><summary><b>Gamma Iota Sigma</b><time>2024–Now</time><span>Investment Banking Cohort Coordinator, Business Fraternity</span></summary><div class="more"><p>I coordinated a cohort of eight students through the fundamentals of investment banking and interview preparation.</p><p>I also organized a pickleball fundraiser that drew 50+ participants and raised $2,500 for the Orchid Endowment Fund.</p></div></details>
+<details><summary><b>Interests</b></summary><div class="more">
+ <p>Philosophy, Metacognition, Agentic AI, Robotics, Chip Design, Debate, Poker, Pickleball, Tennis, NBA, NFL, UFC, Game of Thrones, One Piece</p>
+</div></details></div></section>
+<section class="block" id="writing"><h2>Writing</h2><div><div class="filters" role="group" aria-label="Filter essays"><button aria-pressed="true" data-filter="All">All</button><button aria-pressed="false" data-filter="Memory">Memory</button><button aria-pressed="false" data-filter="Optics">Optics</button><button aria-pressed="false" data-filter="Compute">Compute</button><button aria-pressed="false" data-filter="Software">Software</button><button aria-pressed="false" data-filter="Macro">Macro</button><button aria-pressed="false" data-filter="Philosophy">Philosophy</button></div><span class="sr" role="status" id="results"></span><div class="list">
+<a class="post" href="https://akashmanoj.substack.com/p/the-ontology-of-models-why-rsi-is" target="_blank" rel="noopener" data-topic="Software"><time>Dec 15</time><span>The Ontology of Models<small>Why recursive self-improvement is not as close as people think</small></span><i aria-hidden="true">↗</i></a>
+<a class="post" href="https://akashmanoj.substack.com/p/the-permanent-bifurcation-a-manifesto" target="_blank" rel="noopener" data-topic="Philosophy"><time>Dec 13</time><span>The Permanent Bifurcation<small>A manifesto on AI, depravity, and the end of the middle class</small></span><i aria-hidden="true">↗</i></a>
+<a class="post" href="https://akashmanoj.substack.com/p/renting-compute-how-neoclouds-make" target="_blank" rel="noopener" data-topic="Compute"><time>Nov 21</time><span>Renting Compute<small>Neoclouds are a credit business that happens to rent GPUs</small></span><i aria-hidden="true">↗</i></a>
+<a class="post" href="https://akashmanoj.substack.com/p/memory-going-vertical-zhbm-3d-hbm" target="_blank" rel="noopener" data-topic="Memory"><time>Nov 19</time><span>Memory Going Vertical<small>zHBM, 3D HBM, and the next leg of the memory trade</small></span><i aria-hidden="true">↗</i></a>
+<a class="post" href="https://akashmanoj.substack.com/p/elections-war-and-rates-the-macro" target="_blank" rel="noopener" data-topic="Macro"><time>Nov 16</time><span>Elections, War, and Rates<small>The macro forces putting pressure on the AI buildout</small></span><i aria-hidden="true">↗</i></a>
+<a class="post" href="https://akashmanoj.substack.com/p/marvell-goes-vertical-in-their-optics" target="_blank" rel="noopener" data-topic="Optics"><time>Nov 11</time><span>Marvell Goes Vertical in Their Optics Stack<small>The $115 billion Lumentum deal, and why I disagree with the bears</small></span><i aria-hidden="true">↗</i></a>
+<a class="post" href="https://akashmanoj.substack.com/p/the-nand-supply-constraint-why-kioxia" target="_blank" rel="noopener" data-topic="Memory"><time>Jun 16</time><span>The NAND Supply Constraint<small>Why Kioxia is a strong bet on the memory super-cycle</small></span><i aria-hidden="true">↗</i></a>
+<a class="post" href="https://akashmanoj.substack.com/p/optics-and-networking-the-next-150" target="_blank" rel="noopener" data-topic="Optics"><time>May 11</time><span>Optics & Networking<small>The next ~$150 billion AI bottleneck</small></span><i aria-hidden="true">↗</i></a>
+<a class="post" href="https://akashmanoj.substack.com/p/the-question-is-not-will-legacy-software" target="_blank" rel="noopener" data-topic="Software"><time>Apr 29</time><span>The Question Is Not Will Legacy Software Be Done, It Is When<small>A Salesforce case study</small></span><i aria-hidden="true">↗</i></a>
+<a class="post" href="https://akashmanoj.substack.com/p/gpus-cpus-the-orchestration-bottleneck" target="_blank" rel="noopener" data-topic="Compute"><time>Apr 29</time><span>GPUs to CPUs<small>The orchestration bottleneck</small></span><i aria-hidden="true">↗</i></a>
+<a class="post" href="https://akashmanoj.substack.com/p/intel-nasdaq-intc-the-argument-for" target="_blank" rel="noopener" data-topic="Compute"><time>Apr 17</time><span>Intel<small>The argument for America’s semiconductor fab</small></span><i aria-hidden="true">↗</i></a>
+<a class="post" href="https://akashmanoj.substack.com/p/the-bet-on-grc-software" target="_blank" rel="noopener" data-topic="Software"><time>Apr 13</time><span>The Bet on GRC Software<small>Breaking down the $2.5 billion NAVEX deal</small></span><i aria-hidden="true">↗</i></a>
+<a class="post" href="https://akashmanoj.substack.com/p/adobe-deep-dive" target="_blank" rel="noopener" data-topic="Software"><time>Apr 8</time><span>Adobe Deep Dive<small>What AI does to one of the largest software businesses</small></span><i aria-hidden="true">↗</i></a>
+<a class="post" href="https://akashmanoj.substack.com/p/the-foundation-of-semiconductors" target="_blank" rel="noopener" data-topic="Compute"><time>Apr 5</time><span>The Foundation of Semiconductors<small>Writing down the fundamentals to learn them properly</small></span><i aria-hidden="true">↗</i></a>
+<a class="post" href="https://akashmanoj.substack.com/p/google-nasdaq-goog-should-acquire" target="_blank" rel="noopener" data-topic="Optics"><time>Apr 1</time><span>Google Should Acquire Lightmatter<small>A photonics startup for the TPU’s next bottleneck</small></span><i aria-hidden="true">↗</i></a>
+<a class="post" href="https://akashmanoj.substack.com/p/the-35-billion-dollar-bet-by-synopsys" target="_blank" rel="noopener" data-topic="Software"><time>Apr 1</time><span>The $35 Billion Bet by Synopsys<small>Chip design and physics simulation in one company</small></span><i aria-hidden="true">↗</i></a>
+<a class="post" href="https://akashmanoj.substack.com/p/the-shift-to-inference-how-the-shift" target="_blank" rel="noopener" data-topic="Compute"><time>Mar 30</time><span>The Shift to Inference<small>How it is collapsing the FPGA market</small></span><i aria-hidden="true">↗</i></a></div></div></section>
+<section class="block" id="contact"><h2>Contact</h2><div><a class="email" href="mailto:manoj.15@osu.edu">manoj.15@osu.edu</a><div class="social" role="group" aria-label="Social profiles"><a href="https://akashmanoj.substack.com/" target="_blank" rel="noopener" aria-label="Substack (opens in a new tab)" title="Substack"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a>
+<a href="https://x.com/akashmanojAI" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" title="X"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+<a href="https://www.linkedin.com/in/akashmanoj05/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path d="M2 0h20a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2ZM20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452z"/></svg></a></div></div></section></main><footer><span>Columbus, Ohio</span><a href="#now">Back to top ↑</a></footer></div>
+<script>(()=>{
+const one=q=>document.querySelector(q),all=q=>Array.from(document.querySelectorAll(q));
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const viewer=one('.viewer'),photos=one('.photos'),video=one('video'),canvas=one('canvas'),pause=one('.rotation');
+function setupAnimation(){
+if(!video.canPlayType('video/mp4')||!window.IntersectionObserver){pause.hidden=true;return}
+const buffer=document.createElement('canvas'),w=canvas.width,h=canvas.height;
+buffer.width=w;buffer.height=2*h;
+const source=buffer.getContext('2d',{willReadFrequently:true}),output=canvas.getContext('2d');
+const pixels=output.createImageData(w,h);
+let running=!reduceMotion.matches && !navigator.connection?.saveData,inView=false;
+if(!source||!output){pause.hidden=true;return}
+function useStill(){
+ running=false;
+ video.pause();
+ photos.classList.remove('playable');
+ viewer.classList.remove('on-chip');
+ canvas.hidden=true;
+ pause.hidden=true;
+}
+video.muted=true;
+// The lower half contains the alpha matte. Preserve the orange paper through the gaps.
+function paint(time){
+ if(video.readyState<2)return;
+ source.drawImage(video,0,0,w,2*h);
+ let src;
+ try {src=source.getImageData(0,0,w,h*2).data} catch {useStill();return}
+ const dst=pixels.data,n=dst.length;
+ for(let i=0;i<n;i+=4){
+  const a=src[i+n];
+  if(a<10){dst[i+3]=0;continue}
+  const v=a>247?src[i]:src[i]*255/a;
+  dst[i]=dst[i+1]=v;
+  dst[i+2]=v*.977;
+  dst[i+3]=a>247?255:a;
+ }
+ output.putImageData(pixels,0,0);
+ photos.classList.add('playable');
+ viewer.classList.toggle('on-chip',time>=6.5 && time<13.5);
+}
+if(video.requestVideoFrameCallback){
+ function frame(now,meta){paint(meta.mediaTime);video.requestVideoFrameCallback(frame)}
+ video.requestVideoFrameCallback(frame);
+}else{
+ let previous=-1;
+ function fallback(){
+  if(video.paused)return;
+  if(previous!==video.currentTime){previous=video.currentTime;paint(previous)}
+  requestAnimationFrame(fallback);
+ }
+ video.addEventListener('playing',fallback);
+}
+function sync(){
+ const text=running?'Pause animation':'Play animation';
+ pause.title=text;pause.setAttribute('aria-label',text);
+ pause.classList.toggle('stopped',!running);
+ if(!running||!inView||document.hidden){video.pause();return}
+ if(video.paused)video.play().catch(e=>{if(e.name!=='AbortError'){running=false;sync()}});
+}
+video.addEventListener('error',useStill);
+pause.onclick=()=>{running=!running;sync()};
+document.addEventListener('visibilitychange',sync);
+reduceMotion.addEventListener('change',()=>{running=!reduceMotion.matches;sync()});
+new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync()}).observe(viewer);
+sync();
+}
+setupAnimation();
+function filter(topic){
+ for(const b of all('.filters button'))b.setAttribute('aria-pressed',b.dataset.filter===topic);
+ for(const row of all('.list .post'))row.hidden=topic!=='All' && row.dataset.topic!==topic;
+ const count=all('.list .post:not([hidden])').length;
+ one('#results').textContent=count+(count===1?' essay':' essays')+' shown';
+}
+all('[data-filter]').forEach(b=>b.onclick=()=>filter(b.dataset.filter));
+all('a[href="#writing"]').forEach(b=>b.onclick=()=>filter('All'));
+
+// Drive entrances directly from the distance each row has moved into the viewport.
+// Recalculate natural positions after details, filtering or line wrapping change them.
+const meter=one('.meter'),light=one('.light>div');
+const rows=all('.headline,.post,.block h2,details,.deck,.filters,#contact>div,footer').map(el=>({el,top:0,value:-1}));
+let measure=true,scheduled=false,end=0;
+const clamp=x=>Math.max(0,Math.min(1,x));
+function draw(){
+ scheduled=false;
+ const height=innerHeight,y=scrollY;
+ if(measure){
+  measure=false;
+  end=Math.max(0,one('.site').offsetHeight-height);
+  for(const row of rows){
+   let n=row.el;
+   row.top=n.offsetParent===null?Infinity:0;
+   if(n.matches('.block h2')){
+    n=n.parentElement;
+    row.top=parseFloat(getComputedStyle(n).paddingTop)+1;
+   }
+   while(n){row.top+=n.offsetTop;n=n.offsetParent}
+  }
+ }
+ const t=clamp(y/Math.max(1,end));
+ meter.style.transform='scaleX('+t+')';
+ light.style.opacity=reduceMotion.matches?'.35':String(.94*Math.sin(t*Math.PI*.5));
+ const travel=Math.min(200,height*.24);
+ const edge=y+height*.98;
+ const finish=clamp(1-(end-y)/travel);
+ for(const row of rows){
+  const {el,top}=row;
+  const u=reduceMotion.matches || (atRest && top < y+height) ? 1 : Math.max(finish,clamp((edge-top)/travel));
+  if(u===row.value)continue;
+  row.value=u;
+  if(u===1){el.classList.remove('rise');continue}
+  if(top>=y+height+65){el.classList.remove('rise');row.value=-1;continue}
+  const remaining=(1-u)**2;
+  el.classList.add('rise');
+  el.style.setProperty('--visible',String(u*u*(3-2*u)));
+  el.style.setProperty('--lift',(remaining*(el.tagName==='FOOTER'?0:62)).toFixed(1)+'px');
+  el.style.setProperty('--scale',String(1-remaining*.035));
+ }
+}
+function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(draw)}}
+function layout(){measure=true;queue()}
+let atRest=true,restTimer;
+addEventListener('scroll',()=>{
+ atRest=false;queue();
+ clearTimeout(restTimer);
+ restTimer=setTimeout(()=>{atRest=true;queue()},160);
+},{passive:true});
+addEventListener('resize',layout);
+reduceMotion.addEventListener('change',layout);
+if(window.ResizeObserver)new ResizeObserver(layout).observe(one('.site'));
+document.addEventListener('toggle',layout,true);
+one('.filters').addEventListener('click',layout);
+document.querySelectorAll('a[href="#writing"]').forEach(a=>a.addEventListener('click',layout));
+draw();
+})();</script></body></html>
