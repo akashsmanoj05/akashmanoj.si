@@ -7,13 +7,12 @@
 <meta property="og:url" content="https://akashmanoj.si/">
 <meta property="og:title" content="Akash Manoj">
 <meta property="og:description" content="Akash Manoj is building in physical AI and writing about semiconductors, infrastructure, and the capital behind them.">
-<meta property="og:image" content="https://akashmanoj.si/share-nocturne.jpg">
+<meta property="og:image" content="https://akashmanoj.si/share-nocturne-upright.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Akash Manoj, Investment Banker and Operator. An illustrated deck of cards above an ink landscape.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" href="nocturne-regular.woff2" type="font/woff2" crossorigin>
-<link rel="preload" as="font" href="nocturne-italic.woff2" type="font/woff2" crossorigin>
 <!-- Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -110,13 +109,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
 <style>@font-face {
   font-family: 'EB Garamond';
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url(nocturne-italic.woff2) format('woff2');
-}
-@font-face {
-  font-family: 'EB Garamond';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -133,7 +125,7 @@ header,footer{display:flex;justify-content:space-between;align-items:center;gap:
 header{border-bottom:1px solid var(--line)}footer{border-top:1px solid var(--line);font-size:clamp(17px,1.31vw,21px)}
 header nav,footer div{display:flex;gap:clamp(22px,2.85vw,56px);align-items:center}
 header a,footer a{display:flex;align-items:center;min-height:44px}
-#back{gap:12px;font-style:italic}
+#back{gap:12px}
 nav a,footer a,#back,.textlink,#shuffle{position:relative}
 nav a:after,footer a:after,.textlink:after,#shuffle:after,#back:after{content:"";height:1px;background:currentColor;position:absolute;bottom:.33em;left:0;width:100%;transform-origin:left;transform:scaleX(0);transition:transform .32s var(--ease)}
 nav a[aria-current]:after,nav a:hover:after,footer a:hover:after,.textlink:after,#shuffle:hover:after,#back:hover:after{transform:scaleX(1)}
@@ -142,9 +134,9 @@ nav a[aria-current]:after,nav a:hover:after,footer a:hover:after,.textlink:after
 .field img{width:100%;height:100%;object-fit:cover;object-position:26% 76%;filter:grayscale(1) contrast(1.52) invert(1);opacity:.59;mask-image:linear-gradient(transparent,#000 36%,#000 76%,transparent)}
 .intro{margin-left:3.3vw;align-self:center;display:flex;flex-direction:column;position:relative}
 .intro:before{content:"";position:absolute;inset:-28% -15% -38% -28%;background:radial-gradient(ellipse, var(--bg) 27%,#0d0d0dcb 48%,transparent 72%);z-index:-1}
-.intro .line{order:-1;font-style:italic;font-size:clamp(21px,1.85vw,32px);color:#d4d4d4;margin-bottom:.94em}
-h1{font-size:clamp(97px,min(12.2vw,20svh),252px);line-height:.785;letter-spacing:-.065em;margin:0 0 .32em -.036em}
-h1 i{display:block;letter-spacing:-.071em;margin-left:.08em}
+.intro .line{order:-1;font-size:clamp(21px,1.85vw,32px);color:#d4d4d4;margin-bottom:.94em}
+h1{font-size:clamp(97px,min(12.2vw,20svh),252px);line-height:.785;letter-spacing:-.052em;word-spacing:.075em;margin:0 0 .32em -.036em}
+h1 span{display:block}
 .intro p:last-child{max-width:33ch;width:92%;font-size:clamp(20px,1.71vw,30px);line-height:1.35;letter-spacing:-.005em;text-wrap:pretty}
 .hand{display:grid;justify-items:center;gap:clamp(34px,5.8svh,68px);padding:4svh 0 0}
 #pack{width:var(--cw);aspect-ratio:5/7.2;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
@@ -154,13 +146,13 @@ h1 i{display:block;letter-spacing:-.071em;margin-left:.08em}
 .etch{position:absolute;inset:4.5cqw;border:1px solid;overflow:hidden}
 .etch img,#scene{width:100%;height:100%;display:block;object-fit:cover;object-position:var(--pos) center;filter:grayscale(1) contrast(1.22) brightness(1.05);mix-blend-mode:multiply}
 .index{display:grid;justify-items:center;position:absolute;top:0;left:0;font:normal 11cqw/.86 'EB Garamond',serif;letter-spacing:-.07em;min-width:19cqw;padding:5.8cqw 2.4cqw 3cqw 4.4cqw;background:var(--stock)}
-.index em{font:normal 8cqw/1 'Times New Roman',serif;letter-spacing:0}
+.index .suit{font:normal 8cqw/1 'Times New Roman',serif;letter-spacing:0}
 .second{inset:auto 0 0 auto;transform:rotate(180deg)}
 .label{position:absolute;bottom:4.5cqw;left:4.5cqw;right:20cqw;text-align:center;padding:4cqw 0 4.7cqw;font-size:13.4cqw;line-height:1;letter-spacing:-.06em;border:1px solid;background:var(--stock);white-space:nowrap}
 .label:after{content:"";position:absolute;inset:1cqw;border:1px solid #0004}
 .turns{display:flex;align-items:center;gap:22px;z-index:2;position:relative}
 .turns:before{content:"";position:absolute;inset:-90% -60%;z-index:-1;background:radial-gradient(ellipse, #0d0d0d 16%,transparent 71%);pointer-events:none}
-.turns button{display:grid;place-items:center;min-width:48px;font-style:italic;font-size:22px}
+.turns button{display:grid;place-items:center;min-width:48px;font-size:22px}
 .turns svg{transition:translate .27s var(--ease)}#next svg{transform:rotate(180deg)}#next:hover svg{translate:5px}#prev:hover svg{translate:-5px}
 #pack{isolation:isolate}.card{will-change:transform}#pack.moving .card{transition:none}
 @media(hover:hover){#pack:not(.moving) .card:not([inert]):hover{transform:translate(-6%,-4%) rotate(-7deg)}}
@@ -173,15 +165,15 @@ h1 i{display:block;letter-spacing:-.071em;margin-left:.08em}
 h2{font-size:clamp(70px,7.3vw,138px);letter-spacing:-.06em;line-height:.98;margin-bottom:.39em}
 #picks a{display:block;padding:0 0 1.33em}
 #picks span,h3{font-size:clamp(31px,2.7vw,50px);letter-spacing:-.034em;line-height:1.1}
-#picks small{display:block;margin-top:.18em;color:var(--silver);font-size:.99em;line-height:1.26;font-style:italic}
-.textlink{font-size:1em;font-style:italic;position:relative}
+#picks small{display:block;margin-top:.18em;color:var(--silver);font-size:.99em;line-height:1.26}
+.textlink{font-size:1em;position:relative}
 .textlink:hover:after{transform:scaleX(.4)}
 #picks a:hover span,#archive a:hover span,.first a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.13em}
 .browse,.head,#archive li a{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
 .browse{margin-bottom:1em}select{max-width:50%;font-size:.95em}select option{background:#101010}
 ol{list-style:none;padding:0}li{border-top:1px solid var(--line)}li a{padding:.65em 0;line-height:1.15;font-size:1.1em}
-time{font-size:17px;color:var(--silver);white-space:nowrap;font-style:italic}
-article+article{margin-top:1.65em}article .role{font-style:italic;color:#d2d2d2;margin:.25em 0 .53em}
+time{font-size:17px;color:var(--silver);white-space:nowrap}
+article+article{margin-top:1.65em}article .role{color:var(--silver);margin:.25em 0 .53em}
 article p{font-size:1em;color:#e3e3e3;line-height:1.42}article p+p{margin-top:.48em}h3+p:not(.role){margin-top:.42em}
 .first{margin-bottom:1.3em;font-size:1.16em;line-height:1.27}.hobbies p{font-size:1.25em;line-height:1.27;margin-bottom:1em}
 @media(max-width:1000px){
@@ -195,7 +187,7 @@ article p{font-size:1em;color:#e3e3e3;line-height:1.42}article p+p{margin-top:.4
  footer a{min-height:35px}footer div{gap:24px}
  #deck{display:flex;flex-direction:column;gap:30px;justify-content:space-evenly;padding:29px 5vw 13px;min-height:auto}
  .intro{text-align:center;align-items:center}.intro .line{margin-bottom:10px;font-size:19px}
- h1{font-size:min(15vw,96px);line-height:.98;margin:0 0 14px;white-space:nowrap}h1 i{display:inline;margin-left:.1em}
+ h1{font-size:min(15vw,96px);line-height:.98;margin:0 0 14px;white-space:nowrap}h1 span{display:inline}
  .intro p:last-child{font-size:18px;width:100%;max-width:34ch;text-wrap:balance}.intro:before{display:none}
  .field{mask-image:linear-gradient(transparent 18%,black 55%)}.field img{position:absolute;bottom:0;height:77%;object-position:23% 76%}
  .hand{padding:10px 0 0;gap:27px}.turns button{font-size:20px}
@@ -216,7 +208,7 @@ article p{font-size:1em;color:#e3e3e3;line-height:1.42}article p+p{margin-top:.4
  #deck{padding:4svh 5%;margin:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:36px;flex:1}
  .field{mask-image:linear-gradient(transparent 15%,#000 57%)}.field img{position:absolute;bottom:0;height:78%;object-position:23% 64%}
  .intro{text-align:center;align-items:center}.intro .line{margin-bottom:.7em;font-size:25px}.intro:before{display:none}
- .intro p:last-child{font-size:24px;text-wrap:balance}h1{font-size:13vw;margin:0 auto .28em}h1 i{display:inline;margin-left:.09em}
+ .intro p:last-child{font-size:24px;text-wrap:balance}h1{font-size:13vw;margin:0 auto .28em}h1 span{display:inline}
  .hand{gap:4svh;padding:0}
  #book{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3svh;width:min(74%,680px);padding:4svh 0}
  #front{position:relative;min-height:auto;padding:0;width:100%}
@@ -231,7 +223,7 @@ article p{font-size:1em;color:#e3e3e3;line-height:1.42}article p+p{margin-top:.4
 #scene{object-position:50% 43%}
 .field img{opacity:.72;object-position:80% 85%;filter:grayscale(1) contrast(1.27) invert(1)}
 #copy article p,.hobbies p{font-size:1em;line-height:1.44;margin-bottom:0;text-wrap:pretty}
-#copy .role{font-style:italic;line-height:1.23;margin-bottom:.65em}
+#copy .role{font-size:.94em;line-height:1.3;text-wrap:balance;margin-bottom:.65em}
 #copy .first{font-size:1.12em;line-height:1.35;margin:0 0 1.3em;text-wrap:pretty}
 #copy .opening{line-height:1.42;margin-bottom:1.5em}
 #copy .opening a,.hobbies a{text-decoration:underline;text-decoration-color:#999;text-decoration-thickness:1px;text-underline-offset:.16em}
@@ -255,7 +247,7 @@ body:has(#folio[open]){overflow:hidden}
 .legend{display:flex;align-items:center;justify-content:space-between;width:min(480px,92vw);gap:15px;text-align:center;min-height:63px;font-size:clamp(17px,2vw,23px)}
 .legend button{display:grid;place-items:center;min-width:44px}
 #later svg{transform:rotate(180deg)}
-#shut{min-height:52px;font-style:italic;font-size:18px}
+#shut{min-height:52px;font-size:18px}
 #shut:hover{text-decoration:underline}
 @media(max-width:730px),(max-width:1050px) and (orientation:portrait){
  #scene{object-position:50% var(--height,46%)}
@@ -265,31 +257,26 @@ body:has(#folio[open]){overflow:hidden}
 }
 
 #signature{display:flex;align-items:center;width:clamp(166px,14vw,227px);color:#efefef}
-#signature svg{display:block;width:100%;height:auto;overflow:visible}
+#signature svg{display:block;width:auto;max-width:100%;height:clamp(48px,6.7svh,68px);overflow:visible}
 @media(max-width:730px){
- header:has(#signature:not([hidden])){justify-content:space-between;flex-wrap:nowrap;gap:14px;min-height:69px}
- #signature{width:clamp(133px,23vw,163px);flex:none}
- #signature:not([hidden])~nav{flex:1;max-width:365px;gap:6px;font-size:17px}
+ header:has(#signature:not([hidden])){justify-content:space-between;gap:0 clamp(14px,5vw,24px);min-height:69px}
+ #signature{width:auto;flex:none}
+ #signature svg{height:clamp(30px,9.5vw,45px)}
+ header nav{white-space:nowrap;flex-wrap:nowrap}
+ #signature:not([hidden])~nav a::before{content:"";position:absolute;inset:0 -1vw}
+ #signature:not([hidden])~nav{flex:1 0 max-content;max-width:365px;gap:2vw;font-size:clamp(13px,3.9vw,17px)}
 }
-@media(max-width:539px){
- header:has(#signature:not([hidden])){padding:10px 0;gap:8px}
- #signature{width:clamp(108px,36vw,176px)}
- #signature:not([hidden])~nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 clamp(11px,3.7vw,22px);max-width:54%;font-size:clamp(14px,4.2vw,18px)}
- #signature:not([hidden])~nav a{min-height:33px}
-}
-#signature svg{width:auto;max-width:100%;height:clamp(48px,6.7svh,68px);max-height:68px}
-@media(max-width:730px){#signature svg{height:45px}}
 </style></head>
 <body>
 <header><div id="signature" data-mark="46"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-21.5 -10.5 136.5 120" fill="#efefef" role="img" aria-label="AM"><path fill-rule="evenodd" d="M2 93Q33 16 62 -6Q50 10 80 105Q54 83 52 14Q26 49 2 93"/><g transform="translate(1 -4)" ><g transform="translate(8 38) scale(0.472309 0.640000)" ><g transform="scale(0.1342282) translate(-1 717)"><path d="M54 16Q34 16 34 -4Q34 -58 155.5 -209Q277 -360 409 -469Q457 -570 457 -626Q457 -693 390 -693Q327 -693 241.5 -630Q156 -567 97 -489.5Q38 -412 38 -368Q38 -336 75 -336Q128 -336 190.5 -390Q253 -444 284 -495Q295 -513 302 -513Q309 -513 309 -506Q309 -499 305 -494Q271 -443 197 -377Q123 -311 62 -311Q1 -311 1 -356Q1 -395 43 -457Q85 -519 145.5 -576.5Q206 -634 281.5 -675.5Q357 -717 416 -717Q493 -717 493 -641Q493 -591 457 -506Q556 -579 616 -579Q652 -579 652 -541Q652 -503 585 -393.5Q518 -284 451 -196L384 -107Q384 -105 385 -105Q423 -131 518.5 -219Q614 -307 694.5 -371Q775 -435 814 -435Q837 -435 837 -412Q837 -389 777 -309Q717 -229 657 -145Q597 -61 597 -29Q597 3 624 3Q655 3 705 -28.5Q755 -60 775 -79Q795 -98 800 -98Q805 -98 805 -94Q805 -82 771.5 -53Q738 -24 687.5 2Q637 28 601 28Q553 28 553 -11.5Q553 -51 586.5 -108Q620 -165 660 -214Q774 -350 787 -394Q787 -405 777 -405Q753 -405 629 -297Q505 -189 447 -133Q389 -77 369 -57Q349 -37 338 -25Q327 -13 316 -3Q295 16 288 16Q287 16 286 15Q277 11 277 1Q277 -24 341 -104Q454 -244 533.5 -370Q613 -496 613 -538Q613 -554 593 -554Q544 -554 439 -466Q363 -310 231 -147Q99 16 54 16ZM76 -10Q102 -10 207 -146.5Q312 -283 384 -418Q270 -313 167.5 -185.5Q65 -58 65 -21Q65 -10 76 -10Z"/></g></g></g><path fill-rule="evenodd" d="M-17 80Q27 49 111 56Q40 55 -17 83"/></svg></div><a href="#deck" id="back" hidden><svg viewBox="0 0 38 38" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="8" y="6" width="19" height="26" rx="1.8" transform="rotate(-14 17 19)"/><rect x="12" y="6" width="19" height="26" rx="1.8" fill="#101010" transform="rotate(10 21 19)"/><path d="M22 14l3 6-5 4-3-6Z" fill="currentColor"/></svg>Back to Deck</a><nav aria-label="Chapters"><a data-key="writing" href="#writing">Writing</a><a data-key="work" href="#work">Work</a><a data-key="builders" href="#builders">Builders</a><a data-key="campus" href="#campus">Ohio State</a><a data-key="personal" href="#personal">Interests</a></nav></header>
 <main id="deck"><div class="field"><img alt="" fetchpriority="high" src="nocturne-field.webp"></div>
-<div class="intro"><h1>Akash <i>Manoj</i></h1><p class="line">Investment Banker &amp; Operator</p><p>I’m building in physical AI and writing about the chips, infrastructure, and capital behind it.</p></div>
+<div class="intro"><h1>Akash <span>Manoj</span></h1><p class="line">Investment Banker &amp; Operator</p><p>I’m building in physical AI and writing about the chips, infrastructure, and capital behind it.</p></div>
 <div class="hand"><div id="pack" role="group" aria-label="Chapter cards"><a class="card" data-key="writing" href="#writing" aria-label="Open Writing" style="--pos:50%" draggable="false">
- <div class="etch"><img fetchpriority="high" src="nocturne-writing.webp" draggable="false" alt=""></div><span class="index"><span>A</span><em>♠&#xfe0e;</em></span><span class="index second"><span>A</span><em>♠&#xfe0e;</em></span><span class="label">Writing</span></a><a class="card" data-key="work" href="#work" aria-label="Open Work" style="--pos:50%" draggable="false">
- <div class="etch"><img src="nocturne-work.webp" draggable="false" alt=""></div><span class="index"><span>K</span><em>♥&#xfe0e;</em></span><span class="index second"><span>K</span><em>♥&#xfe0e;</em></span><span class="label">Work</span></a><a class="card" data-key="builders" href="#builders" aria-label="Open Builders" style="--pos:50%" draggable="false">
- <div class="etch"><img src="nocturne-builders.webp" draggable="false" alt=""></div><span class="index"><span>Q</span><em>♣&#xfe0e;</em></span><span class="index second"><span>Q</span><em>♣&#xfe0e;</em></span><span class="label">Builders</span></a><a class="card" data-key="campus" href="#campus" aria-label="Open Ohio State" style="--pos:50%" draggable="false">
- <div class="etch"><img src="nocturne-campus.webp" draggable="false" alt=""></div><span class="index"><span>J</span><em>♦&#xfe0e;</em></span><span class="index second"><span>J</span><em>♦&#xfe0e;</em></span><span class="label">Ohio State</span></a><a class="card" data-key="personal" href="#personal" aria-label="Open Interests" style="--pos:50%" draggable="false">
- <div class="etch"><img src="nocturne-interests.webp" draggable="false" alt=""></div><span class="index"><span>10</span><em>♠&#xfe0e;</em></span><span class="index second"><span>10</span><em>♠&#xfe0e;</em></span><span class="label">Interests</span></a></div>
+ <div class="etch"><img fetchpriority="high" src="nocturne-writing.webp" draggable="false" alt=""></div><span class="index"><span>A</span><span class="suit">♠&#xfe0e;</span></span><span class="index second"><span>A</span><span class="suit">♠&#xfe0e;</span></span><span class="label">Writing</span></a><a class="card" data-key="work" href="#work" aria-label="Open Work" style="--pos:50%" draggable="false">
+ <div class="etch"><img src="nocturne-work.webp" draggable="false" alt=""></div><span class="index"><span>K</span><span class="suit">♥&#xfe0e;</span></span><span class="index second"><span>K</span><span class="suit">♥&#xfe0e;</span></span><span class="label">Work</span></a><a class="card" data-key="builders" href="#builders" aria-label="Open Builders" style="--pos:50%" draggable="false">
+ <div class="etch"><img src="nocturne-builders.webp" draggable="false" alt=""></div><span class="index"><span>Q</span><span class="suit">♣&#xfe0e;</span></span><span class="index second"><span>Q</span><span class="suit">♣&#xfe0e;</span></span><span class="label">Builders</span></a><a class="card" data-key="campus" href="#campus" aria-label="Open Ohio State" style="--pos:50%" draggable="false">
+ <div class="etch"><img src="nocturne-campus.webp" draggable="false" alt=""></div><span class="index"><span>J</span><span class="suit">♦&#xfe0e;</span></span><span class="index second"><span>J</span><span class="suit">♦&#xfe0e;</span></span><span class="label">Ohio State</span></a><a class="card" data-key="personal" href="#personal" aria-label="Open Interests" style="--pos:50%" draggable="false">
+ <div class="etch"><img src="nocturne-interests.webp" draggable="false" alt=""></div><span class="index"><span>10</span><span class="suit">♠&#xfe0e;</span></span><span class="index second"><span>10</span><span class="suit">♠&#xfe0e;</span></span><span class="label">Interests</span></a></div>
 <div class="turns"><button id="prev" aria-label="Previous card"><svg width="36" height="18" viewBox="0 0 36 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 9H34M11 4Q8 7 2 9Q8 11 11 14"/></svg></button><button id="shuffle">Shuffle</button><button id="next" aria-label="Next card"><svg width="36" height="18" viewBox="0 0 36 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 9H34M11 4Q8 7 2 9Q8 11 11 14"/></svg></button></div><div class="sr" aria-live="polite" id="announce"></div></div>
 </main>
 <main id="book" hidden><div id="front"><button type="button" class="frame" aria-haspopup="dialog" aria-label="View full illustration"><svg class="engraved" preserveAspectRatio="none" viewBox="0 0 400 524" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 514V200a199 199 0 0 1 398 0V514" stroke-width="0.7"/><path d="M6 514V200a194 194 0 0 1 388 0V514" stroke-width="1.4"/><path d="M10 514V200a190 190 0 0 1 380 0V514" stroke-width="0.8"/><path d="M17 514V200a183 183 0 0 1 366 0V514" stroke-width="0.7"/><path d="M382.0 200.0l8.0 -0.0" stroke-width=".74"/><path d="M384.0 197.1l6.0 -0.1" stroke-width=".74"/><path d="M383.9 194.2l6.0 -0.2" stroke-width=".74"/><path d="M383.8 191.3l6.0 -0.3" stroke-width=".74"/><path d="M383.6 188.4l6.0 -0.4" stroke-width=".74"/><path d="M381.4 185.7l8.0 -0.6" stroke-width=".74"/><path d="M383.2 182.7l6.0 -0.6" stroke-width=".74"/><path d="M382.9 179.8l6.0 -0.7" stroke-width=".74"/><path d="M382.5 176.9l6.0 -0.8" stroke-width=".74"/><path d="M382.2 174.1l5.9 -0.8" stroke-width=".74"/><path d="M379.8 171.5l7.9 -1.3" stroke-width=".74"/><path d="M381.3 168.4l5.9 -1.0" stroke-width=".74"/><path d="M380.7 165.5l5.9 -1.1" stroke-width=".74"/><path d="M380.2 162.7l5.9 -1.2" stroke-width=".74"/><path d="M379.6 159.9l5.9 -1.3" stroke-width=".74"/><path d="M377.0 157.5l7.8 -1.9" stroke-width=".74"/><path d="M378.2 154.2l5.8 -1.5" stroke-width=".74"/><path d="M377.5 151.4l5.8 -1.6" stroke-width=".74"/><path d="M376.7 148.7l5.8 -1.7" stroke-width=".74"/><path d="M375.9 145.9l5.7 -1.8" stroke-width=".74"/><path d="M373.1 143.8l7.6 -2.5" stroke-width=".74"/><path d="M374.1 140.4l5.7 -1.9" stroke-width=".74"/><path d="M373.1 137.7l5.6 -2.0" stroke-width=".74"/><path d="M372.1 135.0l5.6 -2.1" stroke-width=".74"/><path d="M371.1 132.3l5.6 -2.2" stroke-width=".74"/><path d="M368.1 130.4l7.4 -3.1" stroke-width=".74"/><path d="M368.9 126.9l5.5 -2.4" stroke-width=".74"/><path d="M367.7 124.3l5.5 -2.5" stroke-width=".74"/><path d="M366.5 121.7l5.4 -2.6" stroke-width=".74"/><path d="M365.2 119.1l5.4 -2.6" stroke-width=".74"/><path d="M362.2 117.4l7.1 -3.6" stroke-width=".74"/><path d="M362.6 113.9l5.3 -2.8" stroke-width=".74"/><path d="M361.2 111.4l5.3 -2.9" stroke-width=".74"/><path d="M359.8 108.8l5.2 -3.0" stroke-width=".74"/><path d="M358.4 106.3l5.2 -3.1" stroke-width=".74"/><path d="M355.2 104.9l6.8 -4.2" stroke-width=".74"/><path d="M355.4 101.4l5.1 -3.2" stroke-width=".74"/><path d="M353.8 99.0l5.0 -3.3" stroke-width=".74"/><path d="M352.2 96.6l5.0 -3.4" stroke-width=".74"/><path d="M350.5 94.2l4.9 -3.5" stroke-width=".74"/><path d="M347.2 93.0l6.5 -4.7" stroke-width=".74"/><path d="M347.1 89.5l4.8 -3.6" stroke-width=".74"/><path d="M345.4 87.2l4.7 -3.7" stroke-width=".74"/><path d="M343.6 85.0l4.7 -3.8" stroke-width=".74"/><path d="M341.8 82.7l4.6 -3.8" stroke-width=".74"/><path d="M338.4 81.8l6.1 -5.2" stroke-width=".74"/><path d="M338.0 78.3l4.5 -4.0" stroke-width=".74"/><path d="M336.1 76.2l4.4 -4.0" stroke-width=".74"/><path d="M334.1 74.0l4.4 -4.1" stroke-width=".74"/><path d="M332.1 72.0l4.3 -4.2" stroke-width=".74"/><path d="M328.7 71.3l5.7 -5.7" stroke-width=".74"/><path d="M328.0 67.9l4.2 -4.3" stroke-width=".74"/><path d="M326.0 65.9l4.1 -4.4" stroke-width=".74"/><path d="M323.8 63.9l4.0 -4.4" stroke-width=".74"/><path d="M321.7 62.0l4.0 -4.5" stroke-width=".74"/><path d="M318.2 61.6l5.2 -6.1" stroke-width=".74"/><path d="M317.3 58.2l3.8 -4.6" stroke-width=".74"/><path d="M315.0 56.4l3.8 -4.7" stroke-width=".74"/><path d="M312.8 54.6l3.7 -4.7" stroke-width=".74"/><path d="M310.5 52.9l3.6 -4.8" stroke-width=".74"/><path d="M307.0 52.8l4.7 -6.5" stroke-width=".74"/><path d="M305.8 49.5l3.5 -4.9" stroke-width=".74"/><path d="M303.4 47.8l3.4 -5.0" stroke-width=".74"/><path d="M301.0 46.2l3.3 -5.0" stroke-width=".74"/><path d="M298.6 44.6l3.2 -5.1" stroke-width=".74"/><path d="M295.1 44.8l4.2 -6.8" stroke-width=".74"/><path d="M293.7 41.6l3.1 -5.2" stroke-width=".74"/><path d="M291.2 40.2l3.0 -5.2" stroke-width=".74"/><path d="M288.6 38.8l2.9 -5.3" stroke-width=".74"/><path d="M286.1 37.4l2.8 -5.3" stroke-width=".74"/><path d="M282.6 37.8l3.6 -7.1" stroke-width=".74"/><path d="M280.9 34.8l2.6 -5.4" stroke-width=".74"/><path d="M278.3 33.5l2.6 -5.4" stroke-width=".74"/><path d="M275.7 32.3l2.5 -5.5" stroke-width=".74"/><path d="M273.1 31.1l2.4 -5.5" stroke-width=".74"/><path d="M269.6 31.9l3.1 -7.4" stroke-width=".74"/><path d="M267.7 28.9l2.2 -5.6" stroke-width=".74"/><path d="M265.0 27.9l2.1 -5.6" stroke-width=".74"/><path d="M262.3 26.9l2.0 -5.6" stroke-width=".74"/><path d="M259.6 25.9l1.9 -5.7" stroke-width=".74"/><path d="M256.2 26.9l2.5 -7.6" stroke-width=".74"/><path d="M254.1 24.1l1.8 -5.7" stroke-width=".74"/><path d="M251.3 23.3l1.7 -5.8" stroke-width=".74"/><path d="M248.6 22.5l1.6 -5.8" stroke-width=".74"/><path d="M245.8 21.8l1.5 -5.8" stroke-width=".74"/><path d="M242.5 23.0l1.9 -7.8" stroke-width=".74"/><path d="M240.1 20.4l1.3 -5.9" stroke-width=".74"/><path d="M237.3 19.8l1.2 -5.9" stroke-width=".74"/><path d="M234.5 19.3l1.1 -5.9" stroke-width=".74"/><path d="M231.6 18.7l1.0 -5.9" stroke-width=".74"/><path d="M228.5 20.2l1.3 -7.9" stroke-width=".74"/><path d="M225.9 17.8l0.8 -5.9" stroke-width=".74"/><path d="M223.1 17.5l0.8 -6.0" stroke-width=".74"/><path d="M220.2 17.1l0.7 -6.0" stroke-width=".74"/><path d="M217.3 16.8l0.6 -6.0" stroke-width=".74"/><path d="M214.3 18.6l0.6 -8.0" stroke-width=".74"/><path d="M211.6 16.4l0.4 -6.0" stroke-width=".74"/><path d="M208.7 16.2l0.3 -6.0" stroke-width=".74"/><path d="M205.8 16.1l0.2 -6.0" stroke-width=".74"/><path d="M202.9 16.0l0.1 -6.0" stroke-width=".74"/><path d="M200.0 18.0l0.0 -8.0" stroke-width=".74"/><path d="M197.1 16.0l-0.1 -6.0" stroke-width=".74"/><path d="M194.2 16.1l-0.2 -6.0" stroke-width=".74"/><path d="M191.3 16.2l-0.3 -6.0" stroke-width=".74"/><path d="M188.4 16.4l-0.4 -6.0" stroke-width=".74"/><path d="M185.7 18.6l-0.6 -8.0" stroke-width=".74"/><path d="M182.7 16.8l-0.6 -6.0" stroke-width=".74"/><path d="M179.8 17.1l-0.7 -6.0" stroke-width=".74"/><path d="M176.9 17.5l-0.8 -6.0" stroke-width=".74"/><path d="M174.1 17.8l-0.8 -5.9" stroke-width=".74"/><path d="M171.5 20.2l-1.3 -7.9" stroke-width=".74"/><path d="M168.4 18.7l-1.0 -5.9" stroke-width=".74"/><path d="M165.5 19.3l-1.1 -5.9" stroke-width=".74"/><path d="M162.7 19.8l-1.2 -5.9" stroke-width=".74"/><path d="M159.9 20.4l-1.3 -5.9" stroke-width=".74"/><path d="M157.5 23.0l-1.9 -7.8" stroke-width=".74"/><path d="M154.2 21.8l-1.5 -5.8" stroke-width=".74"/><path d="M151.4 22.5l-1.6 -5.8" stroke-width=".74"/><path d="M148.7 23.3l-1.7 -5.8" stroke-width=".74"/><path d="M145.9 24.1l-1.8 -5.7" stroke-width=".74"/><path d="M143.8 26.9l-2.5 -7.6" stroke-width=".74"/><path d="M140.4 25.9l-1.9 -5.7" stroke-width=".74"/><path d="M137.7 26.9l-2.0 -5.6" stroke-width=".74"/><path d="M135.0 27.9l-2.1 -5.6" stroke-width=".74"/><path d="M132.3 28.9l-2.2 -5.6" stroke-width=".74"/><path d="M130.4 31.9l-3.1 -7.4" stroke-width=".74"/><path d="M126.9 31.1l-2.4 -5.5" stroke-width=".74"/><path d="M124.3 32.3l-2.5 -5.5" stroke-width=".74"/><path d="M121.7 33.5l-2.6 -5.4" stroke-width=".74"/><path d="M119.1 34.8l-2.6 -5.4" stroke-width=".74"/><path d="M117.4 37.8l-3.6 -7.1" stroke-width=".74"/><path d="M113.9 37.4l-2.8 -5.3" stroke-width=".74"/><path d="M111.4 38.8l-2.9 -5.3" stroke-width=".74"/><path d="M108.8 40.2l-3.0 -5.2" stroke-width=".74"/><path d="M106.3 41.6l-3.1 -5.2" stroke-width=".74"/><path d="M104.9 44.8l-4.2 -6.8" stroke-width=".74"/><path d="M101.4 44.6l-3.2 -5.1" stroke-width=".74"/><path d="M99.0 46.2l-3.3 -5.0" stroke-width=".74"/><path d="M96.6 47.8l-3.4 -5.0" stroke-width=".74"/><path d="M94.2 49.5l-3.5 -4.9" stroke-width=".74"/><path d="M93.0 52.8l-4.7 -6.5" stroke-width=".74"/><path d="M89.5 52.9l-3.6 -4.8" stroke-width=".74"/><path d="M87.2 54.6l-3.7 -4.7" stroke-width=".74"/><path d="M85.0 56.4l-3.8 -4.7" stroke-width=".74"/><path d="M82.7 58.2l-3.8 -4.6" stroke-width=".74"/><path d="M81.8 61.6l-5.2 -6.1" stroke-width=".74"/><path d="M78.3 62.0l-4.0 -4.5" stroke-width=".74"/><path d="M76.2 63.9l-4.0 -4.4" stroke-width=".74"/><path d="M74.0 65.9l-4.1 -4.4" stroke-width=".74"/><path d="M72.0 67.9l-4.2 -4.3" stroke-width=".74"/><path d="M71.3 71.3l-5.7 -5.7" stroke-width=".74"/><path d="M67.9 72.0l-4.3 -4.2" stroke-width=".74"/><path d="M65.9 74.0l-4.4 -4.1" stroke-width=".74"/><path d="M63.9 76.2l-4.4 -4.0" stroke-width=".74"/><path d="M62.0 78.3l-4.5 -4.0" stroke-width=".74"/><path d="M61.6 81.8l-6.1 -5.2" stroke-width=".74"/><path d="M58.2 82.7l-4.6 -3.8" stroke-width=".74"/><path d="M56.4 85.0l-4.7 -3.8" stroke-width=".74"/><path d="M54.6 87.2l-4.7 -3.7" stroke-width=".74"/><path d="M52.9 89.5l-4.8 -3.6" stroke-width=".74"/><path d="M52.8 93.0l-6.5 -4.7" stroke-width=".74"/><path d="M49.5 94.2l-4.9 -3.5" stroke-width=".74"/><path d="M47.8 96.6l-5.0 -3.4" stroke-width=".74"/><path d="M46.2 99.0l-5.0 -3.3" stroke-width=".74"/><path d="M44.6 101.4l-5.1 -3.2" stroke-width=".74"/><path d="M44.8 104.9l-6.8 -4.2" stroke-width=".74"/><path d="M41.6 106.3l-5.2 -3.1" stroke-width=".74"/><path d="M40.2 108.8l-5.2 -3.0" stroke-width=".74"/><path d="M38.8 111.4l-5.3 -2.9" stroke-width=".74"/><path d="M37.4 113.9l-5.3 -2.8" stroke-width=".74"/><path d="M37.8 117.4l-7.1 -3.6" stroke-width=".74"/><path d="M34.8 119.1l-5.4 -2.6" stroke-width=".74"/><path d="M33.5 121.7l-5.4 -2.6" stroke-width=".74"/><path d="M32.3 124.3l-5.5 -2.5" stroke-width=".74"/><path d="M31.1 126.9l-5.5 -2.4" stroke-width=".74"/><path d="M31.9 130.4l-7.4 -3.1" stroke-width=".74"/><path d="M28.9 132.3l-5.6 -2.2" stroke-width=".74"/><path d="M27.9 135.0l-5.6 -2.1" stroke-width=".74"/><path d="M26.9 137.7l-5.6 -2.0" stroke-width=".74"/><path d="M25.9 140.4l-5.7 -1.9" stroke-width=".74"/><path d="M26.9 143.8l-7.6 -2.5" stroke-width=".74"/><path d="M24.1 145.9l-5.7 -1.8" stroke-width=".74"/><path d="M23.3 148.7l-5.8 -1.7" stroke-width=".74"/><path d="M22.5 151.4l-5.8 -1.6" stroke-width=".74"/><path d="M21.8 154.2l-5.8 -1.5" stroke-width=".74"/><path d="M23.0 157.5l-7.8 -1.9" stroke-width=".74"/><path d="M20.4 159.9l-5.9 -1.3" stroke-width=".74"/><path d="M19.8 162.7l-5.9 -1.2" stroke-width=".74"/><path d="M19.3 165.5l-5.9 -1.1" stroke-width=".74"/><path d="M18.7 168.4l-5.9 -1.0" stroke-width=".74"/><path d="M20.2 171.5l-7.9 -1.3" stroke-width=".74"/><path d="M17.8 174.1l-5.9 -0.8" stroke-width=".74"/><path d="M17.5 176.9l-6.0 -0.8" stroke-width=".74"/><path d="M17.1 179.8l-6.0 -0.7" stroke-width=".74"/><path d="M16.8 182.7l-6.0 -0.6" stroke-width=".74"/><path d="M18.6 185.7l-8.0 -0.6" stroke-width=".74"/><path d="M16.4 188.4l-6.0 -0.4" stroke-width=".74"/><path d="M16.2 191.3l-6.0 -0.3" stroke-width=".74"/><path d="M16.1 194.2l-6.0 -0.2" stroke-width=".74"/><path d="M16.0 197.1l-6.0 -0.1" stroke-width=".74"/><path d="M18.0 200.0l-8.0 -0.0" stroke-width=".74"/><path d="M0 514H400M5 518H395M18 523H382"/></svg><img alt="" id="scene"></button></div><div id="copy"><section id="writing" aria-labelledby="writing-title" hidden><h2 tabindex="-1" id="writing-title">Writing</h2><div id="picks"><p class="first">I write to figure out where my understanding of something falls apart. Lately that’s taken me from how much memory a chip can hold to what it would take for a model to catch its own mistakes.</p><a href="https://akashmanoj.substack.com/p/the-ontology-of-models-why-rsi-is" target="_blank" rel="noopener"><span>The Ontology of Models</span><small>Why recursive self-improvement is not as close as people think</small></a><a href="https://akashmanoj.substack.com/p/the-permanent-bifurcation-a-manifesto" target="_blank" rel="noopener"><span>My Philosophy on AI</span><small>A manifesto on AI, depravity, and the end of the middle class</small></a><a href="https://akashmanoj.substack.com/p/memory-going-vertical-zhbm-3d-hbm" target="_blank" rel="noopener"><span>Memory Going Vertical</span><small>zHBM, 3D HBM, and the next leg of the memory trade</small></a><button id="all" class="textlink" aria-controls="archive">All 17 Essays</button></div>
@@ -300,15 +287,15 @@ body:has(#folio[open]){overflow:hidden}
 <p>I recently watched a demo of a robot cooking dinner in an apartment it had never been in. I’d love to see the uncut footage of a week in that kitchen. Mostly I want to see how often a person has to step in and what they have to fix.</p></article>
 <article><h3>Chip Design &amp; Memory</h3>
 <p>In June I was trying to understand why <a href="https://akashmanoj.substack.com/p/the-nand-supply-constraint-why-kioxia" target="_blank" rel="noopener">NAND was in short supply</a>. By November I was writing about what happens when you move memory from beside a GPU to <a href="https://akashmanoj.substack.com/p/memory-going-vertical-zhbm-3d-hbm" target="_blank" rel="noopener">directly on top of it</a>.</p></article>
-<article><h3><i>Game of Thrones</i></h3>
+<article><h3>Game of Thrones</h3>
 <p>I love the scene where Davos and Stannis go to the Iron Bank. Stannis explains why he’s the rightful king. Davos asks the bankers who they expect to pay them back once Tywin Lannister is gone. You get a pretty good sense of how much of Westeros depends on Tywin from a conversation he isn’t even in.</p></article>
-<article><h3><i>One Piece</i></h3>
+<article><h3>One Piece</h3>
 <p>When you first meet Laboon, he’s spent decades waiting for a crew of pirates to come back for him. Hundreds of chapters later, you find out they recorded one last song for him. I think what gets me is that you spend all that time wondering if they even remember the whale.</p></article>
 <article><h3>Other Interests</h3>
 <p>I play Poker, Tennis and Pickleball. I also follow the NBA, NFL and UFC.</p></article>
 </div>
 </section></div></main>
-<dialog id="folio" aria-labelledby="printName"><button id="shut">Close</button><img id="plate" alt=""><div class="legend"><button id="earlier" aria-label="Previous illustration"><svg width="36" height="18" viewBox="0 0 36 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 9H34M11 4Q8 7 2 9Q8 11 11 14"/></svg></button><i id="printName" aria-live="polite"></i><button id="later" aria-label="Next illustration"><svg width="36" height="18" viewBox="0 0 36 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 9H34M11 4Q8 7 2 9Q8 11 11 14"/></svg></button></div></dialog>
+<dialog id="folio" aria-labelledby="printName"><button id="shut">Close</button><img id="plate" alt=""><div class="legend"><button id="earlier" aria-label="Previous illustration"><svg width="36" height="18" viewBox="0 0 36 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 9H34M11 4Q8 7 2 9Q8 11 11 14"/></svg></button><span id="printName" aria-live="polite"></span><button id="later" aria-label="Next illustration"><svg width="36" height="18" viewBox="0 0 36 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 9H34M11 4Q8 7 2 9Q8 11 11 14"/></svg></button></div></dialog>
 <footer><a href="mailto:manoj.15@osu.edu">manoj.15@osu.edu</a><div class="social" role="group" aria-label="Social profiles"><a href="https://akashmanoj.substack.com/" target="_blank" rel="noopener" aria-label="Substack (opens in a new tab)" title="Substack"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg></a>
 <a href="https://x.com/akashmanojAI" target="_blank" rel="noopener" aria-label="X (opens in a new tab)" title="X"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
 <a href="https://www.linkedin.com/in/akashmanoj05/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" fill-rule="evenodd"><path d="M2 0h20a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2ZM20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452z"/></svg></a></div></footer><script>(()=>{
