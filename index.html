@@ -320,8 +320,8 @@ body:has(#book:not([hidden])),#book,#folio{touch-action:pan-y pinch-zoom;overscr
  .frame,.frame img,#mounted{-webkit-user-drag:none;user-select:none}
  @media(max-width:730px),(max-width:1050px) and (orientation:portrait){
  .frame .life{border-radius:50% 50% 0 0 / 39% 39% 0 0!important}
- .night #deck{padding-top:max(40px,6vw)}
- .night .intro .line{max-width:70vw}
+ #deck{padding-top:max(40px,6vw)}
+ .intro .line{max-width:70vw}
  }
  @media(prefers-reduced-motion:reduce){
  .life{display:none!important}
@@ -800,18 +800,191 @@ html,body{overscroll-behavior-x:contain}
  luna.onload=drawSky;
  luna.src='nocturne-moon.webp';
  document.fonts.ready.then(drawSky);
+ // Etch the daylight into the still sky once, rather than repainting it each frame.
+ function daylight(g,x,y,R){
+  const rand=seed(743);
+  g.save();g.translate(x,y);g.scale(R,R);
+
+  const halo=g.createRadialGradient(0,0,.85,0,0,5.3);
+  halo.addColorStop(0,'#ffffff30');halo.addColorStop(.34,'#ffffff0e');halo.addColorStop(1,'#ffffff00');
+  g.fillStyle=halo;g.fillRect(-6,-6,12,12);
+  // Small breaks in the cloud cast tapered light towards the valley.
+  for(const [angle,width,power] of [[.46,.077,.07],[.34,.03,.045],[.18,.091,.056],[-.04,.038,.05],[-.17,.07,.065],[-.31,.012,.075],[-.45,.06,.045]]){
+   g.save();g.rotate(angle);
+   const shaft=g.createLinearGradient(0,1,0,8);
+   shaft.addColorStop(0,'#ffffff00');shaft.addColorStop(.16,'#ffffff');shaft.addColorStop(1,'#ffffff00');
+   g.fillStyle=shaft;
+   for(let i=0;i<8;i++){
+    const w=width*(.6+i*.11);
+    g.globalAlpha=power/8;
+    g.beginPath();g.moveTo(-w,1);g.lineTo(w,1);g.lineTo(w*8,8);g.lineTo(-w*8,8);g.fill()
+   }
+   g.restore()
+  }
+  const line=(a,b,c,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
+  g.strokeStyle='#eeeeec';
+  for(let i=0;i<260;i++){
+   const a=tau*(i+rand()*.42)/260,dx=cos(a),dy=sin(a),near=1.11+rand()*.13;
+   const reach=near+.12+rand()**2*(i%5?.92:1.86);
+   g.globalAlpha=.09+rand()*.32;g.lineWidth=.009+rand()*.011;
+   line(dx*near,dy*near,dx*reach,dy*reach)
+  }
+  g.globalAlpha=.66;g.lineWidth=.013;
+  g.beginPath();g.arc(0,0,1.077,0,tau);g.stroke();
+  g.globalAlpha=1;
+  const ivory=g.createLinearGradient(0,-1,0,1);
+  ivory.addColorStop(0,'#f4f4f2');ivory.addColorStop(.5,'#e3e3df');ivory.addColorStop(1,'#aaa9a6');
+  dot(g,0,0,1,ivory);
+  g.save();g.beginPath();g.arc(0,0,.998,0,tau);g.clip();
+  g.strokeStyle='#292929';
+  for(let i=0;i<55;i++){
+   const v=-.96+i*.036;
+   g.globalAlpha=(.05+rand()*.16)*(.85+v*.62);g.lineWidth=.008+rand()*.012;
+   line(-1,v,1,v-.014)
+  }
+  for(let i=0;i<260;i++){
+   const a=rand()*tau,r=rand()**.38;
+   g.globalAlpha=rand()*.27;dot(g,cos(a)*r,sin(a)*r,.005+rand()*.013,'#161616')
+  }
+  g.restore();
+  // Parallel dry strokes with a shared ragged edge, like thin banks of cloud.
+  function bank(cx,cy,w,h,phase,opacity){
+   for(let i=0;i<125;i++){
+    const u=rand()*2-1,v=(rand()+rand()-1)*.95;
+    const edge=(.42*sin(u*5+phase)+.2*cos(u*13+phase)+.12*sin(u*24)+.055*sin(u*52));
+    const taper=1-u*u,xx=cx+u*w,yy=cy+h*(v+edge)*taper-u*.08;
+    const len=w*(.025+rand()**2*.36);
+    const edgeFade=W<560?Math.max(0,Math.min(1,(xx+2.35)/1.1)):1;
+    g.lineWidth=.009+rand()*.033;g.globalAlpha=edgeFade*opacity*taper*(.24+rand()*.7);
+    g.strokeStyle=v<-.1?'#dfdfdc':'#141414';
+    line(xx-len,yy,xx+len,yy-.018)
+   }
+  }
+  bank(-2.7,-.32,2.25,.31,1,.45);bank(2.85,-.58,2.18,.25,2,.42);
+  bank(1.97,.52,2.57,.32,3,.85);bank(-2.1,.87,2.82,.29,1,.9);
+  bank(-3.1,1.37,2.15,.24,4,.45);bank(3.15,1.09,2.29,.34,2,.47);
+  g.restore()
+ }
+ // Coordinates in the 1000 × 500 landscape, including the cutout for the reeds.
+ const banks=[[20,478,494],[150,451,480],[230,438,468],[310,427,451],[385,412,455],[440,402,448],[470,389,449],[555,375,420],[596,368,396],[640,359,382],[690,350,397],[730,334,384],[754,329,346],[806,322,340],[855,309,328],[887,306,321]];
+ function bankAt(x){
+  const i=banks.findIndex(p=>p[0]>=x),a=banks[i-1],b=banks[i],v=(x-a[0])/(b[0]-a[0]);
+  return [a[1]+v*(b[1]-a[1]),a[2]+v*(b[2]-a[2])]
+ }
+ const mist=document.createElement('canvas');
+ function prepareRiver(x,R){
+  const img=$('.field img'),w=img.clientWidth,h=img.clientHeight;
+  const [px,py]=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100);
+  const scale=Math.max(w/1000,h/500),ox=(w-1000*scale)*px,oy=img.offsetTop+(h-500*scale)*py;
+  const shore=new Path2D();
+  for(const [u,v] of banks)shore.lineTo(u,v);
+  for(const [u,,v] of [...banks].reverse())shore.lineTo(u,v);
+  shore.closePath();
+  const center=Math.min(844,Math.max(56,(x-ox)/scale)),spread=R/scale;
+  const glints=[];
+  for(const [u,v,a,b,c] of bits){
+   const px=center+(u+v-1)*spread*1.28;
+   if(px<=20||px>=887)continue;
+   const [top,bottom]=bankAt(px);
+   glints.push({px,py:top+(bottom-top)*c,u,a,b,c})
+  }
+  river={scale,ox,oy,shore,glints};
+  if(mist.width===1024)return;
+  mist.width=1024;mist.height=88;
+  const c=mist.getContext('2d'),rand=seed(109);
+  for(let i=0;i<146;i++){
+   const u=rand()*1024,v=46+(rand()-.5)*24;
+   c.save();c.translate(u,v);c.scale(24+rand()*80,4+rand()*23);
+   const f=c.createRadialGradient(0,0,0,0,0,1);
+   f.addColorStop(0,'#efefef27');f.addColorStop(1,'#efefef00');
+   c.fillStyle=f;c.fillRect(-1,-1,2,2);c.restore()
+  }
+  const edges=c.createLinearGradient(0,0,1024,0);
+  edges.addColorStop(0,'#0000');edges.addColorStop(.22,'#000');edges.addColorStop(.81,'#000');edges.addColorStop(.92,'#0000');
+  c.globalCompositeOperation='destination-in';c.fillStyle=edges;c.fillRect(0,0,1024,88)
+ }
+ // Keep drop sites fixed in the engraving as it scales and crops.
+ const sites=bits.map(([u,v,a,b,c],i)=>{
+  const px=80+u*766,[top,bottom]=bankAt(px);
+  return {px,py:top+(.15+.69*v)*(bottom-top),a,b,c,quiet:i<22}
+ });
+ function water(g,t,rain){
+  const {scale,ox,oy,shore,glints}=river;
+  g.save();g.translate(ox,oy);g.scale(scale,scale);
+  // Haze follows the far bank. Drift is bounded so the texture never jumps.
+  g.save();g.translate(0,477);g.transform(1,-.192,0,1,0,0);
+  g.globalAlpha=(dark?.14:.19)+rain*.17;
+  g.drawImage(mist,-60+sin(t*.097)*35,-46+sin(t*.18)*2,1140,69);
+  g.globalAlpha=.07+rain*.07;
+  g.drawImage(mist,-35+sin(t*.16)*22,-21,1110,36);
+  g.restore();
+  g.clip(shore);
+  g.fillStyle='#eee';
+  for(const {px,py,u,a,b,c} of glints){
+   g.globalAlpha=(dark?.61:.52)*(.52+.48*sin(t*(.7+a)+u*10))*(1-c*.6);
+   g.fillRect(px+sin(t*.77+u*8)*1.4,py,.6+b*6,.52+.46*a)
+  }
+  g.strokeStyle='#eee';g.lineWidth=.74;
+  for(const {px,py,a,b,c,quiet} of sites){
+   const age=(c*6+t*(.74+b*.42))%5;
+   const power=quiet?.48:rain;
+   if(!power||age>=1)continue;
+   const radius=(3+9*a)*(.34+(py-300)/210);
+   g.globalAlpha=power*.66*(1-age)**1.5;
+   for(const lag of [0,.24]){
+    if(age<=lag)continue;
+    const size=radius*Math.sqrt(age-lag);
+    g.beginPath();g.ellipse(px,py,size,size*.155,-.13,0,tau);g.stroke();
+    g.globalAlpha*=.56
+   }
+  }
+  g.restore();
+  if(!rain)return;
+  // A few streaks end exactly where a ring begins.
+  g.save();g.translate(ox,oy);g.scale(scale,scale);
+  g.strokeStyle='#eee';g.lineWidth=.74;
+  for(const {px,py,b,c} of sites){
+   const age=(c*6+t*(.74+b*.42))%5;
+   if(age>4){
+    const dy=(5-age)*(430+170*b)/scale;
+    g.globalAlpha=rain*.34*Math.min(1,(5-age)*10,(age-4)*10);g.beginPath();g.moveTo(px+.125*dy,py-dy);g.lineTo(px+.125*dy+1,py-dy-8);g.stroke()
+   }
+  }
+  g.restore()
+ }
+ function shower(g,t,power){
+  if(!power)return;
+  g.save();g.strokeStyle='#eee';
+  const count=Math.min(220,Math.round(W*H/4200)+50);
+  for(let i=0;i<count;i++){
+   const [u,v,a,b,c]=drops[i];
+   const y=((t*(335+340*a)+v*(H+30))%(H+30))-8;
+   const x=u*(W+H*.16)-y*.125;
+   if(x<0||x>W||y<=0||y>=H)continue;
+   const len=6+a*10;
+   g.globalAlpha=power*(.12+b*.25)*Math.min(1,y/80,(H-y)/55);
+   g.lineWidth=.6+c*.46;
+   g.beginPath();g.moveTo(x,y);g.lineTo(x+len*.125,y-len);g.stroke()
+  }
+  g.restore()
+ }
+ const randDrop=seed(539);
+ const drops=Array.from({length:220},()=>Array.from({length:5},randDrop));
  function drawSky(){
   if(current||!deck.clientWidth)return;
   W=deck.clientWidth;H=deck.clientHeight;
   let g=surface(sky,W,H),r=seed(236);
   const mobile=getComputedStyle(deck).display==='flex';
-  if(dark){
-   const origin=deck.getBoundingClientRect(),packBox=$('#pack').getBoundingClientRect();
-   const space=packBox.left-origin.left-packBox.width*.11;
-   const R=mobile?Math.min(39,W*.052,H*.044):Math.min(76,W*.041,H*.085);
-   const x=mobile?W*.894:Math.min(W*(W<=1000?.453:.485),space-R-W*.016);
-   const y=mobile?Math.max(R+9,$('.intro .line').getBoundingClientRect().top-origin.top-7):H*.275;
-   river={x,R,mobile};
+  const origin=deck.getBoundingClientRect(),packBox=$('#pack').getBoundingClientRect();
+  const space=packBox.left-origin.left-packBox.width*.11;
+  const R=mobile?Math.min(39,W*.052,H*.044):Math.min(76,W*.041,H*.085);
+  const x=mobile?W*.894:Math.min(W*(W<=1000?.453:.485),space-R-W*.016);
+  const y=mobile?Math.max(R+9,$('.intro .line').getBoundingClientRect().top-origin.top-7):H*.275;
+  prepareRiver(x,R);
+  if(!dark){
+   const small=mobile&&W<560;
+   daylight(g,x,small?Math.max(R+6,y-R*.83):mobile?y:H*.215,R*.79);
+  }else{
    for(let i=0;i<W*.33;i++){
     const a=r()*W,b=r()*H*.71,size=.28+r()**4*1.1;
     if((x-a)**2+(y-b)**2<(R+3)**2)continue;
@@ -878,27 +1051,22 @@ html,body{overscroll-behavior-x:contain}
   const g=surface(weather,W,H);
   let winter=month==='Winter',spring=month==='Spring',summer=month==='Summer';
   if(t>=nextFlight&&!motion.matches){launch=t;nextFlight=t+26+Math.random()*19}
-  if(dark&&river&&!river.mobile){
-   const {x,R,mobile}=river;
-   const water=H*(mobile?.859:.792),depth=Math.min(H*.112,R*1.37);
-   g.save();g.translate(x,water);g.rotate(mobile?-.04:-.095);
-   g.fillStyle='#eeeee9';
-   for(let i=0;i<74;i++){
-    const [u,v,a,b,c]=bits[i],spread=R*(.33+.77*c),w=R*(.04+b*.36);
-    g.globalAlpha=(.11+.38*(.5+.5*sin(t*1.8+u*9)))*(1-c*.87);
-    g.fillRect((u+v-1)*spread-w*.5+R*.065*sin(a*71+t),c*depth,w,.45+.75*u)
-   }
-   g.restore()
-  }
+  // A passing shower with a quiet interval. Keep the seasons distinct.
+  const phase=t%58;
+  const fade=v=>smooth(Math.max(0,Math.min(1,v)));
+  const rain=motion.matches?0:fade((phase-6)/5)*fade((25-phase)/6);
+  const seasonal=1-fade((phase-2)/5)*fade((29-phase)/5);
+  if(river)water(g,t,rain);
+  shower(g,t,rain);
   for(let i=0;i<(winter?88:summer?34:spring?22:14);i++){
    const [u,v,a,b,c]=bits[i],q=(v+t*(.033+.042*a))%1;
    let x=(u*W+t*(winter?6:14)+sin(t*.86+v*32)*(winter?12:28))%(W+25),y=q*(H+42)-21;
    if(summer){
     y=H*(.55+.36*v)+cos(t*.49+u*36)*22;
-    g.globalAlpha=.15+.7*(.5+.5*sin(t*1.7+b*74))**3;
+    g.globalAlpha=seasonal*(.15+.7*(.5+.5*sin(t*1.7+b*74))**3);
     light(g,x,y,4+8*c,'#f5f5eeb0');dot(g,x,y,1.1,'white');continue
    }
-   g.globalAlpha=(.22+.59*b)*(y<H*.55&&x<W*.85?.43:1);
+   g.globalAlpha=seasonal*(.22+.59*b)*(y<H*.55&&x<W*.85?.43:1);
    if(winter){dot(g,x,y,.6+1.38*c,'#f9f9f9');continue}
    g.save();g.translate(x,y);g.rotate(t*1.36+u*8);g.scale(.51+c,cos(3*a+t*1.8));g.fillStyle='#eee';
    g.fill(new Path2D(spring?'M-5 0Q-1 -5 5 -2L4 0L5 2Q-1 4 -5 0':'M-8 0Q-2 -5 7 -1L11 0Q3 1 -1 4Z'));g.restore()
