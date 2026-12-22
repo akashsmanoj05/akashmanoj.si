@@ -562,6 +562,8 @@ html,body{overscroll-behavior-x:contain}
  $('#earlier').onclick=()=>print(index-1);$('#later').onclick=()=>print(index+1);
  $('#shut').onclick=()=>folio.close();
  folio.onclick=e=>{if(e.target===folio||e.target===plate)folio.close()};
+ // A left drag advances both the deck and open chapters.
+ const swipeStep=dx=>-Math.sign(dx);
  // Chapters have a fixed reading order, independent of the shuffled deck.
  let drag=null, blockTap=0, swipeDirection=0;
  function stepPage(dir,keyboard=false){
@@ -588,7 +590,7 @@ html,body{overscroll-behavior-x:contain}
   if(!d||d.id!==e.pointerId||d.from!==current||d.modal!==folio.open)return;
   const dx=e.clientX-d.x,dy=e.clientY-d.y;
   if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.4)return;
-  blockTap=performance.now()+350;stepPage(Math.sign(dx))
+  blockTap=performance.now()+350;stepPage(swipeStep(dx))
  });
  document.addEventListener('click',e=>{
   if(e.detail&&performance.now()<blockTap){e.preventDefault();e.stopImmediatePropagation()}
@@ -604,8 +606,9 @@ html,body{overscroll-behavior-x:contain}
   acc+=e.deltaX*(e.deltaMode===1?16:1);
   if(Math.abs(acc)>44){
    wheelDone=true;
-   if(onDeck)deal(Math.sign(acc));
-   else stepPage(-Math.sign(acc))
+   const step=Math.sign(acc);
+   if(onDeck)deal(step);
+   else stepPage(step)
   }
  },{passive:false});
  function locationKey(){return pages.find(s=>(unlocked||s.id!=='purpose')&&s.id===location.hash.slice(1).replace(/^page-/,''))?.id||null}
@@ -644,7 +647,7 @@ html,body{overscroll-behavior-x:contain}
   if(open){
     const illustration=$('.frame'),dest=front.getBoundingClientRect();
     if(swipeDirection){
-     const arrive=[{transform:'translateX('+(-swipeDirection*38)+'px)',opacity:.25},{transform:'none',opacity:1}];
+     const arrive=[{transform:'translateX('+(swipeDirection*38)+'px)',opacity:.25},{transform:'none',opacity:1}];
      reveal(illustration,arrive,270);reveal($('#copy'),arrive,270);return
     }
     if(start&&start.top>=0&&dest.top<innerHeight){
@@ -691,7 +694,7 @@ html,body{overscroll-behavior-x:contain}
   const horizontal=Math.abs(dx)>Math.abs(dy)*1.35;
   const threshold=Math.min(42,Math.max(26,pack.clientWidth*.14));
   if(e?.type==='pointerup'&&!d.vertical&&horizontal&&Math.abs(dx)>=threshold){
-   deal(-Math.sign(dx));
+   deal(swipeStep(dx));
    return
   }
   const card=d.card,offset=card.style.translate;
