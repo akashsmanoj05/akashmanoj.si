@@ -162,8 +162,8 @@ h1 i{display:block;letter-spacing:-.071em;margin-left:.08em}
 .turns:before{content:"";position:absolute;inset:-90% -60%;z-index:-1;background:radial-gradient(ellipse, #0d0d0d 16%,transparent 71%);pointer-events:none}
 .turns button{display:grid;place-items:center;min-width:48px;font-style:italic;font-size:22px}
 .turns svg{transition:translate .27s var(--ease)}#next svg{transform:rotate(180deg)}#next:hover svg{translate:5px}#prev:hover svg{translate:-5px}
-#pack.tidy .card{transform:translate(0,1%) rotate(-1deg);transition-duration:.27s}
-@media(hover:hover){#pack:not(.tidy) .card:not([inert]):hover{transform:translate(-6%,-4%) rotate(-7deg)}}
+#pack{isolation:isolate}.card{will-change:transform}#pack.moving .card{transition:none}
+@media(hover:hover){#pack:not(.moving) .card:not([inert]):hover{transform:translate(-6%,-4%) rotate(-7deg)}}
 #book{width:min(84%,1540px);margin:0 auto;display:grid;grid-template-columns:40% 52%;gap:8%;align-items:start;flex:1}
 #front{position:sticky;top:0;display:grid;place-items:center;min-height:80svh;padding:6svh 0}
 .frame{position:relative;width:min(100%,47svh);aspect-ratio:400/524}
@@ -315,7 +315,9 @@ body:has(#folio[open]){overflow:hidden}
  const $=s=>document.querySelector(s),pack=$('#pack'),book=$('#book'),deck=$('#deck'),front=$('#scene'),back=$('#back'),motion=matchMedia('(prefers-reduced-motion: reduce)');
  const pages=[...book.querySelectorAll('section')],nav=[...document.querySelectorAll('nav a')];
  const hand=[...pack.children],poses=[[-5,1,-5],[4,-1,5],[9,0,12],[2,-2,0],[-1,1,-8]];
- let current=null,locked=false,gesture=null,prevent=0,animateCard=null;
+ // Prepare the illustrated faces before the first shuffle reveals them.
+ for(const image of pack.querySelectorAll('img'))image.decode?.().catch(()=>{});
+ let current=null,locked=false,gesture=null,prevent=0;
  function arrange(focus=false){
   hand.forEach((c,i)=>{
    c.inert=!!i;c.style.zIndex=5-i;
@@ -324,30 +326,83 @@ body:has(#folio[open]){overflow:hidden}
   if(focus)hand[0].focus({preventScroll:true});
   $('#announce').textContent=hand[0].getAttribute('aria-label')
  }
- const sleep=n=>new Promise(r=>setTimeout(r,n));
- async function turn(dir){
-  if(locked||current||gesture)return;
-  locked=true;
-  const c=dir>0?hand[0]:hand[4],focus=document.activeElement===hand[0],way='translate(-91%,5%) rotate(-23deg)';
-  if(!motion.matches){
-   animateCard=c.animate([{transform:getComputedStyle(c).transform},{transform:way}],{duration:235,easing:'cubic-bezier(.52,0,.64,.98)',fill:'forwards'});
-   await animateCard.finished.catch(()=>{});
+ // Take a random cut, then interleave the two packets without reversing either one.
+ function shuffle(){deal(0)}
+ function turn(dir){deal(dir)}
+ function interleave(a,b){
+  const result=[b.shift()];
+  while(a.length||b.length){
+   const packet=Math.random()*(a.length+b.length)<a.length?a:b;
+   result.push(packet.shift())
   }
-  if(dir===1)hand.push(hand.shift());else hand.unshift(hand.pop());
-  arrange(focus);animateCard?.cancel();
-  if(!motion.matches&& !current){
-   animateCard=c.animate([{transform:way},{transform:'translate(var(--x),var(--y)) rotate(var(--a))'}],{duration:365,easing:'cubic-bezier(.15,.76,.17,1)'});
-   await animateCard.finished.catch(()=>{})
-  }
-  locked=false
+  return result
  }
- async function shuffle(){
-  if(locked||current||gesture)return;locked=true;pack.classList.add('tidy');
-  if(!motion.matches)await sleep(248);
-  const start=hand[0];
-  for(let i=4;i>0;i--){let j=Math.floor(Math.random()*(i+1));[hand[j],hand[i]]=[hand[i],hand[j]]}
-  if(hand[0]===start)hand.push(hand.shift());
-  arrange();pack.classList.remove('tidy');locked=false
+ let flight=[],pending=null;
+ function settle(){
+  pending=null;
+  flight.forEach(a=>a.cancel());flight=[];
+  pack.classList.remove('moving');locked=false
+ }
+ motion.addEventListener('change',()=>{if(motion.matches)settle()});
+ const smooth=t=>t*t*(3-2*t),peak=20,steps=48;
+ // Sample the arcs once. The browser plays only transforms, with no JS frame loop.
+ function arc(start,end,side,depth,span,tilt,dir){
+  const frames=[];
+  for(let k=0;k<=steps;k++){
+   const out=k<=peak,t=out?k/peak:(steps-k)/(steps-peak);
+   const split=smooth(t),rest=out?start:end;
+   const trail=depth*.19*split*(1-split);
+   const reach=split+(out?-1:1)*trail;
+   const x=rest[0]*(1-reach)+side*(span-depth*.8)*reach;
+   const phase=k/steps,lift=Math.sin(Math.PI*phase)**2;
+   const y=rest[1]*(1-split)+lift*(side*dir*3.1-1.9+depth*.45)+side*2.2*Math.sin(2*Math.PI*k/steps)*lift;
+   const angle=rest[2]*(1-split)+side*(3.2-depth*.72)*split+side*2.9*lift*Math.sin(2*Math.PI*k/steps);
+   frames.push({transform:'translate('+x+'%,'+y+'%) rotate('+angle+'deg) rotateY('+side*tilt*split+'deg)'})
+  }
+  return frames
+ }
+ function deal(dir){
+  if(current||gesture)return;
+  if(locked){pending=dir;return}
+  const cut=dir===1?1:dir===-1?hand.length-1:1+Math.floor(Math.random()*(hand.length-1));
+  const old=hand.slice(),left=old.slice(0,cut),right=old.slice(cut);
+  const order=dir?right.concat(left):interleave(left,right);
+  const focus=document.activeElement===old[0];
+  const {width:w,height:h}=pack.getBoundingClientRect();
+  if(!w||motion.matches||!pack.animate){
+   old[0].style.translate=old[0].style.transition='';
+   hand.splice(0,hand.length,...order);arrange(focus);return
+  }
+  const starts=old.map(c=>{
+   const style=getComputedStyle(c),m=new DOMMatrixReadOnly(style.transform);
+   return [(m.m41+(parseFloat(style.translate)||0))*100/w,m.m42*100/h,Math.atan2(m.b,m.a)*180/Math.PI]
+  });
+  // Allow the cards to turn a little further edge-on in a narrow column.
+  const column=getComputedStyle(deck).display==='flex'?innerWidth:innerWidth*.51;
+  const span=Math.min(56,column/w*24-1);
+  const tilt=Math.acos(Math.min(.975,Math.max(.52,span/50-.162)))*180/Math.PI;
+  pack.classList.add('moving');
+  // Keep a fresh shuffle from fighting the fan animation on return from a chapter.
+  old.forEach(card=>card.getAnimations().forEach(a=>a.cancel()));
+  hand.splice(0,hand.length,...order);
+  old[0].style.translate=old[0].style.transition='';
+  arrange(focus);
+  locked=true;
+  const duration=dir?495:640;
+  const run=flight=[];
+  old.forEach((card,i)=>{
+   const side=(i<cut?-1:1)*(dir||1),depth=i<cut?i:i-cut;
+   const frames=arc(starts[i],poses[order.indexOf(card)],side,depth,span,tilt,dir||1);
+   run.push(card.animate(frames,{duration,fill:'both'}));
+   // Keep the old stacking order until the two packets clear each other.
+   const z=old.length-i;
+   run.push(card.animate([{zIndex:z},{zIndex:z}],{duration:duration*peak/steps,fill:'backwards'}))
+  });
+  run[0].finished.then(()=>{
+   if(flight!==run)return;
+   const next=pending;settle();
+   if(next!==null)deal(next)
+  }).catch(()=>{if(flight===run)settle()})
  }
  $('#prev').onclick=()=>turn(-1);$('#next').onclick=()=>turn(1);$('#shuffle').onclick=shuffle;
  function resetArchive(){
@@ -385,6 +440,8 @@ body:has(#folio[open]){overflow:hidden}
  let animations=[];
  function show(id,initial=false){
   if(folio.open)folio.close();if(!initial&&id===current)return;
+  if(locked)settle();
+  if(gesture){gesture=null;hand[0].style.translate=hand[0].style.transition=''}
   animations.forEach(a=>a.cancel());animations=[];
   const open=!!id,was=current;
   const start=(!current&&open&&hand[0].dataset.key===id&&!locked)?hand[0].querySelector('.etch').getBoundingClientRect():null;
@@ -398,7 +455,7 @@ body:has(#folio[open]){overflow:hidden}
    front.style.setProperty('--height',meta[3]+'%');
    $('.frame').setAttribute('aria-label','Enlarge '+meta[1]+'. '+meta[2]);
    front.src=card.querySelector('img').src;front.style.setProperty('--pos',card.style.getPropertyValue('--pos'));
-   if(!locked){hand.push(...hand.splice(0,hand.indexOf(card)));arrange()}
+   hand.push(...hand.splice(0,hand.indexOf(card)));arrange()
   }
   scrollTo(0,0);
   if(initial)return;
@@ -443,20 +500,24 @@ body:has(#folio[open]){overflow:hidden}
  });
  pack.addEventListener('pointerdown',e=>{
   if(e.button||!e.isPrimary||locked||!hand[0].contains(e.target))return;
-  gesture={x:e.clientX,y:e.clientY};hand[0].setPointerCapture(e.pointerId)
+  gesture={x:e.clientX,y:e.clientY,limit:Math.min(105,pack.offsetWidth*.35)};hand[0].setPointerCapture(e.pointerId)
  });
  pack.addEventListener('pointermove',e=>{
   if(!gesture||!e.isPrimary||motion.matches)return;
   const dx=e.clientX-gesture.x;
-  if(Math.abs(dx)<5)return;
-  hand[0].style.transition='none';hand[0].style.translate=Math.max(-110,Math.min(110,dx))+'px 0'
+  if(Math.abs(dx)<5&&!hand[0].style.translate)return;
+  hand[0].style.transition='none';hand[0].style.translate=Math.tanh(dx/gesture.limit)*gesture.limit+'px 0'
  });
  function finish(e){
   if(!gesture||!e.isPrimary)return;
   const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;gesture=null;
-  hand[0].style.transition=hand[0].style.translate='';
   if(Math.abs(dx)>12)prevent=performance.now()+450;
-  if(e.type==='pointerup'&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.1)turn(dx<0?1:-1)
+  if(e.type==='pointerup'&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.1)turn(dx<0?1:-1);
+  else{
+   const card=hand[0],offset=card.style.translate;
+   card.style.translate=card.style.transition='';
+   if(offset&&!motion.matches)card.animate([{translate:offset},{translate:'0px 0px'}],{duration:220,easing:'cubic-bezier(.22,.75,.3,1)'})
+  }
  }
  pack.onpointerup=pack.onpointercancel=finish;
  arrange();show(locationKey(),true)
