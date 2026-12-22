@@ -144,7 +144,7 @@ h1 span{display:block}
 .card:active{cursor:grabbing}.card:focus-visible{outline-color:white}
 .card>*{pointer-events:none}
 .etch{position:absolute;inset:4.5cqw;border:1px solid;overflow:hidden}
-.etch img,#scene{width:100%;height:100%;display:block;object-fit:cover;object-position:var(--pos) center;filter:grayscale(1) contrast(1.22) brightness(1.05);mix-blend-mode:multiply}
+.etch img,#scene{width:100%;height:100%;display:block;object-fit:cover;object-position:var(--pos) center;filter:grayscale(1) contrast(1.22) brightness(1.05)}
 .index{display:grid;justify-items:center;position:absolute;top:0;left:0;font:normal 11cqw/.86 'EB Garamond',serif;letter-spacing:-.07em;min-width:19cqw;padding:5.8cqw 2.4cqw 3cqw 4.4cqw;background:var(--stock)}
 .index .suit{font:normal 8cqw/1 'Times New Roman',serif;letter-spacing:0}
 .second{inset:auto 0 0 auto;transform:rotate(180deg)}
@@ -290,7 +290,10 @@ header.signing #signed{opacity:1}
 #purpose .end{width:165px;margin:1.8em 0}
 .end svg{display:block;width:100%}
 .card[data-key="purpose"]{--stock:#141414;color:#efefef;box-shadow:inset 0 0 0 1px #bbb,0 8px 35px #000a}
-.card[data-key="purpose"] .etch img{mix-blend-mode:normal}
+/* The engraving never leaves the card. Blend the paper and moving details as a unit. */
+.card:not([data-key="purpose"]) .etch{mix-blend-mode:multiply}
+#pack.moving .life,#pack.dealing .life{opacity:0!important;transition:opacity 180ms ease-out}
+#pack,.turns button,.frame,#back,nav a{-webkit-tap-highlight-color:transparent}
 .card[data-key="purpose"] .label:after{border-color:#fff7}
 .card[data-key="purpose"] .index .suit{font-size:6.2cqw;font-family:'Times New Roman',serif}
 .card[data-key="purpose"] .index{font-size:8.5cqw}
@@ -315,8 +318,7 @@ header.signing #signed{opacity:1}
 #pack .card:focus-visible{outline-offset:4px}
 body:has(#book:not([hidden])),#book,#folio{touch-action:pan-y pinch-zoom;overscroll-behavior-x:contain}
  .frame .life{border-radius:50% 50% 0 0 / 37% 37% 0 0!important}
- #pack .card:not([data-key="purpose"],[data-key="builders"]) .etch:has(.life) img{opacity:0}
- #pack .card:not([data-key="purpose"],[data-key="builders"]) .etch .life{mix-blend-mode:multiply;filter:grayscale(1) contrast(1.015)}
+ .etch .life,.frame .life{filter:grayscale(1) contrast(1.015)}
  .frame,.frame img,#mounted{-webkit-user-drag:none;user-select:none}
  @media(max-width:730px),(max-width:1050px) and (orientation:portrait){
  .frame .life{border-radius:50% 50% 0 0 / 39% 39% 0 0!important}
@@ -325,7 +327,6 @@ body:has(#book:not([hidden])),#book,#folio{touch-action:pan-y pinch-zoom;overscr
  }
  @media(prefers-reduced-motion:reduce){
  .life{display:none!important}
- #pack .etch img{opacity:1!important}
 }
 html,body{overscroll-behavior-x:contain}
 #deck,#deck .hand,#deck .turns button{touch-action:pan-y pinch-zoom}
@@ -470,6 +471,8 @@ html,body{overscroll-behavior-x:contain}
  function settle(){
   pending=null;
   flight.forEach(a=>a.cancel());flight=[];
+  // Never expose the old overlay between two queued turns.
+  if(locked&&pack.contains(life))life.remove();
   pack.classList.remove('moving');locked=false
  }
  motion.addEventListener('change',()=>{if(motion.matches)settle()});
@@ -557,7 +560,7 @@ html,body{overscroll-behavior-x:contain}
   const source=key==='deck'?$('.field img'):$('a.card[data-key="'+key+'"] img');
   plate.alt=desc;plate.src=source.src;
   $('#printName').textContent=title;
-  if(!motion.matches)plate.animate([{opacity:.28},{opacity:1}],{duration:270})
+  if(!motion.matches)plate.animate([{opacity:.9},{opacity:1}],{duration:270})
  }
  $('.frame').onclick=()=>{print(allPrints.findIndex(p=>p[0]===current));folio.showModal()};
  $('#earlier').onclick=()=>print(index-1);$('#later').onclick=()=>print(index+1);
@@ -648,7 +651,7 @@ html,body{overscroll-behavior-x:contain}
   if(open){
     const illustration=$('.frame'),dest=front.getBoundingClientRect();
     if(swipeDirection){
-     const arrive=[{transform:'translateX('+(swipeDirection*38)+'px)',opacity:.25},{transform:'none',opacity:1}];
+     const arrive=[{transform:'translateX('+(swipeDirection*38)+'px)',opacity:.88},{transform:'none',opacity:1}];
      reveal(illustration,arrive,270);reveal($('#copy'),arrive,270);return
     }
     if(start&&start.top>=0&&dest.top<innerHeight){
@@ -656,10 +659,9 @@ html,body{overscroll-behavior-x:contain}
      const tr='translate('+dx+'px,'+dy+'px) rotate(-5deg) scale('+Math.min(start.height/dest.height,start.width/dest.width)+')';
      reveal(front,[{transform:tr,borderRadius:'2px'},{transform:'none',borderRadius:getComputedStyle(front).borderRadius}],655);
      reveal($('.engraved'),[{opacity:0},{opacity:1}],425,315)
-    }else reveal(illustration,[{opacity:0,transform:'translateY(9px)'},{opacity:1,transform:'none'}],460);
-    reveal($('#copy'),[{opacity:0,transform:'translateY(15px)'},{opacity:1,transform:'none'}],475,start?190:40)
+    }else reveal(illustration,[{transform:'translateY(9px)'},{transform:'none'}],460);
+    reveal($('#copy'),[{opacity:start?0:.88,transform:'translateY(15px)'},{opacity:1,transform:'none'}],475,start?190:0)
   }else if(was){
-    reveal(deck,[{opacity:.03},{opacity:1}],345);
     hand.forEach((card,i)=>reveal(card,[{transform:'translate(0,1%) rotate(0)'},{transform:getComputedStyle(card).transform}],415,i*29))
   }
  }
@@ -749,6 +751,7 @@ html,body{overscroll-behavior-x:contain}
  }
  function stopRoyal(){
   if(!ceremony.length)return;
+  if(pack.contains(life))life.remove();
   ceremony.forEach(a=>a.cancel());ceremony=[];pack.classList.remove('dealing');
  }
  function coronation(){
@@ -801,9 +804,16 @@ html,body{overscroll-behavior-x:contain}
  luna.src='nocturne-moon.webp';
  document.fonts.ready.then(drawSky);
  // Etch the daylight into the still sky once, rather than repainting it each frame.
- function daylight(g,x,y,R){
+ const sun=document.createElement('canvas');
+ sun.setAttribute('aria-hidden','true');
+ sun.style.cssText='position:absolute;pointer-events:none;z-index:-1';
+ sky.before(sun);
+ function daylight(clouds,x,y,R){
+  const edge=Math.ceil(R*6),height=Math.ceil(R*14);
+  Object.assign(sun.style,{left:(x-edge)+'px',top:(y-edge)+'px',width:edge*2+'px',height:height+'px'});
+  let g=surface(sun,edge*2,height);
   const rand=seed(743);
-  g.save();g.translate(x,y);g.scale(R,R);
+  g.save();g.translate(edge,edge);g.scale(R,R);
 
   const halo=g.createRadialGradient(0,0,.85,0,0,5.3);
   halo.addColorStop(0,'#ffffff30');halo.addColorStop(.34,'#ffffff0e');halo.addColorStop(1,'#ffffff00');
@@ -847,6 +857,8 @@ html,body{overscroll-behavior-x:contain}
    g.globalAlpha=rand()*.27;dot(g,cos(a)*r,sin(a)*r,.005+rand()*.013,'#161616')
   }
   g.restore();
+  g.restore();
+  g=clouds;g.save();g.translate(x,y);g.scale(R,R);
   // Parallel dry strokes with a shared ragged edge, like thin banks of cloud.
   function bank(cx,cy,w,h,phase,opacity){
    for(let i=0;i<125;i++){
@@ -908,7 +920,7 @@ html,body{overscroll-behavior-x:contain}
   const px=80+u*766,[top,bottom]=bankAt(px);
   return {px,py:top+(.15+.69*v)*(bottom-top),a,b,c,quiet:i<22}
  });
- function water(g,t,rain){
+ function water(g,t,rain,lightLevel){
   const {scale,ox,oy,shore,glints}=river;
   g.save();g.translate(ox,oy);g.scale(scale,scale);
   // Haze follows the far bank. Drift is bounded so the texture never jumps.
@@ -921,7 +933,7 @@ html,body{overscroll-behavior-x:contain}
   g.clip(shore);
   g.fillStyle='#eee';
   for(const {px,py,u,a,b,c} of glints){
-   g.globalAlpha=(dark?.61:.52)*(.52+.48*sin(t*(.7+a)+u*10))*(1-c*.6);
+   g.globalAlpha=lightLevel*(dark?.61:.52)*(.52+.48*sin(t*(.7+a)+u*10))*(1-c*.6);
    g.fillRect(px+sin(t*.77+u*8)*1.4,py,.6+b*6,.52+.46*a)
   }
   g.strokeStyle='#eee';g.lineWidth=.74;
@@ -981,6 +993,7 @@ html,body{overscroll-behavior-x:contain}
   const x=mobile?W*.894:Math.min(W*(W<=1000?.453:.485),space-R-W*.016);
   const y=mobile?Math.max(R+9,$('.intro .line').getBoundingClientRect().top-origin.top-7):H*.275;
   prepareRiver(x,R);
+  sun.hidden=dark;
   if(!dark){
    const small=mobile&&W<560;
    daylight(g,x,small?Math.max(R+6,y-R*.83):mobile?y:H*.215,R*.79);
@@ -1056,7 +1069,19 @@ html,body{overscroll-behavior-x:contain}
   const fade=v=>smooth(Math.max(0,Math.min(1,v)));
   const rain=motion.matches?0:fade((phase-6)/5)*fade((25-phase)/6);
   const seasonal=1-fade((phase-2)/5)*fade((29-phase)/5);
-  if(river)water(g,t,rain);
+  // The sky closes before the first drop and clears only after the last one.
+  const cover=motion.matches?0:fade((phase-2)/4)*fade((30-phase)/5);
+  const lightLevel=1-cover;
+  const opacity=String(lightLevel);
+  if(sun.style.opacity!==opacity)sun.style.opacity=opacity;
+  const nightSky=String(dark?1-.84*cover:1);
+  if(sky.style.opacity!==nightSky)sky.style.opacity=nightSky;
+  if(cover){
+   g.save();g.globalAlpha=.105*cover;
+   g.drawImage(mist,-W*.18+W*.04*sin(t*.1),H*.014,W*1.38,H*.31);
+   g.restore()
+  }
+  if(river)water(g,t,rain,lightLevel);
   shower(g,t,rain);
   for(let i=0;i<(winter?88:summer?34:spring?22:14);i++){
    const [u,v,a,b,c]=bits[i],q=(v+t*(.033+.042*a))%1;
@@ -1074,7 +1099,7 @@ html,body{overscroll-behavior-x:contain}
   for(let j=0;j<5;j++){
    const p=(t-launch-j*.24)/5.4;if(p<0||p>1)continue;
    const mobile=W<740,gap=mobile?.46:.235;
-   g.globalAlpha=Math.min(1,6*p,7*(1-p))*.94;g.fillStyle='#f2f2f0';
+   g.globalAlpha=lightLevel*Math.min(1,6*p,7*(1-p))*.94;g.fillStyle='#f2f2f0';
    swallow(g,W*(1.06-1.14*p),H*(gap+.14*cos(5*p+1.1)+.027*sin(14*p+j)+j*.028),(.48+.52*sin(p*Math.PI))*(1.14-j*.115)*Math.min(1,W/520+.08),t*11+j*5,-.48*sin(p*6))
   }
   g.globalAlpha=1
@@ -1091,12 +1116,10 @@ html,body{overscroll-behavior-x:contain}
   function pulse(p,a,b,c,d){return smooth(Math.max(0,Math.min(1,(p-a)/(b-a),(d-p)/(d-c))))}
   if(key==='writing'){
    const look=pulse(t%7.6,.16,1.68,2.43,4.45);
-   if(look>0){
-    // Raise the chin from the nape, leaving the shoulder and collar still.
-    fill('M0 0H248L284 158L214 170L165 216L108 216L91 196L82 200L60 169L16 147L0 149Z','#fff');
-    fill('M70 141L110 154L91 192L77 202L63 211Z','#575757');
-    part('M-1 -1H239L286 155L211 182L164 207L121 214L106 207L94 195L79 201L64 213L54 207L28 170L11 153L0 150Z',64,171,-.128*look,look*1.2,look*2);
-   }
+   // Raise the chin from the nape, leaving the shoulder and collar still.
+   fill('M0 0H248L284 158L214 170L165 216L108 216L91 196L82 200L60 169L16 147L0 149Z','#fff');
+   fill('M70 141L110 154L91 192L77 202L63 211Z','#575757');
+   part('M-1 -1H239L286 155L211 182L164 207L121 214L106 207L94 195L79 201L64 213L54 207L28 170L11 153L0 150Z',64,171,-.128*look,look*1.2,look*2);
    const pen=(1-look)*sin(4.7*t)*.053;
    fill('M72 242Q129 229 201 334L188 331Q94 300 72 242Z','#151515');
    part('M72 247Q135 239 201 334L191 333Q103 299 72 247Z',196,333,pen);
@@ -1162,24 +1185,30 @@ html,body{overscroll-behavior-x:contain}
  function living(t){
   const key=folio.open?allPrints[index][0]:current||hand[0].dataset.key;
   const img=folio.open?plate:current?front:hand[0].querySelector('img');
-  if(!img||!img.complete||!img.naturalWidth||motion.matches||(!current&&locked)){life.remove();return}
+  // Let the departing details settle on their own card during the turn.
+  if(!current&&!folio.open&&(locked||ceremony.length))return;
+  if(!img||!img.complete||!img.naturalWidth||motion.matches){life.remove();return}
   if(lastArt!==key||life.parentNode!==img.parentNode){
-   lastArt=key;artStart=t;img.parentNode.append(life);
+   lastArt=key;artStart=t;life.style.opacity='0';img.parentNode.append(life);
    life.style.borderRadius=getComputedStyle(img).borderRadius
   }
-  let w=img.clientWidth,h=img.clientHeight;
+  const elapsed=t-artStart;
+  const v=elapsed-(current&&!folio.open?.65:.38);
+  if(v<=0)return;
+  const w=img.clientWidth,h=img.clientHeight;
   if(!w||!h)return;
-  if(life.clientWidth!==w||life.clientHeight!==h||life.offsetTop!==img.offsetTop||life.offsetLeft!==img.offsetLeft){
-   Object.assign(life.style,{width:w+'px',height:h+'px',top:img.offsetTop+'px',left:img.offsetLeft+'px',borderRadius:getComputedStyle(img).borderRadius})
+  if(img===front||img===plate){
+   if(life.clientWidth!==w||life.clientHeight!==h||life.offsetTop!==img.offsetTop||life.offsetLeft!==img.offsetLeft)
+    Object.assign(life.style,{width:w+'px',height:h+'px',top:img.offsetTop+'px',left:img.offsetLeft+'px'})
+  }else if(life.style.width){
+   for(const prop of ['width','height','top','left'])life.style[prop]=''
   }
   const g=surface(life,w,h),s=Math.max(w/360,h/(key==='deck'?180:540));
   const [xp,yp]=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100);
   g.translate((w-360*s)*xp,(h-(key==='deck'?180:540)*s)*yp);g.scale(s,s);
-  if(!current&&!folio.open&&key!=='purpose'&&key!=='builders')g.drawImage(img,0,0,360,540);
-  const elapsed=t-artStart;
-  if(elapsed<(current&&!folio.open?.65:.38))return;
-  const v=elapsed-(current&&!folio.open?.65:.38);
-  g.globalAlpha=Math.min(1,v*4);
+  // Fade the finished overlay together. Partial alpha on individual masks flashes white.
+  const opacity=String(smooth(Math.min(1,v*4)));
+  if(life.style.opacity!==opacity)life.style.opacity=opacity;
   if(key==='builders'){underBridge(g,v);return}
   act(g,img,key,v);
   if(key==='writing'||key==='deck'){
