@@ -155,6 +155,7 @@ h1 span{display:block}
 .turns button{display:grid;place-items:center;min-width:48px;font-size:22px}
 .turns svg{transition:translate .27s var(--ease)}#next svg{transform:rotate(180deg)}#next:hover svg{translate:5px}#prev:hover svg{translate:-5px}
 #pack{isolation:isolate}.card{will-change:transform}#pack.moving .card{transition:none}
+@media(prefers-reduced-motion:reduce){#pack .card,.turns svg{transition:none}}
 @media(hover:hover){#pack:not(.moving) .card:not([inert]):hover{transform:translate(-6%,-4%) rotate(-7deg)}}
 #book{width:min(84%,1540px);margin:0 auto;display:grid;grid-template-columns:40% 52%;gap:8%;align-items:start;flex:1}
 #front{position:sticky;top:0;display:grid;place-items:center;min-height:80svh;padding:6svh 0}
@@ -596,15 +597,31 @@ body:has(#unveil[open]){overflow:hidden}
   }
   return result
  }
- let flight=[],pending=null;
- function settle(){
-  pending=null;
+ // Keep every deliberate input in order. Accelerate the existing arcs in place
+ // so a second tap never cuts the first one short or resets a card's position.
+ const turns=[];
+ let flight=[],openOnLanding=false;
+ function catchUp(){
+  const rate=Math.min(4,2+turns.length);
+  for(const a of flight){
+   if(a.playState!=='running')continue;
+   if(a.updatePlaybackRate)a.updatePlaybackRate(rate);
+   else a.playbackRate=rate
+  }
+ }
+ function settle(clear=true){
+  if(clear){turns.length=0;openOnLanding=false}
   flight.forEach(a=>a.cancel());flight=[];
   // Never expose the old overlay between two queued turns.
   if(locked&&pack.contains(life))life.remove();
   pack.classList.remove('moving');locked=false
  }
- motion.addEventListener('change',()=>{if(motion.matches)settle()});
+ motion.addEventListener('change',()=>{
+  if(!motion.matches||!locked)return;
+  settle(false);
+  while(turns.length)playTurn(turns.shift(),false);
+  if(openOnLanding){openOnLanding=false;visit(hand[0].dataset.key)}
+ });
  const smooth=t=>t*t*(3-2*t),peak=20,steps=48;
  // Sample the arcs once. The browser plays only transforms, with no JS frame loop.
  function arc(start,end,side,depth,span,tilt,dir){
@@ -623,17 +640,22 @@ body:has(#unveil[open]){overflow:hidden}
   return frames
  }
  function deal(dir){
-  if(ceremony.length)return;
-  if(current||gesture)return;
-  if(locked){pending=dir;return}
+  if(current||ceremony.length)return;
+  openOnLanding=false;
+  if(locked){turns.push(dir);catchUp();return}
+  playTurn(dir,false)
+ }
+ function playTurn(dir,quick){
   const cut=dir===1?1:dir===-1?hand.length-1:1+Math.floor(Math.random()*(hand.length-1));
   const old=hand.slice(),left=old.slice(0,cut),right=old.slice(cut);
   const order=dir?right.concat(left):interleave(left,right);
   const focus=document.activeElement===old[0];
   const {width:w,height:h}=pack.getBoundingClientRect();
   if(!w||motion.matches||!pack.animate){
+   pack.classList.add('moving');
    old[0].style.translate=old[0].style.transition='';
-   hand.splice(0,hand.length,...order);arrange(focus);return
+   hand.splice(0,hand.length,...order);arrange(focus);
+   pack.classList.remove('moving');return
   }
   const starts=old.map(c=>{
    const style=getComputedStyle(c),m=new DOMMatrixReadOnly(style.transform);
@@ -660,10 +682,12 @@ body:has(#unveil[open]){overflow:hidden}
    const z=old.length-i;
    run.push(card.animate([{zIndex:z},{zIndex:z}],{duration:duration*peak/steps,fill:'backwards'}))
   });
+  if(quick)catchUp();
   run[0].finished.then(()=>{
    if(flight!==run)return;
-   const next=pending;settle();
-   if(next!==null)deal(next)
+   settle(false);
+   if(turns.length)playTurn(turns.shift(),true);
+   else if(openOnLanding){openOnLanding=false;visit(hand[0].dataset.key)}
   }).catch(()=>{if(flight===run)settle()})
  }
  $('#prev').onclick=()=>turn(-1);$('#next').onclick=()=>turn(1);$('#shuffle').onclick=shuffle;
@@ -741,6 +765,8 @@ body:has(#unveil[open]){overflow:hidden}
   if(e.cancelable)e.preventDefault();
   const now=performance.now();
   if(now-wheelAt>180){acc=0;wheelDone=false}
+  // Trackpad momentum mustn't swallow a deliberate reversal.
+  if(wheelDone&&Math.sign(e.deltaX)!==Math.sign(acc)){acc=0;wheelDone=false}
   wheelAt=now;if(wheelDone)return;
   acc+=e.deltaX*(e.deltaMode===1?16:1);
   if(Math.abs(acc)>44){
@@ -820,13 +846,22 @@ body:has(#unveil[open]){overflow:hidden}
  document.addEventListener('click',e=>{
   const a=e.target.closest('a[data-key],#back');
   if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-  e.preventDefault();if(a.classList.contains('card')&&(ceremony.length||locked))return;
+  e.preventDefault();
+  if(a.classList.contains('card')){
+   if(ceremony.length)return;
+   if(locked){
+    // The face that's landing is already a real link. Honour a tap on it.
+    if(a===hand[0]){turns.length=0;openOnLanding=true;catchUp()}
+    return
+   }
+  }
   visit(a.dataset.key||null)
  });
  addEventListener('hashchange',()=>show(locationKey()));
  addEventListener('popstate',()=>show(locationKey()));
  addEventListener('keydown',e=>{
    if(e.altKey||e.metaKey||e.ctrlKey||e.target.matches('select'))return;
+   if(e.repeat&&!current&&locked&&turns.length)return;
    if(veil.open&&e.key==='Escape'){e.preventDefault();leaveReveal();return}
    if(veil.open&&e.repeat)return;
    if(folio.open){if(e.key==='ArrowLeft')print(index-1);if(e.key==='ArrowRight')print(index+1);return}
@@ -842,10 +877,12 @@ body:has(#unveil[open]){overflow:hidden}
   if(!d||e&&d.id!==e.pointerId)return;
   gesture=null;
   const dx=e?e.clientX-d.x:0,dy=e?e.clientY-d.y:0;
-  if(d.tracking||Math.abs(dx)>9||Math.abs(dy)>9)prevent=performance.now()+400;
   const horizontal=Math.abs(dx)>Math.abs(dy)*1.35;
   const threshold=Math.min(42,Math.max(26,pack.clientWidth*.14));
-  if(e?.type==='pointerup'&&!d.vertical&&horizontal&&Math.abs(dx)>=threshold){
+  const swipe=e?.type==='pointerup'&&!d.vertical&&horizontal&&Math.abs(dx)>=threshold;
+  // Small finger movements on Shuffle and the arrows still count as taps.
+  if(swipe||Math.abs(dy)>=threshold||(!d.button&&d.tracking))prevent=performance.now()+400;
+  if(swipe){
    deal(swipeStep(dx));
    return
   }
@@ -859,7 +896,7 @@ body:has(#unveil[open]){overflow:hidden}
   if(ceremony.length||e.button||current||folio.open||e.ctrlKey)return;
   if(e.pointerType==='mouse'&&!e.target.closest('.hand'))return;
   prevent=0;
-  gesture={id:e.pointerId,x:e.clientX,y:e.clientY,card:hand[0],limit:Math.min(110,pack.clientWidth*.38)};
+  gesture={id:e.pointerId,x:e.clientX,y:e.clientY,button:!!e.target.closest('.turns button'),card:hand[0],limit:Math.min(110,pack.clientWidth*.38)};
   // Capture on the original target to preserve clicks on Shuffle and the arrows.
   try{e.target.setPointerCapture(e.pointerId)}catch{}
  });
@@ -873,7 +910,7 @@ body:has(#unveil[open]){overflow:hidden}
    if(Math.abs(dx)<Math.abs(dy)*1.35)return;
    d.tracking=true
   }
-  if(locked||motion.matches||d.card!==hand[0])return;
+  if(d.button||locked||motion.matches||d.card!==hand[0])return;
   d.card.style.transition='none';
   d.card.style.translate=Math.tanh(dx/d.limit)*d.limit+'px 0'
  });
