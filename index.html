@@ -339,7 +339,7 @@ body:has(#book:not([hidden])),#book,#folio{touch-action:pan-y pinch-zoom;overscr
 }
 html,body{overscroll-behavior-x:contain}
 #deck,#deck .hand,#deck .turns button{touch-action:pan-y pinch-zoom}
-#deck .hand{user-select:none;-webkit-user-select:none}
+#deck .hand{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 #pack .card{-webkit-user-drag:none}
 /* Work and Ohio State share the same list and engraved rules. */
 #book:has(:is(#work,#campus):not([hidden])) #front{align-self:center;position:relative;min-height:0;padding:0}
@@ -597,16 +597,16 @@ body:has(#unveil[open]){overflow:hidden}
   pack.classList.remove('moving');locked=false
  }
  motion.addEventListener('change',()=>{
-  if(!motion.matches||!locked)return;
+  if(!motion.matches)return;
+  if(gesture?.pull)endDrag();
+  if(!locked)return;
   settle(false);
   while(turns.length)playTurn(turns.shift(),false);
   if(openOnLanding){openOnLanding=false;visit(hand[0].dataset.key)}
  });
  const smooth=t=>t*t*(3-2*t),peak=20,steps=48;
- // Sample the arcs once. The browser plays only transforms, with no JS frame loop.
- function arc(start,end,side,depth,span,tilt,dir){
-  const frames=[];
-  for(let k=0;k<=steps;k++){
+ // The same curve drives the drag and the remaining flight after release.
+ function poseAt(start,end,side,depth,span,tilt,dir,k){
    const out=k<=peak,t=out?k/peak:(steps-k)/(steps-peak);
    const split=smooth(t),rest=out?start:end;
    const phase=k/steps,lift=Math.sin(Math.PI*phase)**2;
@@ -618,60 +618,64 @@ body:has(#unveil[open]){overflow:hidden}
       +side*2.8*Math.sin(2*Math.PI*phase)*lift+2*catchAt;
    const angle=rest[2]*(1-split)+side*(3.1-depth*.66)*split
       +side*3.6*lift*Math.sin(2*Math.PI*phase)-side*3*catchAt;
-   frames.push({transform:'translate('+x+'%,'+y+'%) rotate('+angle+'deg) rotateY('+side*tilt*split+'deg)'})
-  }
-  return frames
+   return 'translate('+x+'%,'+y+'%) rotate('+angle+'deg) rotateY('+side*tilt*split+'deg)'
  }
- function deal(dir){
-  if(current||ceremony.length)return;
-  openOnLanding=false;
-  if(locked){turns.push(dir);catchUp();return}
-  playTurn(dir,false)
- }
- function playTurn(dir,quick){
-  const cut=dir===1?1:dir===-1?hand.length-1:1+Math.floor(Math.random()*(hand.length-1));
-  const old=hand.slice(),left=old.slice(0,cut),right=old.slice(cut);
-  const order=dir?right.concat(left):interleave(left,right);
-  const focus=document.activeElement===old[0];
+ function measurePack(){
   const {width:w,height:h}=pack.getBoundingClientRect();
-  if(!w||motion.matches||!pack.animate){
-   pack.classList.add('moving');
-   old[0].style.translate=old[0].style.transition='';
-   hand.splice(0,hand.length,...order);arrange(focus);
-   pack.classList.remove('moving');return
-  }
-  const starts=old.map(c=>{
-   const style=getComputedStyle(c),m=new DOMMatrixReadOnly(style.transform);
-   return [(m.m41+(parseFloat(style.translate)||0))*100/w,m.m42*100/h,Math.atan2(m.b,m.a)*180/Math.PI]
+  if(!w||!h||motion.matches||!pack.animate)return null;
+  const starts=hand.map(c=>{
+   const m=new DOMMatrixReadOnly(getComputedStyle(c).transform);
+   return [m.m41*100/w,m.m42*100/h,Math.atan2(m.b,m.a)*180/Math.PI]
   });
-  // Allow the cards to turn a little further edge-on in a narrow column.
   const column=getComputedStyle(deck).display==='flex'?innerWidth:innerWidth*.51;
   const span=Math.min(56,column/w*24-1);
   const tilt=Math.acos(Math.min(.975,Math.max(.52,span/50-.162)))*180/Math.PI;
   pack.classList.add('moving');
-  // Keep a fresh shuffle from fighting the fan animation on return from a chapter.
-  old.forEach(card=>card.getAnimations().forEach(a=>a.cancel()));
+  // Take over any unfinished fan or cancelled drag at its visible position.
+  hand.forEach(card=>card.getAnimations().forEach(a=>a.cancel()));
+  return {w,starts,span,tilt,from:0}
+ }
+ function deal(dir,pull=null){
+  if(current||ceremony.length)return;
+  if(gesture)endDrag();
+  openOnLanding=false;
+  if(locked){turns.push(dir);catchUp();return}
+  playTurn(dir,false,pull)
+ }
+ function playTurn(dir,quick,pull=null){
+  const cut=dir===1?1:dir===-1?hand.length-1:1+Math.floor(Math.random()*(hand.length-1));
+  const old=hand.slice(),left=old.slice(0,cut),right=old.slice(cut);
+  const order=dir?right.concat(left):interleave(left,right);
+  const focus=document.activeElement===old[0];
+  const path=pull||measurePack();
+  if(!path)pack.classList.add('moving');
+  if(pull)old.forEach(card=>card.style.transform='');
   hand.splice(0,hand.length,...order);
-  old[0].style.translate=old[0].style.transition='';
   arrange(focus);
+  if(!path){pack.classList.remove('moving');return}
   locked=true;
-  // A drag has already covered some of the outbound travel.
-  const pulled=Math.min(1,Math.abs(starts[0][0]-poses[0][0])/38);
-  const duration=dir?495-95*pulled:640;
+  const {starts,span,tilt,from}=path;
+  const remaining=steps-from,count=Math.ceil(remaining);
+  const duration=(!dir?640:pull||quick?360:495)*remaining/steps;
   const run=flight=[];
   old.forEach((card,i)=>{
    const side=(i<cut?-1:1)*(dir||1),depth=i<cut?i:i-cut;
-   const frames=arc(starts[i],poses[order.indexOf(card)],side,depth,span,tilt,dir||1);
+   const end=poses[order.indexOf(card)],frames=[];
+   for(let j=0;j<=count;j++){
+    const k=from+remaining*j/count;
+    frames.push({transform:poseAt(starts[i],end,side,depth,span,tilt,dir||1,k)})
+   }
    run.push(card.animate(frames,{duration,fill:'both'}));
    // Keep the old stacking order until the two packets clear each other.
    const z=old.length-i;
-   run.push(card.animate([{zIndex:z},{zIndex:z}],{duration:duration*peak/steps,fill:'backwards'}))
+   run.push(card.animate([{zIndex:z},{zIndex:z}],{duration:duration*(peak-from)/remaining,fill:'backwards'}))
   });
   if(quick)catchUp();
   run[0].finished.then(()=>{
    if(flight!==run)return;
    settle(false);
    if(turns.length)playTurn(turns.shift(),true);
+   else if(gesture?.tracking)follow(gesture);
    else if(openOnLanding){openOnLanding=false;visit(hand[0].dataset.key)}
   }).catch(()=>{if(flight===run)settle()})
  }
@@ -997,48 +1001,73 @@ body:has(#unveil[open]){overflow:hidden}
     return}
    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}
  });
- // Follow a horizontal drag without taking over vertical scrolling or pinch zoom.
+ // Move both packets under the finger, leaving the card order alone until release.
+ function follow(d){
+  if(d.button||locked||motion.matches)return;
+  const path=d.pull||(d.pull=measurePack());
+  if(!path)return;
+  const {w,starts,span,tilt}=path,dir=swipeStep(d.dx)||1;
+  const cut=dir===1?1:hand.length-1;
+  const travel=w*(span+dir*starts[0][0])/100;
+  // Invert the outbound easing so the face tracks the finger, then soften the limit.
+  const distance=Math.max(0,Math.abs(d.dx)-4);
+  const fraction=Math.tanh(distance/Math.max(1,travel))*.995;
+  path.from=peak*(.5-Math.sin(Math.asin(1-2*fraction)/3));
+  path.dir=dir;
+  hand.forEach((card,i)=>{
+   const side=(i<cut?-1:1)*dir,depth=i<cut?i:i-cut;
+   card.style.transform=poseAt(starts[i],null,side,depth,span,tilt,dir,path.from)
+  })
+ }
+ function releasePullback(animate){
+  hand.forEach((card,i)=>{
+   const transform=card.style.transform;
+   card.style.transform='';
+   if(animate&&!motion.matches){
+    const [x,y,a]=poses[i];
+    card.animate([{transform},{transform:'translate('+x+'%,'+y+'%) rotate('+a+'deg) rotateY(0deg)'}],
+      {duration:185,easing:'cubic-bezier(.2,.75,.25,1)'})
+   }
+  });
+  pack.classList.remove('moving')
+ }
  function endDrag(e){
   const d=gesture;
   if(!d||e&&d.id!==e.pointerId)return;
   gesture=null;
   const dx=e?e.clientX-d.x:0,dy=e?e.clientY-d.y:0;
-  const horizontal=Math.abs(dx)>Math.abs(dy)*1.35;
-  const threshold=Math.min(42,Math.max(26,pack.clientWidth*.14));
-  const swipe=e?.type==='pointerup'&&!d.vertical&&horizontal&&Math.abs(dx)>=threshold;
-  // Small finger movements on Shuffle and the arrows still count as taps.
-  if(swipe||Math.abs(dy)>=threshold||(!d.button&&d.tracking))prevent=true;
+  const dist=Math.abs(dx),elapsed=e?e.timeStamp-d.time:0;
+  const flick=dist>=16&&elapsed>0&&elapsed<=130&&dist/elapsed>=.32;
+  const horizontal=dist>Math.abs(dy)*(d.tracking?1:1.15);
+  const swipe=e?.type==='pointerup'&&horizontal&&(dist>=d.threshold||flick);
+  if(swipe||Math.abs(dy)>=d.threshold||(!d.button&&d.tracking))prevent=true;
   if(swipe){
-   deal(swipeStep(dx));
-   return
-  }
-  const card=d.card,offset=card.style.translate;
-  if(!offset)return;
-  card.style.translate=card.style.transition='';
-  if(!motion.matches)card.animate([{translate:offset},{translate:'0px 0px'}],{duration:220,easing:'cubic-bezier(.22,.75,.3,1)'})
+   const dir=swipeStep(dx);
+   if(d.pull&&d.pull.dir!==dir){d.dx=dx;follow(d)}
+   deal(dir,d.pull)
+  }else if(d.pull)releasePullback(!!e)
  }
  deck.addEventListener('pointerdown',e=>{
   if(!e.isPrimary){endDrag();return}
   if(ceremony.length||e.button||current||folio.open||e.ctrlKey)return;
   if(e.pointerType==='mouse'&&!e.target.closest('.hand'))return;
   prevent=false;
-  gesture={id:e.pointerId,x:e.clientX,y:e.clientY,button:!!e.target.closest('.turns button'),card:hand[0],limit:Math.min(110,pack.clientWidth*.38)};
-  // Capture on the original target to preserve clicks on Shuffle and the arrows.
+  gesture={id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp,dx:0,
+   button:!!e.target.closest('.turns button'),threshold:Math.min(36,Math.max(22,pack.clientWidth*.115))};
   try{e.target.setPointerCapture(e.pointerId)}catch{}
  });
  document.addEventListener('pointermove',e=>{
   const d=gesture;
-  if(!d||d.id!==e.pointerId||d.vertical)return;
-  const dx=e.clientX-d.x,dy=e.clientY-d.y;
+  if(!d||d.id!==e.pointerId)return;
+  d.dx=e.clientX-d.x;
   if(!d.tracking){
-   if(Math.max(Math.abs(dx),Math.abs(dy))<7)return;
-   if(Math.abs(dy)>Math.abs(dx)){d.vertical=true;return}
-   if(Math.abs(dx)<Math.abs(dy)*1.35)return;
-   d.tracking=true
+   const x=Math.abs(d.dx),y=Math.abs(e.clientY-d.y);
+   if(Math.max(x,y)<7)return;
+   if(x<y*1.15)return;
+   d.tracking=true;
+   if(locked)catchUp()
   }
-  if(d.button||locked||motion.matches||d.card!==hand[0])return;
-  d.card.style.transition='none';
-  d.card.style.translate=Math.tanh(dx/d.limit)*d.limit+'px 0'
+  follow(d)
  });
  for(const type of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(type,endDrag);
  window.addEventListener('blur',()=>endDrag());
