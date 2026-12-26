@@ -13,6 +13,8 @@
 <meta property="og:image:alt" content="Akash Manoj. An illustrated deck of cards above an ink landscape.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" href="nocturne-regular.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="nocturne-writing.webp">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="nocturne-field.webp">
 <!-- Copyright 2017 The EB Garamond Project Authors (https://github.com/octaviopardo/EBGaramond12)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -156,7 +158,7 @@ h1 span{display:block}
 .turns svg{transition:translate .27s var(--ease)}#next svg{transform:rotate(180deg)}#next:hover svg{translate:5px}#prev:hover svg{translate:-5px}
 #pack{isolation:isolate}.card{will-change:transform}#pack.moving .card{transition:none}
 @media(prefers-reduced-motion:reduce){#pack .card,.turns svg{transition:none}}
-@media(hover:hover){#pack:not(.moving) .card:not([inert]):hover{transform:translate(-6%,-4%) rotate(-7deg)}}
+@media(hover:hover) and (pointer:fine){#pack:not(.moving) .card:not([inert]):hover{transform:translate(-6%,-4%) rotate(-7deg)}}
 #book{width:min(84%,1540px);margin:0 auto;display:grid;grid-template-columns:40% 52%;gap:8%;align-items:start;flex:1}
 #front{position:sticky;top:0;display:grid;place-items:center;min-height:80svh;padding:6svh 0}
 .frame{position:relative;width:min(100%,47svh);aspect-ratio:400/524}
@@ -563,7 +565,7 @@ body:has(#unveil[open]){overflow:hidden}
  <div class="etch"><img src="nocturne-builders.webp" draggable="false" alt=""></div><span class="index"><span>Q</span><span class="suit">♣&#xfe0e;</span></span><span class="index second"><span>Q</span><span class="suit">♣&#xfe0e;</span></span><span class="label">Builders</span></a><a class="card" data-key="campus" href="#campus" aria-label="Open Ohio State" style="--pos:50%" draggable="false">
  <div class="etch"><img src="nocturne-campus.webp" draggable="false" alt=""></div><span class="index"><span>J</span><span class="suit">♦&#xfe0e;</span></span><span class="index second"><span>J</span><span class="suit">♦&#xfe0e;</span></span><span class="label">Ohio State</span></a><a class="card" data-key="personal" href="#personal" aria-label="Open Interests" style="--pos:50%" draggable="false">
  <div class="etch"><img src="nocturne-interests.webp" draggable="false" alt=""></div><span class="index"><span>10</span><span class="suit">♠&#xfe0e;</span></span><span class="index second"><span>10</span><span class="suit">♠&#xfe0e;</span></span><span class="label">Interests</span></a></div>
-<span id="royalLine" aria-hidden="true">Royal flush</span><div class="turns"><button id="prev" aria-label="Previous card"><svg width="36" height="18" viewBox="0 0 36 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 9H34M11 4Q8 7 2 9Q8 11 11 14"/></svg></button><button id="shuffle">Shuffle</button><button id="next" aria-label="Next card"><svg width="36" height="18" viewBox="0 0 36 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 9H34M11 4Q8 7 2 9Q8 11 11 14"/></svg></button></div><div class="sr" aria-live="polite" id="announce"></div></div>
+<span id="royalLine" aria-hidden="true">Royal Flush</span><div class="turns"><button id="prev" aria-label="Previous card"><svg width="36" height="18" viewBox="0 0 36 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 9H34M11 4Q8 7 2 9Q8 11 11 14"/></svg></button><button id="shuffle">Shuffle</button><button id="next" aria-label="Next card"><svg width="36" height="18" viewBox="0 0 36 18" fill="none" stroke="currentColor" aria-hidden="true"><path d="M2 9H34M11 4Q8 7 2 9Q8 11 11 14"/></svg></button></div><div class="sr" aria-live="polite" id="announce"></div></div>
 </main>
 <main id="book" hidden><div id="front"><button type="button" class="frame" aria-haspopup="dialog" aria-label="View full illustration"><svg class="engraved" preserveAspectRatio="none" viewBox="0 0 400 524" fill="none" stroke="currentColor" aria-hidden="true"><path d="M1 514V200a199 199 0 0 1 398 0V514" stroke-width="0.7"/><path d="M6 514V200a194 194 0 0 1 388 0V514" stroke-width="1.4"/><path d="M10 514V200a190 190 0 0 1 380 0V514" stroke-width="0.8"/><path d="M17 514V200a183 183 0 0 1 366 0V514" stroke-width="0.7"/><path d="M382.0 200.0l8.0 -0.0" stroke-width=".74"/><path d="M384.0 197.1l6.0 -0.1" stroke-width=".74"/><path d="M383.9 194.2l6.0 -0.2" stroke-width=".74"/><path d="M383.8 191.3l6.0 -0.3" stroke-width=".74"/><path d="M383.6 188.4l6.0 -0.4" stroke-width=".74"/><path d="M381.4 185.7l8.0 -0.6" stroke-width=".74"/><path d="M383.2 182.7l6.0 -0.6" stroke-width=".74"/><path d="M382.9 179.8l6.0 -0.7" stroke-width=".74"/><path d="M382.5 176.9l6.0 -0.8" stroke-width=".74"/><path d="M382.2 174.1l5.9 -0.8" stroke-width=".74"/><path d="M379.8 171.5l7.9 -1.3" stroke-width=".74"/><path d="M381.3 168.4l5.9 -1.0" stroke-width=".74"/><path d="M380.7 165.5l5.9 -1.1" stroke-width=".74"/><path d="M380.2 162.7l5.9 -1.2" stroke-width=".74"/><path d="M379.6 159.9l5.9 -1.3" stroke-width=".74"/><path d="M377.0 157.5l7.8 -1.9" stroke-width=".74"/><path d="M378.2 154.2l5.8 -1.5" stroke-width=".74"/><path d="M377.5 151.4l5.8 -1.6" stroke-width=".74"/><path d="M376.7 148.7l5.8 -1.7" stroke-width=".74"/><path d="M375.9 145.9l5.7 -1.8" stroke-width=".74"/><path d="M373.1 143.8l7.6 -2.5" stroke-width=".74"/><path d="M374.1 140.4l5.7 -1.9" stroke-width=".74"/><path d="M373.1 137.7l5.6 -2.0" stroke-width=".74"/><path d="M372.1 135.0l5.6 -2.1" stroke-width=".74"/><path d="M371.1 132.3l5.6 -2.2" stroke-width=".74"/><path d="M368.1 130.4l7.4 -3.1" stroke-width=".74"/><path d="M368.9 126.9l5.5 -2.4" stroke-width=".74"/><path d="M367.7 124.3l5.5 -2.5" stroke-width=".74"/><path d="M366.5 121.7l5.4 -2.6" stroke-width=".74"/><path d="M365.2 119.1l5.4 -2.6" stroke-width=".74"/><path d="M362.2 117.4l7.1 -3.6" stroke-width=".74"/><path d="M362.6 113.9l5.3 -2.8" stroke-width=".74"/><path d="M361.2 111.4l5.3 -2.9" stroke-width=".74"/><path d="M359.8 108.8l5.2 -3.0" stroke-width=".74"/><path d="M358.4 106.3l5.2 -3.1" stroke-width=".74"/><path d="M355.2 104.9l6.8 -4.2" stroke-width=".74"/><path d="M355.4 101.4l5.1 -3.2" stroke-width=".74"/><path d="M353.8 99.0l5.0 -3.3" stroke-width=".74"/><path d="M352.2 96.6l5.0 -3.4" stroke-width=".74"/><path d="M350.5 94.2l4.9 -3.5" stroke-width=".74"/><path d="M347.2 93.0l6.5 -4.7" stroke-width=".74"/><path d="M347.1 89.5l4.8 -3.6" stroke-width=".74"/><path d="M345.4 87.2l4.7 -3.7" stroke-width=".74"/><path d="M343.6 85.0l4.7 -3.8" stroke-width=".74"/><path d="M341.8 82.7l4.6 -3.8" stroke-width=".74"/><path d="M338.4 81.8l6.1 -5.2" stroke-width=".74"/><path d="M338.0 78.3l4.5 -4.0" stroke-width=".74"/><path d="M336.1 76.2l4.4 -4.0" stroke-width=".74"/><path d="M334.1 74.0l4.4 -4.1" stroke-width=".74"/><path d="M332.1 72.0l4.3 -4.2" stroke-width=".74"/><path d="M328.7 71.3l5.7 -5.7" stroke-width=".74"/><path d="M328.0 67.9l4.2 -4.3" stroke-width=".74"/><path d="M326.0 65.9l4.1 -4.4" stroke-width=".74"/><path d="M323.8 63.9l4.0 -4.4" stroke-width=".74"/><path d="M321.7 62.0l4.0 -4.5" stroke-width=".74"/><path d="M318.2 61.6l5.2 -6.1" stroke-width=".74"/><path d="M317.3 58.2l3.8 -4.6" stroke-width=".74"/><path d="M315.0 56.4l3.8 -4.7" stroke-width=".74"/><path d="M312.8 54.6l3.7 -4.7" stroke-width=".74"/><path d="M310.5 52.9l3.6 -4.8" stroke-width=".74"/><path d="M307.0 52.8l4.7 -6.5" stroke-width=".74"/><path d="M305.8 49.5l3.5 -4.9" stroke-width=".74"/><path d="M303.4 47.8l3.4 -5.0" stroke-width=".74"/><path d="M301.0 46.2l3.3 -5.0" stroke-width=".74"/><path d="M298.6 44.6l3.2 -5.1" stroke-width=".74"/><path d="M295.1 44.8l4.2 -6.8" stroke-width=".74"/><path d="M293.7 41.6l3.1 -5.2" stroke-width=".74"/><path d="M291.2 40.2l3.0 -5.2" stroke-width=".74"/><path d="M288.6 38.8l2.9 -5.3" stroke-width=".74"/><path d="M286.1 37.4l2.8 -5.3" stroke-width=".74"/><path d="M282.6 37.8l3.6 -7.1" stroke-width=".74"/><path d="M280.9 34.8l2.6 -5.4" stroke-width=".74"/><path d="M278.3 33.5l2.6 -5.4" stroke-width=".74"/><path d="M275.7 32.3l2.5 -5.5" stroke-width=".74"/><path d="M273.1 31.1l2.4 -5.5" stroke-width=".74"/><path d="M269.6 31.9l3.1 -7.4" stroke-width=".74"/><path d="M267.7 28.9l2.2 -5.6" stroke-width=".74"/><path d="M265.0 27.9l2.1 -5.6" stroke-width=".74"/><path d="M262.3 26.9l2.0 -5.6" stroke-width=".74"/><path d="M259.6 25.9l1.9 -5.7" stroke-width=".74"/><path d="M256.2 26.9l2.5 -7.6" stroke-width=".74"/><path d="M254.1 24.1l1.8 -5.7" stroke-width=".74"/><path d="M251.3 23.3l1.7 -5.8" stroke-width=".74"/><path d="M248.6 22.5l1.6 -5.8" stroke-width=".74"/><path d="M245.8 21.8l1.5 -5.8" stroke-width=".74"/><path d="M242.5 23.0l1.9 -7.8" stroke-width=".74"/><path d="M240.1 20.4l1.3 -5.9" stroke-width=".74"/><path d="M237.3 19.8l1.2 -5.9" stroke-width=".74"/><path d="M234.5 19.3l1.1 -5.9" stroke-width=".74"/><path d="M231.6 18.7l1.0 -5.9" stroke-width=".74"/><path d="M228.5 20.2l1.3 -7.9" stroke-width=".74"/><path d="M225.9 17.8l0.8 -5.9" stroke-width=".74"/><path d="M223.1 17.5l0.8 -6.0" stroke-width=".74"/><path d="M220.2 17.1l0.7 -6.0" stroke-width=".74"/><path d="M217.3 16.8l0.6 -6.0" stroke-width=".74"/><path d="M214.3 18.6l0.6 -8.0" stroke-width=".74"/><path d="M211.6 16.4l0.4 -6.0" stroke-width=".74"/><path d="M208.7 16.2l0.3 -6.0" stroke-width=".74"/><path d="M205.8 16.1l0.2 -6.0" stroke-width=".74"/><path d="M202.9 16.0l0.1 -6.0" stroke-width=".74"/><path d="M200.0 18.0l0.0 -8.0" stroke-width=".74"/><path d="M197.1 16.0l-0.1 -6.0" stroke-width=".74"/><path d="M194.2 16.1l-0.2 -6.0" stroke-width=".74"/><path d="M191.3 16.2l-0.3 -6.0" stroke-width=".74"/><path d="M188.4 16.4l-0.4 -6.0" stroke-width=".74"/><path d="M185.7 18.6l-0.6 -8.0" stroke-width=".74"/><path d="M182.7 16.8l-0.6 -6.0" stroke-width=".74"/><path d="M179.8 17.1l-0.7 -6.0" stroke-width=".74"/><path d="M176.9 17.5l-0.8 -6.0" stroke-width=".74"/><path d="M174.1 17.8l-0.8 -5.9" stroke-width=".74"/><path d="M171.5 20.2l-1.3 -7.9" stroke-width=".74"/><path d="M168.4 18.7l-1.0 -5.9" stroke-width=".74"/><path d="M165.5 19.3l-1.1 -5.9" stroke-width=".74"/><path d="M162.7 19.8l-1.2 -5.9" stroke-width=".74"/><path d="M159.9 20.4l-1.3 -5.9" stroke-width=".74"/><path d="M157.5 23.0l-1.9 -7.8" stroke-width=".74"/><path d="M154.2 21.8l-1.5 -5.8" stroke-width=".74"/><path d="M151.4 22.5l-1.6 -5.8" stroke-width=".74"/><path d="M148.7 23.3l-1.7 -5.8" stroke-width=".74"/><path d="M145.9 24.1l-1.8 -5.7" stroke-width=".74"/><path d="M143.8 26.9l-2.5 -7.6" stroke-width=".74"/><path d="M140.4 25.9l-1.9 -5.7" stroke-width=".74"/><path d="M137.7 26.9l-2.0 -5.6" stroke-width=".74"/><path d="M135.0 27.9l-2.1 -5.6" stroke-width=".74"/><path d="M132.3 28.9l-2.2 -5.6" stroke-width=".74"/><path d="M130.4 31.9l-3.1 -7.4" stroke-width=".74"/><path d="M126.9 31.1l-2.4 -5.5" stroke-width=".74"/><path d="M124.3 32.3l-2.5 -5.5" stroke-width=".74"/><path d="M121.7 33.5l-2.6 -5.4" stroke-width=".74"/><path d="M119.1 34.8l-2.6 -5.4" stroke-width=".74"/><path d="M117.4 37.8l-3.6 -7.1" stroke-width=".74"/><path d="M113.9 37.4l-2.8 -5.3" stroke-width=".74"/><path d="M111.4 38.8l-2.9 -5.3" stroke-width=".74"/><path d="M108.8 40.2l-3.0 -5.2" stroke-width=".74"/><path d="M106.3 41.6l-3.1 -5.2" stroke-width=".74"/><path d="M104.9 44.8l-4.2 -6.8" stroke-width=".74"/><path d="M101.4 44.6l-3.2 -5.1" stroke-width=".74"/><path d="M99.0 46.2l-3.3 -5.0" stroke-width=".74"/><path d="M96.6 47.8l-3.4 -5.0" stroke-width=".74"/><path d="M94.2 49.5l-3.5 -4.9" stroke-width=".74"/><path d="M93.0 52.8l-4.7 -6.5" stroke-width=".74"/><path d="M89.5 52.9l-3.6 -4.8" stroke-width=".74"/><path d="M87.2 54.6l-3.7 -4.7" stroke-width=".74"/><path d="M85.0 56.4l-3.8 -4.7" stroke-width=".74"/><path d="M82.7 58.2l-3.8 -4.6" stroke-width=".74"/><path d="M81.8 61.6l-5.2 -6.1" stroke-width=".74"/><path d="M78.3 62.0l-4.0 -4.5" stroke-width=".74"/><path d="M76.2 63.9l-4.0 -4.4" stroke-width=".74"/><path d="M74.0 65.9l-4.1 -4.4" stroke-width=".74"/><path d="M72.0 67.9l-4.2 -4.3" stroke-width=".74"/><path d="M71.3 71.3l-5.7 -5.7" stroke-width=".74"/><path d="M67.9 72.0l-4.3 -4.2" stroke-width=".74"/><path d="M65.9 74.0l-4.4 -4.1" stroke-width=".74"/><path d="M63.9 76.2l-4.4 -4.0" stroke-width=".74"/><path d="M62.0 78.3l-4.5 -4.0" stroke-width=".74"/><path d="M61.6 81.8l-6.1 -5.2" stroke-width=".74"/><path d="M58.2 82.7l-4.6 -3.8" stroke-width=".74"/><path d="M56.4 85.0l-4.7 -3.8" stroke-width=".74"/><path d="M54.6 87.2l-4.7 -3.7" stroke-width=".74"/><path d="M52.9 89.5l-4.8 -3.6" stroke-width=".74"/><path d="M52.8 93.0l-6.5 -4.7" stroke-width=".74"/><path d="M49.5 94.2l-4.9 -3.5" stroke-width=".74"/><path d="M47.8 96.6l-5.0 -3.4" stroke-width=".74"/><path d="M46.2 99.0l-5.0 -3.3" stroke-width=".74"/><path d="M44.6 101.4l-5.1 -3.2" stroke-width=".74"/><path d="M44.8 104.9l-6.8 -4.2" stroke-width=".74"/><path d="M41.6 106.3l-5.2 -3.1" stroke-width=".74"/><path d="M40.2 108.8l-5.2 -3.0" stroke-width=".74"/><path d="M38.8 111.4l-5.3 -2.9" stroke-width=".74"/><path d="M37.4 113.9l-5.3 -2.8" stroke-width=".74"/><path d="M37.8 117.4l-7.1 -3.6" stroke-width=".74"/><path d="M34.8 119.1l-5.4 -2.6" stroke-width=".74"/><path d="M33.5 121.7l-5.4 -2.6" stroke-width=".74"/><path d="M32.3 124.3l-5.5 -2.5" stroke-width=".74"/><path d="M31.1 126.9l-5.5 -2.4" stroke-width=".74"/><path d="M31.9 130.4l-7.4 -3.1" stroke-width=".74"/><path d="M28.9 132.3l-5.6 -2.2" stroke-width=".74"/><path d="M27.9 135.0l-5.6 -2.1" stroke-width=".74"/><path d="M26.9 137.7l-5.6 -2.0" stroke-width=".74"/><path d="M25.9 140.4l-5.7 -1.9" stroke-width=".74"/><path d="M26.9 143.8l-7.6 -2.5" stroke-width=".74"/><path d="M24.1 145.9l-5.7 -1.8" stroke-width=".74"/><path d="M23.3 148.7l-5.8 -1.7" stroke-width=".74"/><path d="M22.5 151.4l-5.8 -1.6" stroke-width=".74"/><path d="M21.8 154.2l-5.8 -1.5" stroke-width=".74"/><path d="M23.0 157.5l-7.8 -1.9" stroke-width=".74"/><path d="M20.4 159.9l-5.9 -1.3" stroke-width=".74"/><path d="M19.8 162.7l-5.9 -1.2" stroke-width=".74"/><path d="M19.3 165.5l-5.9 -1.1" stroke-width=".74"/><path d="M18.7 168.4l-5.9 -1.0" stroke-width=".74"/><path d="M20.2 171.5l-7.9 -1.3" stroke-width=".74"/><path d="M17.8 174.1l-5.9 -0.8" stroke-width=".74"/><path d="M17.5 176.9l-6.0 -0.8" stroke-width=".74"/><path d="M17.1 179.8l-6.0 -0.7" stroke-width=".74"/><path d="M16.8 182.7l-6.0 -0.6" stroke-width=".74"/><path d="M18.6 185.7l-8.0 -0.6" stroke-width=".74"/><path d="M16.4 188.4l-6.0 -0.4" stroke-width=".74"/><path d="M16.2 191.3l-6.0 -0.3" stroke-width=".74"/><path d="M16.1 194.2l-6.0 -0.2" stroke-width=".74"/><path d="M16.0 197.1l-6.0 -0.1" stroke-width=".74"/><path d="M18.0 200.0l-8.0 -0.0" stroke-width=".74"/><path d="M0 514H400M5 518H395M18 523H382"/></svg><img alt="" id="scene"></button></div><div id="copy"><section id="writing" aria-labelledby="writing-title" hidden><h2 tabindex="-1" id="writing-title">Writing</h2><div id="picks"><p class="first">I write to figure out where my understanding of something falls apart. Lately that’s taken me from how much memory a chip can hold to what it would take for a model to catch its own mistakes.</p><a href="https://akashmanoj.substack.com/p/the-ontology-of-models-why-rsi-is" target="_blank" rel="noopener"><span>The Ontology of Models</span><small>Why recursive self-improvement is not as close as people think</small></a><a href="https://akashmanoj.substack.com/p/the-permanent-bifurcation-a-manifesto" target="_blank" rel="noopener"><span>My Philosophy on AI</span><small>A manifesto on AI, depravity, and the end of the middle class</small></a><a href="https://akashmanoj.substack.com/p/memory-going-vertical-zhbm-3d-hbm" target="_blank" rel="noopener"><span>Memory Going Vertical</span><small>zHBM, 3D HBM, and the next leg of the memory trade</small></a><button id="all" class="textlink" aria-controls="archive">All 18 Essays</button></div>
 <div id="archive" hidden><div class="browse"><button class="textlink" id="fewer">Selected Writing</button><select aria-label="Essay topic"><option>All Topics</option><option>Compute</option><option>Macro</option><option>Memory</option><option>Optics</option><option>Philosophy</option><option>Physical AI</option><option>Software</option></select></div><ol><li data-topic="Physical AI"><a href="https://akashmanoj.substack.com/p/the-rise-of-physical-ai-why-robots" target="_blank" rel="noopener"><span>The Rise of Physical AI</span><time>Dec 21</time></a></li><li data-topic="Software"><a href="https://akashmanoj.substack.com/p/the-ontology-of-models-why-rsi-is" target="_blank" rel="noopener"><span>The Ontology of Models</span><time>Dec 15</time></a></li><li data-topic="Philosophy"><a href="https://akashmanoj.substack.com/p/the-permanent-bifurcation-a-manifesto" target="_blank" rel="noopener"><span>The Permanent Bifurcation</span><time>Dec 13</time></a></li><li data-topic="Compute"><a href="https://akashmanoj.substack.com/p/renting-compute-how-neoclouds-make" target="_blank" rel="noopener"><span>Renting Compute</span><time>Nov 21</time></a></li><li data-topic="Memory"><a href="https://akashmanoj.substack.com/p/memory-going-vertical-zhbm-3d-hbm" target="_blank" rel="noopener"><span>Memory Going Vertical</span><time>Nov 19</time></a></li><li data-topic="Macro"><a href="https://akashmanoj.substack.com/p/elections-war-and-rates-the-macro" target="_blank" rel="noopener"><span>Elections, War, and Rates</span><time>Nov 16</time></a></li><li data-topic="Optics"><a href="https://akashmanoj.substack.com/p/marvell-goes-vertical-in-their-optics" target="_blank" rel="noopener"><span>Marvell Goes Vertical in Their Optics Stack</span><time>Nov 11</time></a></li><li data-topic="Memory"><a href="https://akashmanoj.substack.com/p/the-nand-supply-constraint-why-kioxia" target="_blank" rel="noopener"><span>The NAND Supply Constraint</span><time>Jun 16</time></a></li><li data-topic="Optics"><a href="https://akashmanoj.substack.com/p/optics-and-networking-the-next-150" target="_blank" rel="noopener"><span>Optics &amp; Networking</span><time>May 11</time></a></li><li data-topic="Software"><a href="https://akashmanoj.substack.com/p/the-question-is-not-will-legacy-software" target="_blank" rel="noopener"><span>The Question Is Not Will Legacy Software Be Done, It Is When</span><time>Apr 29</time></a></li><li data-topic="Compute"><a href="https://akashmanoj.substack.com/p/gpus-cpus-the-orchestration-bottleneck" target="_blank" rel="noopener"><span>GPUs to CPUs</span><time>Apr 29</time></a></li><li data-topic="Compute"><a href="https://akashmanoj.substack.com/p/intel-nasdaq-intc-the-argument-for" target="_blank" rel="noopener"><span>Intel</span><time>Apr 17</time></a></li><li data-topic="Software"><a href="https://akashmanoj.substack.com/p/the-bet-on-grc-software" target="_blank" rel="noopener"><span>The Bet on GRC Software</span><time>Apr 13</time></a></li><li data-topic="Software"><a href="https://akashmanoj.substack.com/p/adobe-deep-dive" target="_blank" rel="noopener"><span>Adobe Deep Dive</span><time>Apr 8</time></a></li><li data-topic="Compute"><a href="https://akashmanoj.substack.com/p/the-foundation-of-semiconductors" target="_blank" rel="noopener"><span>The Foundation of Semiconductors</span><time>Apr 5</time></a></li><li data-topic="Optics"><a href="https://akashmanoj.substack.com/p/google-nasdaq-goog-should-acquire" target="_blank" rel="noopener"><span>Google Should Acquire Lightmatter</span><time>Apr 1</time></a></li><li data-topic="Software"><a href="https://akashmanoj.substack.com/p/the-35-billion-dollar-bet-by-synopsys" target="_blank" rel="noopener"><span>The $35 Billion Bet by Synopsys</span><time>Apr 1</time></a></li><li data-topic="Compute"><a href="https://akashmanoj.substack.com/p/the-shift-to-inference-how-the-shift" target="_blank" rel="noopener"><span>The Shift to Inference</span><time>Mar 30</time></a></li></ol></div></section><section id="work" aria-labelledby="work-title" hidden><h2 tabindex="-1" id="work-title">Work</h2><article><div class="head"><h3>William Blair</h3><time>Summer 2026</time></div><p class="role">Investment Banking Summer Analyst</p></article><article><div class="head"><h3>Nyrus</h3><time>Spring 2026</time></div><p class="role">Growth and Strategy</p></article><article><div class="head"><h3>J.P. Morgan</h3><time>Summer 2025</time></div><p class="role">Asset Management Summer Analyst</p></article></section><section id="builders" aria-labelledby="builders-title" hidden><h2 tabindex="-1" id="builders-title">Builders</h2><p class="first">I want a student with an idea in Columbus to be able to find a cofounder, a first hire and a first investor here in the Midwest.</p><p class="opening">I lead operations and outreach at <a href="https://joinbuilders.org/" target="_blank" rel="noopener">Builders</a>, a nonprofit working to make the Midwest the next Silicon Valley. We’ve raised $550,000 so far.</p><article><h3>The Buildathon</h3><p>I think you learn a lot about a potential cofounder the first time you try to build something together. In under 48 hours, we received more than 3,300 registrations from students at over 350 universities across 49 countries.</p></article><article><h3>Startup Career Fair</h3><p>We brought about 30 startups and 250 students together at Ohio State. We had three weeks to put the fair together, from getting founders in the room to making sure students knew who was hiring.</p></article></section><section id="campus" aria-labelledby="campus-title" hidden><h2 tabindex="-1" id="campus-title">Ohio State</h2><p class="study">Honors Finance and History</p><article><div class="head"><h3>Scholars of Finance</h3><time>2025–Present</time></div><p class="role">Co-Founder and President, The Ohio State Chapter</p></article><article><div class="head"><h3>Buckeye PEVC</h3><time>2025–Present</time></div><p class="role">Chief Investment Officer and TMT Sector Principal</p></article><article><div class="head"><h3>Buckeye Capital Investors</h3><time>2025–Present</time></div><p class="role">Managing Director of TMT</p></article><article><div class="head"><h3>Fisher Futures</h3></div><p class="role">Investment Banking Accelerator</p></article><article><div class="head"><h3>Gamma Iota Sigma</h3><time>2024–Present</time></div><p class="role">Investment Banking Cohort Coordinator, Business Fraternity</p></article></section><section id="personal" aria-labelledby="personal-title" hidden><h2 tabindex="-1" id="personal-title">Interests</h2><div class="hobbies">
@@ -581,7 +583,7 @@ body:has(#unveil[open]){overflow:hidden}
 <p>I play Poker, Tennis and Pickleball. I also follow the NBA, NFL and UFC.</p></article>
 </div>
 </section><section id="purpose" hidden aria-labelledby="purpose-title">
-<div class="folioTitle">A royal flush</div>
+<div class="folioTitle">A Royal Flush</div>
 <h2 id="purpose-title" tabindex="-1">On Influence</h2>
 <article><p>I hate waiting on somebody else to make a decision about my life.</p>
 <p>I think in terms of the things that you can control in your life, there are only so many. You can control yourself and over time you can start to control a lot of other things, whether that be through capital, through status or whatever it may be.</p>
@@ -602,7 +604,7 @@ body:has(#unveil[open]){overflow:hidden}
 <dialog id="unveil" aria-labelledby="veilTitle">
  <div class="dusk" aria-hidden="true"></div>
  <button id="stay" aria-label="Return to this chapter"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor"><path d="M5 5L19 19M5 19L19 5"/></svg></button>
- <h2 id="veilTitle">A royal flush</h2>
+ <h2 id="veilTitle">A Royal Flush</h2>
  <div class="tableau">
   <div id="spread" aria-hidden="true"></div>
   <button id="gift" aria-label="Open Purpose and read On Influence" autofocus>
@@ -643,12 +645,20 @@ body:has(#unveil[open]){overflow:hidden}
   }
   return result
  }
- // Keep every deliberate input in order. Accelerate the existing arcs in place
- // so a second tap never cuts the first one short or resets a card's position.
- const turns=[];
- let flight=[],openOnLanding=false;
- function catchUp(){
-  const rate=Math.min(4,2+turns.length);
+ // A running pass and one destination, regardless of how many inputs arrive.
+ // Each swipe rotates that destination immediately. No per-swipe animations wait in line.
+ let flight=[],pending=null,openOnLanding=false;
+ const cadence={deal:400,release:300,shuffle:475,riffle:270,stagger:33,catch:95};
+ function catchUp(limit=cadence.catch){
+  const track=flight[0];
+  if(!track||track.playState!=='running')return;
+  const left=track.effect.getTiming().duration-(track.currentTime||0);
+  // A sustained riffle needs room to read. Cap the cadence at five passes
+  // per second, but an explicit tap may finish the chosen card sooner.
+  const maxRate=flight.rapid&&!openOnLanding?cadence.riffle/200:3;
+  const rate=Math.min(maxRate,left/limit);
+  if(rate<=flight.rate)return;
+  flight.rate=rate;
   for(const a of flight){
    if(a.playState!=='running')continue;
    if(a.updatePlaybackRate)a.updatePlaybackRate(rate);
@@ -656,23 +666,25 @@ body:has(#unveil[open]){overflow:hidden}
   }
  }
  function settle(clear=true){
-  if(clear){turns.length=0;openOnLanding=false}
-  flight.forEach(a=>a.cancel());flight=[];
-  // Never expose the old overlay between two queued turns.
-  if(locked&&pack.contains(life))life.remove();
-  clearPressure();pack.classList.remove('moving');locked=false
+  if(clear){pending=null;openOnLanding=false}
+  const previous=flight;flight=[];
+  for(const a of previous)a.cancel();
+  if(pack.contains(life))life.remove();
+  clearPressure();locked=false;
+  if(!pending)pack.classList.remove('moving')
  }
  motion.addEventListener('change',()=>{
   if(!motion.matches)return;
   if(gesture?.pull)endDrag();
   if(!locked)return;
+  const next=pending;pending=null;
   settle(false);
-  while(turns.length)playTurn(turns.shift(),false);
+  if(next)land(next.order);
   if(openOnLanding){openOnLanding=false;visit(hand[0].dataset.key)}
  });
  const smooth=t=>t*t*(3-2*t),peak=20,steps=48;
  // The same curve drives the drag and the remaining flight after release.
- function poseAt(start,end,side,depth,span,tilt,dir,k){
+ function poseAt(start,end,side,depth,span,tilt,dir,k,rise=0,roll=0){
    const out=k<=peak,t=out?k/peak:(steps-k)/(steps-peak);
    const split=smooth(t),rest=out?start:end;
    const phase=k/steps,lift=Math.sin(Math.PI*phase)**2;
@@ -680,16 +692,18 @@ body:has(#unveil[open]){overflow:hidden}
    const reach=split+(out?-1:1)*drift;
    const catchAt=out?0:Math.sin(Math.PI*t)**2*(1-t)**3;
    const x=rest[0]*(1-reach)+side*((span-depth*.72)*reach-4.5*catchAt);
-   const y=rest[1]*(1-split)+lift*(side*dir*3.4-3.2+depth*.72)
+   const y=rise+rest[1]*(1-split)+lift*(side*dir*3.4-3.2+depth*.72)
       +side*2.8*Math.sin(2*Math.PI*phase)*lift+2*catchAt;
-   const angle=rest[2]*(1-split)+side*(3.1-depth*.66)*split
+   const angle=roll+rest[2]*(1-split)+side*(3.1-depth*.66)*split
       +side*3.6*lift*Math.sin(2*Math.PI*phase)-side*3*catchAt;
    return 'translate('+x+'%,'+y+'%) rotate('+angle+'deg) perspective(1150px) rotateY('+side*tilt*split+'deg) rotateX('+(depth?0:3.4*split)+'deg)'
  }
  function measurePack(){
   const {width:w,height:h}=pack.getBoundingClientRect();
   if(!w||!h||motion.matches||!pack.animate)return null;
-  const starts=hand.map(c=>{
+  const starts=hand.map((c,i)=>{
+   // Most cards are at their known resting pose. Sample only moving or hovered ones.
+   if(!c.getAnimations().length&&!c.matches(':hover'))return poses[i];
    const m=new DOMMatrixReadOnly(getComputedStyle(c).transform);
    return [m.m41*100/w,m.m42*100/h,Math.atan2(m.b,m.a)*180/Math.PI]
   });
@@ -702,54 +716,83 @@ body:has(#unveil[open]){overflow:hidden}
   hand.forEach(card=>card.getAnimations({subtree:true}).forEach(a=>a.cancel()));
   return {w,starts,span,tilt,from:0}
  }
+ function destination(cards,dir){
+  const cut=dir===1?1:dir===-1?cards.length-1:1+Math.floor(Math.random()*(cards.length-1));
+  const left=cards.slice(0,cut),right=cards.slice(cut);
+  return {order:dir?right.concat(left):interleave(left,right),cut,dir}
+ }
+ function land(order){
+  const focus=document.activeElement===hand[0];
+  hand.splice(0,hand.length,...order);
+  arrange(focus)
+ }
  function deal(dir,pull=null){
   if(current||ceremony.length||veil.open)return;
   if(gesture)endDrag();
   openOnLanding=false;
-  if(locked){turns.push(dir);catchUp();return}
-  playTurn(dir,false,pull)
+  if(locked){
+   const next=destination(pending?.order||hand,dir);
+   // Keep both halves in order until they separate, including on a reversal.
+   next.cut=hand.indexOf(next.order[0])||Math.ceil(hand.length/2);
+   pending=next;
+   catchUp();return
+  }
+  const next=destination(hand,dir);
+  if(motion.matches||!pack.animate){land(next.order);stillPrint();return}
+  playTurn(next,pull||measurePack(),false)
  }
- function playTurn(dir,quick,pull=null){
-  const cut=dir===1?1:dir===-1?hand.length-1:1+Math.floor(Math.random()*(hand.length-1));
-  const old=hand.slice(),left=old.slice(0,cut),right=old.slice(cut);
-  const order=dir?right.concat(left):interleave(left,right);
-  const focus=document.activeElement===old[0];
-  const path=pull||measurePack();
-  if(!path)pack.classList.add('moving');
-  if(pull)old.forEach(card=>card.style.transform='');
-  hand.splice(0,hand.length,...order);
-  arrange(focus);
+ function playTurn({order,cut,dir},path,rapid){
+  const old=hand.slice(),sideDir=dir||1;
+  if(path)for(const c of old)if(c.style.transform)c.style.transform='';
+  land(order);
   if(!path){pack.classList.remove('moving');stillPrint();return}
   locked=true;
   const {starts,span,tilt,from}=path;
-  const remaining=steps-from,count=Math.ceil(remaining);
-  const duration=(!dir?640:pull||quick?360:495)*remaining/steps;
-  const run=flight=[];
+  const riffle=rapid||!dir;
+  const duration=rapid?cadence.riffle:!dir?cadence.shuffle:from?cadence.release*(steps-from)/steps:cadence.deal;
+  const splitAt=riffle ? .36 : (peak-from)/(steps-from);
+  const run=flight=[];run.rate=1;run.rapid=rapid;
   clearPressure();
-  const shadowFrames=Array.from({length:count+1},(_,i)=>pressure(-(dir||1),from+remaining*i/count));
+  // Sparse, synchronized transforms. Always sample the instant the packets clear.
+  const sample=(fn,n)=>Array.from({length:n+1},(_,i)=>fn(i/n));
+  const offsets=[...sample(t=>t*splitAt,6),...sample(t=>splitAt+(1-splitAt)*t,10).slice(1)];
+  const shadows=offsets.map(offset=>({offset,...pressure(-sideDir,offset<=splitAt?
+   from+(peak-from)*offset/splitAt:peak+(steps-peak)*(offset-splitAt)/(1-splitAt))}));
+  const timing={duration,fill:'both'};
   old.forEach((card,i)=>{
-   const side=(i<cut?-1:1)*(dir||1),depth=i<cut?i:i-cut;
-   const end=poses[order.indexOf(card)],frames=[];
-   for(let j=0;j<=count;j++){
-    const k=from+remaining*j/count;
-    frames.push({transform:poseAt(starts[i],end,side,depth,span,tilt,dir||1,k)})
-   }
-   run.push(card.animate(frames,{duration,fill:'both'}));
-   // Keep the old stacking order until the two packets clear each other.
+   const side=(i<cut?-1:1)*sideDir,depth=i<cut?i:i-cut;
+   const rank=order.indexOf(card),end=poses[rank];
+   // The bottom cards meet first. Consecutive pairs fall into the pocket
+   // a beat apart, leaving the new face visible for the entire catch.
+   const delay=riffle?(old.length-1-rank)*cadence.stagger*.5/duration:0;
+   const across=riffle?Math.min(57,span+2):span;
+   const frames=offsets.map(offset=>{
+    const inbound=Math.max(0,(offset-splitAt-delay)/(1-splitAt-delay));
+    const k=offset<=splitAt?from+(peak-from)*offset/splitAt:peak+(steps-peak)*inbound;
+    const arc=riffle?Math.sin(Math.PI*k/steps)**2:0;
+    const lift=arc*(depth*2.4-3.4-3.6*Math.sin(Math.PI*inbound));
+    const roll=arc*side*(depth*2.8+2.4);
+    return {offset,transform:poseAt(starts[i],end,side,depth,across,tilt,sideDir,k,lift,roll)}
+   });
+   run.push(card.animate(frames,timing));
    const z=old.length-i;
-   run.push(card.animate([{zIndex:z},{zIndex:z}],{duration:duration*(peak-from)/remaining,fill:'backwards'}))
+   if(i!==rank)run.push(card.animate([{zIndex:z},{zIndex:z}],{duration:duration*splitAt,fill:'backwards'}))
   });
-  run.push(old[0].querySelector('.etch').animate(shadowFrames.map(p=>({transform:curve(p.opacity/.65,-(dir||1))})),{duration,fill:'both'}));
-  run.push(cast.animate(shadowFrames,{duration,fill:'both'}));
-  run.push(old[0].querySelector('.bevel').animate(shadowFrames.map(p=>({opacity:p.opacity*.87})),{duration,fill:'both'}));
-  if(quick)catchUp();
+  const edge=old[0].querySelector('.bevel');
+  edge.style.transform=sideDir<0?'scaleX(-1)':'';
+  run.push(old[0].querySelector('.etch').animate(shadows.map(p=>({offset:p.offset,transform:curve(p.opacity/.65,-sideDir)})),timing));
+  run.push(cast.animate(shadows,timing));
+  run.push(edge.animate(shadows.map(p=>({offset:p.offset,opacity:p.opacity*.87})),timing));
   run[0].finished.then(()=>{
    if(flight!==run)return;
    settle(false);
-   if(turns.length)playTurn(turns.shift(),true);
-   else if(gesture?.tracking)follow(gesture);
+   if(pending){
+    const next=pending;pending=null;
+    // Start from the exact landing pose without a synchronous style/layout read.
+    playTurn(next,{...path,starts:poses,from:0},true)
+   }else if(gesture?.tracking)follow(gesture);
    else if(openOnLanding){openOnLanding=false;visit(hand[0].dataset.key)}
-  }).catch(()=>{if(flight===run)settle()})
+  },()=>{if(flight===run)settle()})
  }
  $('#prev').onclick=()=>turn(-1);$('#next').onclick=()=>turn(1);$('#shuffle').onclick=shuffle;
  function resetArchive(){
@@ -1053,7 +1096,7 @@ body:has(#unveil[open]){overflow:hidden}
    if(ceremony.length)return;
    if(locked){
     // The face that's landing is already a real link. Honour a tap on it.
-    if(a===hand[0]){turns.length=0;openOnLanding=true;catchUp()}
+    if(a===hand[0]){pending=null;openOnLanding=true;catchUp(80)}
     return
    }
   }
@@ -1063,7 +1106,7 @@ body:has(#unveil[open]){overflow:hidden}
  addEventListener('popstate',()=>show(locationKey()));
  addEventListener('keydown',e=>{
    if(e.altKey||e.metaKey||e.ctrlKey||e.target.matches('select'))return;
-   if(e.repeat&&!current&&locked&&turns.length)return;
+   if(e.repeat&&!current&&locked&&pending)return;
    if(veil.open&&e.key==='Escape'){e.preventDefault();leaveReveal();return}
    if(veil.open&&e.repeat)return;
    if(folio.open){if(e.key==='ArrowLeft')print(index-1);if(e.key==='ArrowRight')print(index+1);return}
@@ -1150,7 +1193,7 @@ body:has(#unveil[open]){overflow:hidden}
    if(Math.max(x,y)<7)return;
    if(x<y*1.15)return;
    d.tracking=true;
-   if(locked)catchUp()
+   if(locked)catchUp(150)
   }
   follow(d)
  });
@@ -1612,17 +1655,21 @@ body:has(#unveil[open]){overflow:hidden}
  }
  const randDrop=seed(539);
  const drops=Array.from({length:220},()=>Array.from({length:5},randDrop));
+ let skyStamp="";
  function drawSky(){
   if(current||!deck.clientWidth)return;
   W=deck.clientWidth;H=deck.clientHeight;
-  let g=surface(sky,W,H),r=seed(236);
   const mobile=getComputedStyle(deck).display==='flex';
   const origin=deck.getBoundingClientRect(),packBox=$('#pack').getBoundingClientRect();
   const space=packBox.left-origin.left-packBox.width*.11;
   const R=mobile?Math.min(39,W*.052,H*.044):Math.min(76,W*.041,H*.085);
   const x=mobile?W*.894:Math.min(W*(W<=1000?.453:.485),space-R-W*.016);
   const y=mobile?Math.max(R+9,$('.intro h1').getBoundingClientRect().top-origin.top-7):H*.275;
+  const stamp=[W,H,x,y,R,mobile,month,dark,dark&&luna.naturalWidth,devicePixelRatio].join('|');
+  if(stamp===skyStamp)return;
+  const g=surface(sky,W,H),r=seed(236);
   prepareRiver(x,R);
+  skyStamp=stamp;
   sun.hidden=dark;
   if(!dark){
    const small=mobile&&W<560;
@@ -1713,7 +1760,7 @@ body:has(#unveil[open]){overflow:hidden}
   }
   if(river)water(g,t,rain,lightLevel);
   shower(g,t,rain);
-  for(let i=0;i<(winter?88:summer?34:spring?22:14);i++){
+  if(seasonal)for(let i=0;i<(winter?88:summer?34:spring?22:14);i++){
    const [u,v,a,b,c]=bits[i],q=(v+t*(.033+.042*a))%1;
    let x=(u*W+t*(winter?6:14)+sin(t*.86+v*32)*(winter?12:28)+10*sin(t*.88+.6*v))%(W+25),y=q*(H+42)-21;
    if(summer){
@@ -1724,7 +1771,7 @@ body:has(#unveil[open]){overflow:hidden}
    g.globalAlpha=seasonal*(.22+.59*b)*(y<H*.55&&x<W*.85?.43:1);
    if(winter){dot(g,x,y,.6+1.38*c,'#f9f9f9');continue}
    g.save();g.translate(x,y);g.rotate(t*1.36+u*8);g.scale(.51+c,cos(3*a+t*1.8));g.fillStyle='#eee';
-   g.fill(new Path2D(spring?'M-5 0Q-1 -5 5 -2L4 0L5 2Q-1 4 -5 0':'M-8 0Q-2 -5 7 -1L11 0Q3 1 -1 4Z'));g.restore()
+   g.fill(path(spring?'M-5 0Q-1 -5 5 -2L4 0L5 2Q-1 4 -5 0':'M-8 0Q-2 -5 7 -1L11 0Q3 1 -1 4Z'));g.restore()
   }
   for(let j=0;j<4;j++){
    const p=(t-launch-j*.32)/(5.8+j*.16);if(p<0||p>1)continue;
@@ -2030,11 +2077,12 @@ body:has(#unveil[open]){overflow:hidden}
   }
   g.restore()
  }
+ let crop={};
  function living(t){
   const key=folio.open?allPrints[index][0]:current||hand[0].dataset.key;
   const img=folio.open?plate:current?front:hand[0].querySelector('img');
   // Let the departing details settle on their own card during the turn.
-  if(!current&&!folio.open&&(locked||ceremony.length))return;
+  if(!current&&!folio.open&&(locked||gesture?.tracking||ceremony.length))return;
   if(current&&!folio.open&&!artVisible)return;
   if(!img||!img.complete||!img.naturalWidth){life.remove();return}
   if(lastArt!==key||life.parentNode!==img.parentNode){
@@ -2059,7 +2107,11 @@ body:has(#unveil[open]){overflow:hidden}
    for(const prop of ['width','height','top','left'])life.style[prop]=''
   }
   const g=surface(life,w,h),s=Math.max(w/360,h/(key==='deck'?180:540));
-  const [xp,yp]=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100);
+  if(crop.img!==img||crop.key!==key||crop.w!==w||crop.h!==h){
+   const [xp,yp]=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100);
+   crop={img,key,w,h,xp,yp}
+  }
+  const {xp,yp}=crop;
   g.imageSmoothingQuality='high';
   g.translate((w-360*s)*xp,(h-(key==='deck'?180:540)*s)*yp);g.scale(s,s);
   // Fade the finished overlay together. Partial alpha on individual masks flashes white.
@@ -2130,9 +2182,12 @@ body:has(#unveil[open]){overflow:hidden}
  function paint(force){
   const t=timing();
   if(veil.open)return;
-  if(!force&&t-then<1/60-.001)return;then=t;
+  if(!force&&t-then<1/60-.001)return;
+  then=t;
   if(motion.matches){atmosphere(0);living(t);return}
-  if(!current&&!folio.open&&(force||t-lastWeather>=1/30-.001)){
+  // Give the deck priority while the hand is moving. Keep the river clock running.
+  const weatherHz=(locked||gesture?.tracking)?20:30;
+  if(!current&&!folio.open&&(force||t-lastWeather>=1/weatherHz-.001)){
    atmosphere(t);lastWeather=t
   }
   living(t)
