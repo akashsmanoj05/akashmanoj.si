@@ -660,14 +660,13 @@ body:has(#unveil[open]){overflow:hidden}
  // A running pass and one destination, regardless of how many inputs arrive.
  // Each swipe rotates that destination immediately. No per-swipe animations wait in line.
  let flight=[],pending=null,openOnLanding=false;
- const cadence={deal:400,release:300,shuffle:475,riffle:270,stagger:33,catch:95};
+ const cadence={deal:475,release:400,shuffle:560,riffle:400,stagger:33,catch:95};
  function catchUp(limit=cadence.catch){
   const track=flight[0];
   if(!track||track.playState!=='running')return;
   const left=track.effect.getTiming().duration-(track.currentTime||0);
-  // A sustained riffle needs room to read. Cap the cadence at five passes
-  // per second, but an explicit tap may finish the chosen card sooner.
-  const maxRate=flight.rapid&&!openOnLanding?cadence.riffle/200:3;
+  // Bound the speed change on repeated input, even on the very first pass.
+  const maxRate=openOnLanding?2:1.35;
   const rate=Math.min(maxRate,left/limit);
   if(rate<=flight.rate)return;
   flight.rate=rate;
@@ -696,22 +695,21 @@ body:has(#unveil[open]){overflow:hidden}
  });
  const smooth=t=>t*t*(3-2*t),peak=20,steps=48;
  // The same curve drives the drag and the remaining flight after release.
- function poseAt(start,end,side,depth,span,tilt,dir,k,rise=0,roll=0){
-   const out=k<=peak,t=out?k/peak:(steps-k)/(steps-peak);
-   const split=smooth(t),rest=out?start:end;
-   const phase=k/steps,lift=Math.sin(Math.PI*phase)**2;
-   const drift=depth*.15*split*(1-split);
-   const reach=split+(out?-1:1)*drift;
-   const catchAt=out?0:Math.sin(Math.PI*t)**2*(1-t)**3;
-   const x=rest[0]*(1-reach)+side*((span-depth*.72)*reach-4.5*catchAt);
-   const y=rise+rest[1]*(1-split)+lift*(side*dir*3.4-3.2+depth*.72)
-      +side*2.8*Math.sin(2*Math.PI*phase)*lift+2*catchAt;
-   const angle=roll+rest[2]*(1-split)+side*(3.1-depth*.66)*split
-      +side*3.6*lift*Math.sin(2*Math.PI*phase)-side*3*catchAt;
-   return 'translate('+x+'%,'+y+'%) rotate('+angle+'deg) perspective(1150px) rotateY('+side*tilt*split+'deg) rotateX('+(depth?0:3.4*split)+'deg)'
+ function poseAt(start,end,side,depth,span,tilt,dir,k){
+   const out=k<=peak,rest=out?start:end;
+   const split=smooth(out?k/peak:(steps-k)/(steps-peak));
+   // One continuous loop. The cards still glide vertically when horizontal
+   // velocity reaches zero and the two packets exchange stacking order.
+   const phase=k/steps, arch=Math.sin(Math.PI*phase)**2;
+   const sweep=arch*Math.sin(2*Math.PI*(phase-peak/steps));
+   const lead=side*dir<0;
+   const x=rest[0]*(1-split)+side*(span+depth*.46)*split;
+   const y=rest[1]*(1-split)+arch*((lead?-6:-1.5)+depth*.85)+(lead?4:-3)*sweep;
+   const angle=rest[2]*(1-split)+side*((2+depth*.32)*split-3*sweep);
+   return 'translate('+x+'%,'+y+'%) rotate('+angle+'deg) perspective(2400px) rotateY('+side*tilt*split+'deg)'
  }
  function measurePack(){
-  const {width:w,height:h}=pack.getBoundingClientRect();
+  const box=pack.getBoundingClientRect(),{width:w,height:h}=box;
   if(!w||!h||motion.matches||!pack.animate)return null;
   const starts=hand.map((c,i)=>{
    // Most cards are at their known resting pose. Sample only moving or hovered ones.
@@ -719,9 +717,11 @@ body:has(#unveil[open]){overflow:hidden}
    const m=new DOMMatrixReadOnly(getComputedStyle(c).transform);
    return [m.m41*100/w,m.m42*100/h,Math.atan2(m.b,m.a)*180/Math.PI]
   });
-  const column=getComputedStyle(deck).display==='flex'?innerWidth:innerWidth*.51;
-  const span=Math.min(56,column/w*24-1);
-  const tilt=Math.acos(Math.min(.975,Math.max(.52,span/50-.162)))*180/Math.PI;
+  // Use the space on either side of the actual pack. Keep the paper nearly
+  // flat on wide screens, banking just enough to clear the other packet.
+  const cx=box.left+w/2;
+  const span=Math.min(55,Math.max(41,Math.min(cx,innerWidth-cx)*50/w-1));
+  const tilt=Math.acos(Math.min(.995,span/50-.115))*180/Math.PI;
   pack.classList.add('moving');
   // Take over any unfinished fan or cancelled drag at its visible position.
   cast.getAnimations().forEach(a=>a.cancel());
@@ -746,7 +746,8 @@ body:has(#unveil[open]){overflow:hidden}
    const next=destination(pending?.order||hand,dir);
    // Keep both halves in order until they separate, including on a reversal.
    next.cut=hand.indexOf(next.order[0])||Math.ceil(hand.length/2);
-   pending=next;
+   // A quick reversal can cancel the queued pass entirely.
+   pending=next.order.every((card,i)=>card===hand[i])?null:next;
    catchUp();return
   }
   const next=destination(hand,dir);
@@ -760,31 +761,27 @@ body:has(#unveil[open]){overflow:hidden}
   if(!path){pack.classList.remove('moving');stillPrint();return}
   locked=true;
   const {starts,span,tilt,from}=path;
-  const riffle=rapid||!dir;
   const duration=rapid?cadence.riffle:!dir?cadence.shuffle:from?cadence.release*(steps-from)/steps:cadence.deal;
-  const splitAt=riffle ? .36 : (peak-from)/(steps-from);
+  const splitAt=(peak-from)/(steps-from);
   const run=flight=[];run.rate=1;run.rapid=rapid;
   clearPressure();
-  // Sparse, synchronized transforms. Always sample the instant the packets clear.
-  const sample=(fn,n)=>Array.from({length:n+1},(_,i)=>fn(i/n));
-  const offsets=[...sample(t=>t*splitAt,6),...sample(t=>splitAt+(1-splitAt)*t,10).slice(1)];
+  // Sample a shared clock, including the exact crossing on short releases.
+  const offsets=Array.from({length:steps+1},(_,i)=>i/steps);
+  if(!offsets.includes(splitAt))offsets.splice(Math.ceil(splitAt*steps),0,splitAt);
   const shadows=offsets.map(offset=>({offset,...pressure(-sideDir,offset<=splitAt?
    from+(peak-from)*offset/splitAt:peak+(steps-peak)*(offset-splitAt)/(1-splitAt))}));
   const timing={duration,fill:'both'};
   old.forEach((card,i)=>{
    const side=(i<cut?-1:1)*sideDir,depth=i<cut?i:i-cut;
    const rank=order.indexOf(card),end=poses[rank];
-   // The bottom cards meet first. Consecutive pairs fall into the pocket
-   // a beat apart, leaving the new face visible for the entire catch.
-   const delay=riffle?(old.length-1-rank)*cadence.stagger*.5/duration:0;
-   const across=riffle?Math.min(57,span+2):span;
+   // Give the two packets a slight lead and follow without holding any
+   // card still. Phase shifts vanish at separation and at both end poses.
+   const lag=dir?0:((side<0 ? .5 : -.5)+depth*.12)*cadence.stagger;
    const frames=offsets.map(offset=>{
-    const inbound=Math.max(0,(offset-splitAt-delay)/(1-splitAt-delay));
-    const k=offset<=splitAt?from+(peak-from)*offset/splitAt:peak+(steps-peak)*inbound;
-    const arc=riffle?Math.sin(Math.PI*k/steps)**2:0;
-    const lift=arc*(depth*2.4-3.4-3.6*Math.sin(Math.PI*inbound));
-    const roll=arc*side*(depth*2.8+2.4);
-    return {offset,transform:poseAt(starts[i],end,side,depth,across,tilt,sideDir,k,lift,roll)}
+    const out=offset<=splitAt;
+    const u=out?offset/splitAt:(offset-splitAt)/(1-splitAt);
+    const k=offset===splitAt?peak:from+(steps-from)*(offset-lag/duration*Math.sin(Math.PI*u)**2);
+    return {offset,transform:poseAt(starts[i],end,side,depth,span,tilt,sideDir,k)}
    });
    run.push(card.animate(frames,timing));
    const z=old.length-i;
@@ -1139,7 +1136,8 @@ body:has(#unveil[open]){overflow:hidden}
   const travel=w*(span+dir*starts[0][0])/100;
   // Invert the outbound easing so the face tracks the finger, then soften the limit.
   const distance=Math.max(0,Math.abs(d.dx)-4);
-  const fraction=Math.tanh(distance/Math.max(1,travel))*.995;
+  const progress=distance/Math.max(1,travel);
+  const fraction=progress<.65?progress:.65+.345*Math.tanh((progress-.65)/.345);
   path.from=peak*(.5-Math.sin(Math.asin(1-2*fraction)/3));
   path.dir=dir;
   const shadow=pressure(-dir,path.from);
@@ -2198,7 +2196,7 @@ body:has(#unveil[open]){overflow:hidden}
   then=t;
   if(motion.matches){atmosphere(0);living(t);return}
   // Give the deck priority while the hand is moving. Keep the river clock running.
-  const weatherHz=(locked||gesture?.tracking)?20:30;
+  const weatherHz=(locked||gesture?.tracking)?12:30;
   if(!current&&!folio.open&&(force||t-lastWeather>=1/weatherHz-.001)){
    atmosphere(t);lastWeather=t
   }
