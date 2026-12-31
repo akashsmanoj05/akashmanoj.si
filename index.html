@@ -349,6 +349,8 @@ body:has(#book:not([hidden])),#book,#folio{touch-action:pan-y pinch-zoom;overscr
 }
 html,body{overscroll-behavior-x:contain}
 #deck,#deck .hand,#deck .turns button{touch-action:pan-y pinch-zoom}
+#deck #pack{touch-action:pinch-zoom}
+#deck{user-select:none;-webkit-user-select:none}
 #deck .hand{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 #pack .card{-webkit-user-drag:none}
 /* Work and Ohio State share the same list and engraved rules. */
@@ -994,7 +996,7 @@ body:has(#unveil[open]){overflow:hidden}
   if(Math.abs(acc)>44){
    wheelDone=true;
    const step=Math.sign(acc);
-   if(onDeck)deal(step);
+   if(onDeck)swipeCard(step);
    else stepPage(step)
   }
  },{passive:false});
@@ -1126,48 +1128,74 @@ body:has(#unveil[open]){overflow:hidden}
    if(veil.open){if(e.key==='ArrowRight')openPurpose();else if(e.key==='ArrowLeft')leaveReveal();return}
    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}
  });
- // Move both packets under the finger, leaving the card order alone until release.
+ // Drag just the exposed sheet. Swipes rotate the hand, Shuffle still cuts it.
+ const cardPose=([x,y,a])=>'translate('+x+'%,'+y+'%) rotate('+a+'deg)';
+ const mixPose=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+ function takeHand(){
+  const path=measurePack();
+  if(!path)return null;
+  // In the two-column layout keep the free edge out of the text column.
+  path.limit=getComputedStyle(deck).display==='flex'?96:66;
+  if(locked){settle();pack.classList.add('moving')}
+  return path
+ }
  function follow(d){
-  if(d.button||locked||motion.matches)return;
-  const path=d.pull||(d.pull=measurePack());
-  if(!path)return;
-  const {w,starts,span,tilt}=path,dir=swipeStep(d.dx)||1;
-  const cut=dir===1?1:hand.length-1;
-  const travel=w*(span+dir*starts[0][0])/100;
-  // Invert the outbound easing so the face tracks the finger, then soften the limit.
-  const distance=Math.max(0,Math.abs(d.dx)-4);
-  const progress=distance/Math.max(1,travel);
-  const fraction=progress<.65?progress:.65+.345*Math.tanh((progress-.65)/.345);
-  path.from=peak*(.5-Math.sin(Math.asin(1-2*fraction)/3));
-  path.dir=dir;
-  const shadow=pressure(-dir,path.from);
-  Object.assign(cast.style,shadow);
-  hand[0].querySelector('.bevel').style.opacity=shadow.opacity*.87;
-  hand[0].querySelector('.etch').style.transform=curve(shadow.opacity/.65,-dir);
-  hand[0].querySelector('.bevel').style.transform=dir<0?'scaleX(-1)':'';
-  hand.forEach((card,i)=>{
-   const side=(i<cut?-1:1)*dir,depth=i<cut?i:i-cut;
-   card.style.transform=poseAt(starts[i],null,side,depth,span,tilt,dir,path.from)
+  if(motion.matches)return;
+  // A second stroke can catch a swipe without waiting for its return.
+  if(locked&&(!flight.swipe||pending))return;
+  const p=d.pull||(d.pull=takeHand());
+  if(!p)return;
+  const dir=swipeStep(d.dx)||1;
+  const travel=Math.abs(d.dx)*100/p.w;
+  const limit=Math.max(12,p.limit+dir*p.starts[0][0]-3);
+  const reach=travel<limit*.7?travel:limit*(.7+.3*Math.tanh((travel/limit-.7)/.3));
+  const progress=Math.min(1,travel/72);
+  const target=destination(hand,dir).order;
+  const [x,y,a]=p.starts[0];
+  p.live=hand.map((card,i)=>{
+   const rank=target.indexOf(card);
+   const pose=i?mixPose(p.starts[i],poses[rank],progress*.78):
+    [x-dir*reach,y-3*progress,a-dir*6*progress];
+   card.style.zIndex=i?hand.length-rank-1:hand.length;
+   card.style.transform=cardPose(pose);
+   return pose
   })
  }
- function releasePullback(animate){
-  if(animate&&!motion.matches){
-   const bevel=hand[0].querySelector('.bevel');
-   const art=hand[0].querySelector('.etch');
-   art.animate([{transform:art.style.transform},{transform:curve(0,1)}],{duration:185});
-   for(const el of [cast,bevel])el.animate([{opacity:el.style.opacity,transform:el.style.transform||'none'},{opacity:0,transform:'none'}],{duration:185})
-  }
-  clearPressure();
-  hand.forEach((card,i)=>{
-   const transform=card.style.transform;
-   card.style.transform='';
-   if(animate&&!motion.matches){
-    const [x,y,a]=poses[i];
-    card.animate([{transform},{transform:'translate('+x+'%,'+y+'%) rotate('+a+'deg) rotateY(0deg)'}],
-      {duration:185,easing:'cubic-bezier(.2,.75,.25,1)'})
+ function swipeCard(dir,path=null){
+  if(current||ceremony.length||veil.open)return;
+  if(locked&&(!flight.swipe||pending)){deal(dir);return}
+  if(motion.matches||!pack.animate){deal(dir);return}
+  path=path||takeHand();
+  if(!path)return;
+  const old=hand.slice(),start=path.live||path.starts;
+  const order=dir?destination(old,dir).order:old;
+  const duration=dir?cadence.release:185;
+  const run=flight=[];run.swipe=true;run.rate=1;locked=true;
+  const distance=Math.abs(start[0][0]-poses[0][0]);
+  const split=Math.max(.18,.48-distance*.003);
+  for(const c of old)c.style.transform='';
+  land(order);
+  old.forEach((card,i)=>{
+   const rank=order.indexOf(card),end=poses[rank],begin=start[i];
+   const frames=[{transform:cardPose(begin),offset:0,easing:'cubic-bezier(.21,.76,.22,1)'}];
+   if(dir){
+    // Move the stock a little in counterpoint so the free edge clears it.
+    const away=i?[dir*(116-path.limit)+end[0]*.22,end[1]*.35,end[2]*.22]:
+     [-dir*Math.max(path.limit,-dir*begin[0]+3),-5,-dir*5];
+    frames[0].easing=path.live?'cubic-bezier(.2,.75,.25,1)':'ease-in-out';
+    frames.push({offset:split,transform:cardPose(away),easing:'ease-in-out'});
    }
+   frames.push({transform:cardPose(end),offset:1});
+   run.push(card.animate(frames,{duration,fill:'both'}));
+   if(!i&&dir)run.push(card.animate([{zIndex:old.length+1},{zIndex:old.length+1}],{duration:duration*split,fill:'backwards'}))
   });
-  pack.classList.remove('moving')
+  run[0].finished.then(()=>{
+   if(flight!==run)return;
+   settle(false);
+   if(pending){const next=pending;pending=null;playTurn(next,{...path,starts:poses,from:0},true)}
+   else if(gesture?.tracking)follow(gesture);
+   else if(openOnLanding){openOnLanding=false;visit(hand[0].dataset.key)}
+  },()=>{if(flight===run)settle()})
  }
  function endDrag(e){
   const d=gesture;
@@ -1175,35 +1203,37 @@ body:has(#unveil[open]){overflow:hidden}
   gesture=null;
   const dx=e?e.clientX-d.x:0,dy=e?e.clientY-d.y:0;
   const dist=Math.abs(dx),elapsed=e?e.timeStamp-d.time:0;
-  const flick=dist>=16&&elapsed>0&&elapsed<=130&&dist/elapsed>=.32;
-  const horizontal=dist>Math.abs(dy)*(d.tracking?1:1.15);
+  const flick=dist>=15&&elapsed>0&&dist/elapsed>=.32;
+  const horizontal=!d.vertical&&dist>Math.abs(dy)*(d.tracking ? .65 : 1.1);
   const swipe=e?.type==='pointerup'&&horizontal&&(dist>=d.threshold||flick);
-  if(swipe||Math.abs(dy)>=d.threshold||(!d.button&&d.tracking))prevent=true;
+  if(swipe||d.vertical||d.tracking||Math.abs(dy)>10)prevent=true;
   if(swipe){
-   const dir=swipeStep(dx);
-   if(d.pull&&d.pull.dir!==dir){d.dx=dx;follow(d)}
-   deal(dir,d.pull)
-  }else if(d.pull)releasePullback(!!e)
+   d.dx=dx;follow(d);
+   swipeCard(swipeStep(dx),d.pull)
+  }else if(d.pull){
+   if(e&&!motion.matches)swipeCard(0,d.pull);
+   else{for(const c of hand)c.style.transform='';arrange();pack.classList.remove('moving')}
+  }
  }
  deck.addEventListener('pointerdown',e=>{
   if(!e.isPrimary){endDrag();return}
   if(ceremony.length||e.button||current||folio.open||e.ctrlKey)return;
-  if(e.pointerType==='mouse'&&!e.target.closest('.hand'))return;
   prevent=false;
   gesture={id:e.pointerId,x:e.clientX,y:e.clientY,time:e.timeStamp,dx:0,
-   button:!!e.target.closest('.turns button'),threshold:Math.min(36,Math.max(22,pack.clientWidth*.115))};
+   threshold:Math.min(36,Math.max(20,pack.clientWidth*.11))};
   try{e.target.setPointerCapture(e.pointerId)}catch{}
  });
  document.addEventListener('pointermove',e=>{
   const d=gesture;
-  if(!d||d.id!==e.pointerId)return;
+  if(!d||d.id!==e.pointerId||d.vertical)return;
   d.dx=e.clientX-d.x;
   if(!d.tracking){
    const x=Math.abs(d.dx),y=Math.abs(e.clientY-d.y);
    if(Math.max(x,y)<7)return;
-   if(x<y*1.15)return;
+   if(y>x*1.2){d.vertical=true;return}
+   if(x<y*1.05)return;
    d.tracking=true;
-   if(locked)catchUp(150)
+   if(locked&&!flight.swipe)catchUp(150)
   }
   follow(d)
  });
